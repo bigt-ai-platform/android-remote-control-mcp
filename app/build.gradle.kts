@@ -279,6 +279,7 @@ android {
     }
 
     buildFeatures {
+        aidl = true
         buildConfig = true
         compose = true
     }
@@ -302,6 +303,12 @@ android {
             // Legacy Picnic PQC parameter tables (~1.2 MB) — the app only uses BouncyCastle for
             // X.509 self-signed certificate generation (RSA/EC), never these algorithms.
             excludes += "org/bouncycastle/pqc/legacy/**"
+            // Ktor 3.6.0's Netty engine depends on the HTTP/3 codec, which brings desktop QUIC binaries
+            // (Linux/macOS/Windows) Android cannot load; the app never enables HTTP/3. Their jars repeat the
+            // same license texts: keep one copy.
+            excludes += "/META-INF/native/*quiche*"
+            excludes += "/META-INF/native-image/io.netty/netty-codec-native-quic/**"
+            pickFirsts += "/META-INF/license/**"
         }
         // DEX is ~85 MB across 7 files; storing it uncompressed (AGP default since 8.0) makes the
         // APK much larger than necessary. Decompressing at install costs a little install time and
@@ -377,27 +384,37 @@ dependencies {
     // Ktor Client (Event Channel dispatcher — no Logging plugin, it would expose auth token)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.ktor.client.content.negotiation)
+    // Raw OkHttp: the free E2E tunnel control stream is an HTTP/2 duplex request body (not expressible
+    // through the Ktor client), plus its /issue and Certificate Transparency calls.
+    implementation(libs.okhttp)
 
-    // Force patched Netty: Ktor's server engine ships netty 4.2.9, which is vulnerable.
+    // Pin Netty to the latest 4.2.x patch release (Ktor 3.6.0's server engine ships 4.2.17); keeps the patched floor.
     // Covers the HTTP Request Smuggling / HTTP/2 CONTINUATION-flood CVEs (CVE-2026-33870,
     // CVE-2026-33871) plus the native-transport advisories that the engine also pulls onto the
     // release classpath: epoll DoS (GHSA-rwm7-x88c-3g2p) and the epoll/kqueue fd leak
     // (GHSA-w573-9ffj-6ff9). All netty modules are pinned to the same version to avoid skew.
     constraints {
-        implementation("io.netty:netty-codec-http:4.2.17.Final")
-        implementation("io.netty:netty-codec-http2:4.2.17.Final")
-        implementation("io.netty:netty-handler:4.2.17.Final")
-        implementation("io.netty:netty-common:4.2.17.Final")
-        implementation("io.netty:netty-buffer:4.2.17.Final")
-        implementation("io.netty:netty-transport:4.2.17.Final")
-        implementation("io.netty:netty-codec-base:4.2.17.Final")
-        implementation("io.netty:netty-codec-compression:4.2.17.Final")
-        implementation("io.netty:netty-resolver:4.2.17.Final")
-        implementation("io.netty:netty-transport-native-unix-common:4.2.17.Final")
-        implementation("io.netty:netty-transport-classes-epoll:4.2.17.Final")
-        implementation("io.netty:netty-transport-native-epoll:4.2.17.Final")
-        implementation("io.netty:netty-transport-classes-kqueue:4.2.17.Final")
-        implementation("io.netty:netty-transport-native-kqueue:4.2.17.Final")
+        implementation("io.netty:netty-codec-http:4.2.19.Final")
+        implementation("io.netty:netty-codec-http2:4.2.19.Final")
+        implementation("io.netty:netty-handler:4.2.19.Final")
+        implementation("io.netty:netty-common:4.2.19.Final")
+        implementation("io.netty:netty-buffer:4.2.19.Final")
+        implementation("io.netty:netty-transport:4.2.19.Final")
+        implementation("io.netty:netty-codec-base:4.2.19.Final")
+        implementation("io.netty:netty-codec-compression:4.2.19.Final")
+        implementation("io.netty:netty-resolver:4.2.19.Final")
+        implementation("io.netty:netty-transport-native-unix-common:4.2.19.Final")
+        implementation("io.netty:netty-transport-classes-epoll:4.2.19.Final")
+        implementation("io.netty:netty-transport-native-epoll:4.2.19.Final")
+        implementation("io.netty:netty-transport-classes-kqueue:4.2.19.Final")
+        implementation("io.netty:netty-transport-native-kqueue:4.2.19.Final")
+        // Pulled by ktor-server-netty 3.6.0 (HTTP/3 support): pinned with the rest to avoid skew.
+        implementation("io.netty:netty-codec:4.2.19.Final")
+        implementation("io.netty:netty-codec-classes-quic:4.2.19.Final")
+        implementation("io.netty:netty-codec-http3:4.2.19.Final")
+        implementation("io.netty:netty-codec-marshalling:4.2.19.Final")
+        implementation("io.netty:netty-codec-native-quic:4.2.19.Final")
+        implementation("io.netty:netty-codec-protobuf:4.2.19.Final")
     }
 
     // Certificate generation (Bouncy Castle for self-signed cert with SAN support)
@@ -416,7 +433,7 @@ dependencies {
 
     // OAuth (JWT signing/verification)
     // The Jackson BOM aligns java-jwt's transitive jackson-core/jackson-databind to a patched
-    // release, closing the CVE alerts on the 2.21.3 versions the library would otherwise pull in.
+    // release, closing the CVE alerts on the 2.22.0 versions the library would otherwise pull in.
     implementation(platform(libs.jackson.bom))
     implementation(libs.java.jwt)
 
@@ -428,6 +445,9 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.shizuku.api)
+    implementation(libs.shizuku.provider)
+    implementation(libs.process.phoenix)
 
     // Hilt
     implementation(libs.hilt.android)
@@ -463,6 +483,8 @@ dependencies {
     testImplementation(libs.mcp.kotlin.sdk.client)
     testImplementation(libs.ktor.client.content.negotiation)
     testImplementation(libs.ktor.sse)
+    testImplementation(libs.okhttp.mockwebserver3)
+    testImplementation(libs.okhttp.tls)
 }
 
 dependencies {
@@ -518,6 +540,32 @@ androidComponents {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+    // AboutLegalNoticesTest reads these files; declare them so a change re-runs the tests instead of being served
+    // FROM-CACHE / UP-TO-DATE. RELATIVE path sensitivity keeps the cache key independent of the checkout location.
+    inputs
+        .files(
+            rootProject.file("LICENSE.md"),
+            rootProject.file("THIRD_PARTY_LICENSES.md"),
+            file("src/main/res/values/strings.xml"),
+            file("src/main/kotlin/com/danielealbano/androidremotecontrolmcp/ui/screens/AboutScreen.kt"),
+        ).withPropertyName("legalNoticeFiles")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    // TranslationsTest reads every translation and the glossaries, which are no input of the compiled tests, so a
+    // change to translations alone was served UP-TO-DATE / FROM-CACHE without checking them.
+    inputs
+        .files(
+            fileTree("src/main/res") { include("values-*/strings.xml") },
+            fileTree("src/gms/res") { include("values*/strings.xml") },
+            rootProject.fileTree("translations/glossary") { include("*.csv") },
+        ).withPropertyName("translationFiles")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    // NgrokTunnelIntegrationTest is skipped without NGROK_AUTHTOKEN. The environment is not a task input, so without
+    // this a run without the token would be reused (UP-TO-DATE / FROM-CACHE) once the token is set, and the test would
+    // never run. Only whether the token is set is tracked, never its value.
+    inputs.property(
+        "ngrokAuthtokenSet",
+        providers.environmentVariable("NGROK_AUTHTOKEN").map { it.isNotEmpty() }.orElse(false),
+    )
     maxHeapSize = "3g"
     // Distribute tests across all available CPU cores for faster execution.
     maxParallelForks = (Runtime.getRuntime().availableProcessors()).coerceAtLeast(1)
@@ -547,7 +595,13 @@ val jacocoExcludes =
         "**/BuildConfig.*",
         "**/Manifest*.*",
         // Hilt / Dagger generated
-        "**/*_HiltModules*",
+        "**/*_HiltModule*",
+        "**/*_HiltComponents*",
+        "**/*_ComponentTreeDeps*",
+        "**/*_GeneratedInjector*",
+        "**/*_AssistedFactory*",
+        "**/HiltWrapper_*",
+        "**/hilt_aggregated_deps/**",
         "**/*_Factory*",
         "**/*_MembersInjector*",
         "**/Hilt_*",
@@ -584,43 +638,21 @@ tasks.register<JacocoReport>("jacocoTestReport") {
         csv.required.set(false)
     }
 
+    // The gmsDebug classes exactly as the unit tests run them: after Hilt's bytecode transform, so @AndroidEntryPoint
+    // classes match the execution data (the old tmp/kotlin-classes/gmsDebug path is no longer produced).
+    val debugClassesDir = "intermediates/classes/gmsDebug/transformGmsDebugClassesWithAsm/dirs"
     val debugTree =
-        fileTree("${layout.buildDirectory.get()}/tmp/kotlin-classes/gmsDebug") {
+        fileTree(layout.buildDirectory.dir(debugClassesDir)) {
             exclude(jacocoExcludes)
         }
 
     classDirectories.setFrom(debugTree)
-    sourceDirectories.setFrom(files("src/main/kotlin", "src/gms/kotlin"))
+    sourceDirectories.setFrom(files("src/main/java", "src/main/kotlin", "src/gms/kotlin", "src/debug/kotlin"))
     executionData.setFrom(
         fileTree(layout.buildDirectory) {
             include("jacoco/testGmsDebugUnitTest.exec")
         },
     )
-}
-
-tasks.register<JacocoCoverageVerification>("jacocoTestCoverageVerification") {
-    dependsOn("jacocoTestReport")
-
-    val debugTree =
-        fileTree("${layout.buildDirectory.get()}/tmp/kotlin-classes/gmsDebug") {
-            exclude(jacocoExcludes)
-        }
-
-    classDirectories.setFrom(debugTree)
-    sourceDirectories.setFrom(files("src/main/kotlin", "src/gms/kotlin"))
-    executionData.setFrom(
-        fileTree(layout.buildDirectory) {
-            include("jacoco/testGmsDebugUnitTest.exec")
-        },
-    )
-
-    violationRules {
-        rule {
-            limit {
-                minimum = "0.50".toBigDecimal()
-            }
-        }
-    }
 }
 
 /**

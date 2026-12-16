@@ -5,6 +5,7 @@ import com.danielealbano.androidremotecontrolmcp.data.model.BindingAddress
 import com.danielealbano.androidremotecontrolmcp.data.model.BuiltinPermissions
 import com.danielealbano.androidremotecontrolmcp.data.model.CertificateSource
 import com.danielealbano.androidremotecontrolmcp.data.model.CloudflareTunnelMode
+import com.danielealbano.androidremotecontrolmcp.data.model.InvalidSettingException
 import com.danielealbano.androidremotecontrolmcp.data.model.PlaceholderFormat
 import com.danielealbano.androidremotecontrolmcp.data.model.PrivacyModeConfig
 import com.danielealbano.androidremotecontrolmcp.data.model.RedactionMode
@@ -23,7 +24,13 @@ import kotlinx.coroutines.flow.Flow
  * and Services must not access DataStore directly.
  */
 @Suppress("TooManyFunctions")
-interface SettingsRepository : EventChannelSettings {
+interface SettingsRepository :
+    EventChannelSettings,
+    ArcTunnelSettings,
+    DownloadSettings,
+    ShellSettings,
+    ContactsSettings,
+    StarPromptSettings {
     /**
      * Observes the current server configuration. Emits a new [ServerConfig]
      * whenever any setting changes.
@@ -46,6 +53,19 @@ interface SettingsRepository : EventChannelSettings {
 
     /** Updates the network binding address. */
     suspend fun updateBindingAddress(bindingAddress: BindingAddress)
+
+    /**
+     * Updates the IP address the server binds to when the binding address is [BindingAddress.SPECIFIC]. It is saved
+     * as typed: the listener checks validate it before the server starts.
+     */
+    suspend fun updateSpecificBindAddress(address: String)
+
+    /**
+     * Updates the loopback port Cloudflare and ngrok forward to.
+     *
+     * @param port The new port value. Must pass [validatePort] first.
+     */
+    suspend fun updateTunnelLocalPort(port: Int)
 
     /**
      * Updates the bearer token used for MCP request authentication.
@@ -87,7 +107,8 @@ interface SettingsRepository : EventChannelSettings {
      *
      * This is a pure validation function with no I/O; it is intentionally non-suspending.
      *
-     * @return [Result.success] with the validated URL (possibly empty), or [Result.failure].
+     * @return [Result.success] with the validated URL (possibly empty), or [Result.failure] with an
+     *   [InvalidSettingException].
      */
     fun validatePublicUrlOverride(url: String): Result<String>
 
@@ -96,6 +117,10 @@ interface SettingsRepository : EventChannelSettings {
      *
      * Idempotent; MUST be invoked before the auth model is consumed by the server or the UI so a
      * previously-cleared-token user is not regressed into a token-required state.
+     *
+     * Also runs the one-time tunnel-provider migration (an install that ever wrote a tunnel setting without
+     * choosing a provider keeps Cloudflare), and sets the tunnel local port once: the server port for an existing
+     * install (unless its HTTPS kept its Cloudflare/ngrok tunnel off), otherwise a random port of 61000-65535.
      */
     suspend fun ensureAuthModelMigrated()
 
@@ -110,6 +135,12 @@ interface SettingsRepository : EventChannelSettings {
 
     /** Enables or disables the on-device MCP tool-call activity indicator. */
     suspend fun updateToolCallIndicatorEnabled(enabled: Boolean)
+
+    /** Updates the indicator wait in seconds, applied on the next server start. */
+    suspend fun updateToolCallIndicatorWaitSeconds(seconds: Int)
+
+    /** Returns the validated wait in seconds, or an [InvalidSettingException] when outside the range. */
+    fun validateToolCallIndicatorWaitSeconds(seconds: Int): Result<Int>
 
     /**
      * Observes the persisted server-running intent flag (`true` after ACTION_START, `false` after
@@ -139,7 +170,7 @@ interface SettingsRepository : EventChannelSettings {
      * This is a pure validation function with no I/O; it is intentionally
      * non-suspending so callers are not forced into a coroutine context.
      *
-     * @return [Result.success] with the validated port, or [Result.failure] with an [IllegalArgumentException].
+     * @return [Result.success] with the validated port, or [Result.failure] with an [InvalidSettingException].
      */
     fun validatePort(port: Int): Result<Int>
 
@@ -149,11 +180,14 @@ interface SettingsRepository : EventChannelSettings {
      * This is a pure validation function with no I/O; it is intentionally
      * non-suspending so callers are not forced into a coroutine context.
      *
-     * @return [Result.success] with the validated hostname, or [Result.failure] with an [IllegalArgumentException].
+     * @return [Result.success] with the validated hostname, or [Result.failure] with an [InvalidSettingException].
      */
     fun validateCertificateHostname(hostname: String): Result<String>
 
-    /** Updates the tunnel enabled toggle. */
+    /**
+     * Updates the tunnel enabled toggle. Turning a tunnel on (it was off) clears [registerCardDismissed], so the
+     * home-screen "Register with" card comes back.
+     */
     suspend fun updateTunnelEnabled(enabled: Boolean)
 
     /** Updates the tunnel provider type. */
@@ -183,15 +217,9 @@ interface SettingsRepository : EventChannelSettings {
      * This is a pure validation function with no I/O; it is intentionally
      * non-suspending so callers are not forced into a coroutine context.
      *
-     * @return [Result.success] with the validated limit, or [Result.failure] with an [IllegalArgumentException].
+     * @return [Result.success] with the validated limit, or [Result.failure] with an [InvalidSettingException].
      */
     fun validateFileSizeLimit(limitMb: Int): Result<Int>
-
-    /** Updates whether HTTP (non-HTTPS) downloads are allowed. */
-    suspend fun updateAllowHttpDownloads(enabled: Boolean)
-
-    /** Updates whether unverified HTTPS certificates are accepted for downloads. */
-    suspend fun updateAllowUnverifiedHttpsCerts(enabled: Boolean)
 
     /** Updates the download timeout in seconds. */
     suspend fun updateDownloadTimeout(seconds: Int)
@@ -209,7 +237,7 @@ interface SettingsRepository : EventChannelSettings {
      * This is a pure validation function with no I/O; it is intentionally
      * non-suspending so callers are not forced into a coroutine context.
      *
-     * @return [Result.success] with the validated timeout, or [Result.failure] with an [IllegalArgumentException].
+     * @return [Result.success] with the validated timeout, or [Result.failure] with an [InvalidSettingException].
      */
     fun validateDownloadTimeout(seconds: Int): Result<Int>
 
@@ -222,7 +250,7 @@ interface SettingsRepository : EventChannelSettings {
      * This is a pure validation function with no I/O; it is intentionally
      * non-suspending so callers are not forced into a coroutine context.
      *
-     * @return [Result.success] with the validated slug, or [Result.failure] with an [IllegalArgumentException].
+     * @return [Result.success] with the validated slug, or [Result.failure] with an [InvalidSettingException].
      */
     fun validateDeviceSlug(slug: String): Result<String>
 
@@ -271,6 +299,12 @@ interface SettingsRepository : EventChannelSettings {
 
     /** Emits whether the home-screen Privacy Mode callout card was dismissed (default false). */
     val privacyModeCardDismissed: Flow<Boolean>
+
+    /** Persists whether the home-screen "Register with" card was dismissed. */
+    suspend fun updateRegisterCardDismissed(dismissed: Boolean)
+
+    /** Emits whether the home-screen "Register with" card was dismissed (default false). */
+    val registerCardDismissed: Flow<Boolean>
 
     /** Emits whether automatic update checks are enabled (default true). */
     val autoUpdateCheckEnabled: Flow<Boolean>

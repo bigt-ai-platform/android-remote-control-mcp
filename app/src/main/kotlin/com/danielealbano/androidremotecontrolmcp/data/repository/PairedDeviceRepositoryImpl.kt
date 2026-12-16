@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.danielealbano.androidremotecontrolmcp.R
 import com.danielealbano.androidremotecontrolmcp.data.model.ServerLogEntry
 import com.danielealbano.androidremotecontrolmcp.di.PairedDevicesDataStore
 import com.danielealbano.androidremotecontrolmcp.mcp.pairing.ClaimedDevice
@@ -112,7 +113,11 @@ class PairedDeviceRepositoryImpl
                 val updated = snapshot.value.filterNot { it.id == deviceId }
                 if (updated.size != snapshot.value.size) {
                     persist(updated)
-                    serverLog.log(ServerLogEntry.Type.AUTH, "Paired device revoked: ${removed?.name ?: deviceId}")
+                    serverLog.log(
+                        ServerLogEntry.Type.AUTH,
+                        R.string.log_paired_device_revoked,
+                        removed?.name ?: deviceId,
+                    )
                 }
             }
         }
@@ -122,7 +127,7 @@ class PairedDeviceRepositoryImpl
                 seedLocked()
                 if (snapshot.value.isNotEmpty()) {
                     persist(emptyList())
-                    serverLog.log(ServerLogEntry.Type.AUTH, "All paired devices revoked")
+                    serverLog.log(ServerLogEntry.Type.AUTH, R.string.log_all_paired_devices_revoked)
                 }
             }
         }

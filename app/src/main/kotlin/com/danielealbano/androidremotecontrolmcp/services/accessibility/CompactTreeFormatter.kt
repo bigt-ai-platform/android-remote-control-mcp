@@ -10,12 +10,14 @@ import javax.inject.Inject
  * - Line 1: `note:structural-only nodes are omitted from the tree`
  * - Line 2: `note:certain elements are custom and will not be properly reported, ...`
  * - Line 3: `note:flags: on=onscreen off=offscreen clk=clickable lclk=longClickable
- *   foc=focusable scr=scrollable edt=editable ena=enabled`
+ *   foc=focusable scr=scrollable edt=editable ena=enabled pwd=password`
  * - Line 4: `note:offscreen items require scroll_to_node before interaction`
  * - Line 5: `app:<package> activity:<activity>`
  * - Line 6: `screen:<w>x<h> density:<dpi> orientation:<orientation>`
  * - Line 7: TSV header: `node_id\tclass\ttext\tdesc\tres_id\tbounds\tflags`
  * - Lines 8+: one TSV row per kept node (flat, no depth)
+ * - When a kept node has labelled actions: `Nodes with actions:`, a blank line, then `* <node_id>: <label>¦<label>`
+ *   per such node (see [NodeActionLabels])
  * - Line N: `hierarchy:`
  * - Lines N+1+: one line per kept node, indented by 2 spaces per nesting depth
  *
@@ -27,6 +29,7 @@ import javax.inject.Inject
  * - is longClickable
  * - is scrollable
  * - is editable
+ * - has labelled actions
  *
  * Filtered nodes are skipped in output, but their children are still
  * walked and may appear if they independently pass the filter.
@@ -71,17 +74,22 @@ class CompactTreeFormatter
 
             // Lines 8+: walk tree and append kept nodes
             val hierarchySb = StringBuilder()
+            val listed = mutableListOf<AccessibilityNodeData>()
             walkTree(
                 tree,
                 visitors =
                     listOf(
-                        { node, _ -> appendElementRow(sb, node) },
+                        { node, _ ->
+                            appendElementRow(sb, node)
+                            listed.add(node)
+                        },
                         { node, depth ->
                             repeat(depth) { hierarchySb.append(HIERARCHY_INDENT) }
                             hierarchySb.appendLine(node.id)
                         },
                     ),
             )
+            appendActionsSection(sb, listed)
             sb.appendLine(HIERARCHY_HEADER)
             sb.append(hierarchySb)
 
@@ -92,16 +100,17 @@ class CompactTreeFormatter
             node: AccessibilityNodeData,
             depth: Int = 0,
             visitors: List<(node: AccessibilityNodeData, depth: Int) -> Unit>,
+            options: ScreenStateFormatOptions = ScreenStateFormatOptions(),
         ) {
-            val isKept = shouldKeepNode(node)
-            if (isKept) {
+            val isListed = isListed(node, options)
+            if (isListed) {
                 for (visitor in visitors) {
                     visitor(node, depth)
                 }
             }
-            val childDepth = if (isKept) depth + 1 else depth
+            val childDepth = if (isListed) depth + 1 else depth
             for (child in node.children) {
-                walkTree(child, childDepth, visitors)
+                walkTree(child, childDepth, visitors, options)
             }
         }
 
@@ -131,11 +140,14 @@ class CompactTreeFormatter
          * Formats multi-window screen state as a compact string.
          *
          * Each window gets its own section with a header line containing window metadata,
-         * followed by a TSV column header and element rows.
+         * followed by a TSV column header and element rows, its actions section when a listed node
+         * has labelled actions, then its `hierarchy:` block unless [options] leaves it out. The
+         * default [options] give the full output.
          */
         fun formatMultiWindow(
             result: MultiWindowResult,
             screenInfo: ScreenInfo,
+            options: ScreenStateFormatOptions = ScreenStateFormatOptions(),
         ): String {
             val sb = StringBuilder()
 
@@ -148,7 +160,7 @@ class CompactTreeFormatter
             sb.appendLine(NOTE_LINE)
             sb.appendLine(NOTE_LINE_CUSTOM_ELEMENTS)
             sb.appendLine(NOTE_LINE_FLAGS_LEGEND)
-            sb.appendLine(NOTE_LINE_OFFSCREEN_HINT)
+            sb.appendLine(offscreenNote(options))
 
             // Screen info (global)
             sb.appendLine(
@@ -161,19 +173,23 @@ class CompactTreeFormatter
                 sb.appendLine(buildWindowHeader(windowData))
                 sb.appendLine(HEADER)
                 val hierarchySb = StringBuilder()
-                walkTree(
-                    windowData.tree,
-                    visitors =
-                        listOf(
-                            { node, _ -> appendElementRow(sb, node) },
-                            { node, depth ->
-                                repeat(depth) { hierarchySb.append(HIERARCHY_INDENT) }
-                                hierarchySb.appendLine(node.id)
-                            },
-                        ),
-                )
-                sb.appendLine(HIERARCHY_HEADER)
-                sb.append(hierarchySb)
+                val listed = mutableListOf<AccessibilityNodeData>()
+                val rowVisitor: (AccessibilityNodeData, Int) -> Unit = { node, _ ->
+                    appendElementRow(sb, node)
+                    listed.add(node)
+                }
+                val hierarchyVisitor: (AccessibilityNodeData, Int) -> Unit = { node, depth ->
+                    repeat(depth) { hierarchySb.append(HIERARCHY_INDENT) }
+                    hierarchySb.appendLine(node.id)
+                }
+                val visitors =
+                    if (options.includeHierarchy) listOf(rowVisitor, hierarchyVisitor) else listOf(rowVisitor)
+                walkTree(windowData.tree, visitors = visitors, options = options)
+                appendActionsSection(sb, listed)
+                if (options.includeHierarchy) {
+                    sb.appendLine(HIERARCHY_HEADER)
+                    sb.append(hierarchySb)
+                }
             }
 
             return sb.toString().trimEnd('\n')
@@ -211,7 +227,8 @@ class CompactTreeFormatter
                 node.clickable ||
                 node.longClickable ||
                 node.scrollable ||
-                node.editable
+                node.editable ||
+                node.actions.isNotEmpty()
 
         /**
          * Strips a fully-qualified class name to its simple name.
@@ -279,7 +296,7 @@ class CompactTreeFormatter
          * Builds the comma-separated flags string for a node.
          * The first flag is always `on` (onscreen) or `off` (offscreen).
          * Subsequent flags are appended only when `true`.
-         * Order: on/off, clk, lclk, foc, scr, edt, ena
+         * Order: on/off, clk, lclk, foc, scr, edt, ena, pwd
          */
         internal fun buildFlags(node: AccessibilityNodeData): String =
             buildString {
@@ -308,6 +325,10 @@ class CompactTreeFormatter
                     append(FLAG_SEPARATOR)
                     append(FLAG_ENABLED)
                 }
+                if (node.isPassword) {
+                    append(FLAG_SEPARATOR)
+                    append(FLAG_PASSWORD)
+                }
             }
 
         companion object {
@@ -326,9 +347,12 @@ class CompactTreeFormatter
                     "include_screenshot=true to see the screen and take what you see into account"
             const val NOTE_LINE_FLAGS_LEGEND =
                 "note:flags: on=onscreen off=offscreen clk=clickable lclk=longClickable " +
-                    "foc=focusable scr=scrollable edt=editable ena=enabled"
+                    "foc=focusable scr=scrollable edt=editable ena=enabled pwd=password"
             const val NOTE_LINE_OFFSCREEN_HINT =
                 "note:offscreen items require scroll_to_node before interaction"
+            const val NOTE_LINE_OFFSCREEN_OMITTED =
+                "note:offscreen nodes are not listed (include_offscreen=false); " +
+                    "call without it, or scroll, to see them"
             const val FLAG_ONSCREEN = "on"
             const val FLAG_OFFSCREEN = "off"
             const val FLAG_CLICKABLE = "clk"
@@ -337,7 +361,10 @@ class CompactTreeFormatter
             const val FLAG_SCROLLABLE = "scr"
             const val FLAG_EDITABLE = "edt"
             const val FLAG_ENABLED = "ena"
+            const val FLAG_PASSWORD = "pwd"
             const val HIERARCHY_HEADER = "hierarchy:"
+            const val ACTIONS_HEADER = "Nodes with actions:"
+            internal const val ACTIONS_ITEM_PREFIX = "* "
             internal const val HIERARCHY_INDENT = "  "
             private const val FLAG_SEPARATOR = ","
             const val HEADER =
@@ -354,10 +381,27 @@ class CompactTreeFormatter
 // (shouldKeepNode, buildWindowHeader, appendElementRow) and companion constants.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Total number of kept nodes across all windows (equals the number of TSV rows emitted). */
-internal fun CompactTreeFormatter.countKeptNodes(result: MultiWindowResult): Int {
+/** True when [node] gets a TSV row (and a hierarchy line) under [options]. */
+internal fun CompactTreeFormatter.isListed(
+    node: AccessibilityNodeData,
+    options: ScreenStateFormatOptions,
+): Boolean = shouldKeepNode(node) && (options.includeOffscreen || node.visible)
+
+/** The offscreen note line matching [options]. */
+private fun offscreenNote(options: ScreenStateFormatOptions): String =
+    if (options.includeOffscreen) {
+        CompactTreeFormatter.NOTE_LINE_OFFSCREEN_HINT
+    } else {
+        CompactTreeFormatter.NOTE_LINE_OFFSCREEN_OMITTED
+    }
+
+/** Total number of listed nodes across all windows under [options] (equals the number of TSV rows emitted). */
+internal fun CompactTreeFormatter.countKeptNodes(
+    result: MultiWindowResult,
+    options: ScreenStateFormatOptions = ScreenStateFormatOptions(),
+): Int {
     fun count(node: AccessibilityNodeData): Int {
-        var c = if (shouldKeepNode(node)) 1 else 0
+        var c = if (isListed(node, options)) 1 else 0
         for (child in node.children) c += count(child)
         return c
     }
@@ -371,7 +415,8 @@ internal fun CompactTreeFormatter.countKeptNodes(result: MultiWindowResult): Int
  * [CompactTreeFormatter.formatMultiWindow]; the only additions are the `page:` line and the
  * trailing cursor note. A window section is emitted only when it contributes at least one row to
  * this page. Each window's `hierarchy:` block lists the page's rows for that window PLUS their
- * kept-ancestors (kept-ancestor closure), preserving today's kept-depth indentation.
+ * listed ancestors (listed-ancestor closure), preserving the listed-depth indentation. The snapshot's
+ * [ScreenStateSnapshot.options] apply, so every page of a capture is rendered the same way.
  *
  * [page] MUST be within 1..[ScreenStateSnapshot.totalPages] (validated by the caller).
  */
@@ -383,14 +428,15 @@ internal fun CompactTreeFormatter.formatMultiWindowPage(
     val screenInfo = snapshot.screenInfo
     val startIndex = (page - 1) * CompactTreeFormatter.PAGE_SIZE
     val endIndexExclusive = minOf(page * CompactTreeFormatter.PAGE_SIZE, snapshot.totalKeptNodes)
-    val perWindowKept = result.windows.map { collectKeptNodes(this, it.tree) }
+    val options = snapshot.options
+    val perWindowKept = result.windows.map { collectKeptNodes(this, it.tree, options) }
 
     val sb = StringBuilder()
     if (result.degraded) sb.appendLine(CompactTreeFormatter.DEGRADATION_NOTE)
     sb.appendLine(CompactTreeFormatter.NOTE_LINE)
     sb.appendLine(CompactTreeFormatter.NOTE_LINE_CUSTOM_ELEMENTS)
     sb.appendLine(CompactTreeFormatter.NOTE_LINE_FLAGS_LEGEND)
-    sb.appendLine(CompactTreeFormatter.NOTE_LINE_OFFSCREEN_HINT)
+    sb.appendLine(offscreenNote(options))
     sb.appendLine(
         "screen:${screenInfo.width}x${screenInfo.height} " +
             "density:${screenInfo.densityDpi} orientation:${screenInfo.orientation}",
@@ -408,7 +454,7 @@ internal fun CompactTreeFormatter.formatMultiWindowPage(
         val overlapEnd = minOf(endIndexExclusive, windowEnd)
         if (overlapStart < overlapEnd) {
             val pageNodes = kept.subList(overlapStart - windowGlobalStart, overlapEnd - windowGlobalStart)
-            appendWindowPageSection(this, sb, windowData, pageNodes)
+            appendWindowPageSection(this, sb, windowData, pageNodes, options)
         }
         windowGlobalStart = windowEnd
     }
@@ -431,15 +477,16 @@ private fun buildPaginationNote(
             "fetched every page; stop once you have found what you need."
     }
 
-/** Pre-order list of kept nodes (same order/filter as walkTree's TSV emission). */
+/** Pre-order list of listed nodes (same order/filter as walkTree's TSV emission). */
 private fun collectKeptNodes(
     formatter: CompactTreeFormatter,
     root: AccessibilityNodeData,
+    options: ScreenStateFormatOptions,
 ): List<AccessibilityNodeData> {
     val out = ArrayList<AccessibilityNodeData>()
 
     fun walk(node: AccessibilityNodeData) {
-        if (formatter.shouldKeepNode(node)) out.add(node)
+        if (formatter.isListed(node, options)) out.add(node)
         for (child in node.children) walk(child)
     }
     walk(root)
@@ -447,15 +494,32 @@ private fun collectKeptNodes(
 }
 
 /**
- * Emits a window section for [pageNodes]: window header, TSV rows, and a `hierarchy:` block holding
- * those rows PLUS their kept-ancestors (kept-ancestor closure), at the same kept-depth indentation
- * as [CompactTreeFormatter.formatMultiWindow].
+ * Emits a window section for [pageNodes]: window header, TSV rows, the actions section of those rows,
+ * and (unless [options] leaves it out) a `hierarchy:` block holding those rows PLUS their listed
+ * ancestors (listed-ancestor closure), at the same listed-depth indentation as
+ * [CompactTreeFormatter.formatMultiWindow].
  */
 private fun appendWindowPageSection(
     formatter: CompactTreeFormatter,
     sb: StringBuilder,
     windowData: WindowData,
     pageNodes: List<AccessibilityNodeData>,
+    options: ScreenStateFormatOptions,
+) {
+    sb.appendLine(formatter.buildWindowHeader(windowData))
+    sb.appendLine(CompactTreeFormatter.HEADER)
+    for (node in pageNodes) formatter.appendElementRow(sb, node)
+    appendActionsSection(sb, pageNodes)
+    if (options.includeHierarchy) appendPageHierarchy(formatter, sb, windowData, pageNodes, options)
+}
+
+/** The `hierarchy:` block of a page: [pageNodes] plus their listed ancestors, by listed depth. */
+private fun appendPageHierarchy(
+    formatter: CompactTreeFormatter,
+    sb: StringBuilder,
+    windowData: WindowData,
+    pageNodes: List<AccessibilityNodeData>,
+    options: ScreenStateFormatOptions,
 ) {
     val pageNodeIds = pageNodes.mapTo(HashSet()) { it.id }
     val closure = HashSet<String>()
@@ -465,27 +529,43 @@ private fun appendWindowPageSection(
         for (child in node.children) {
             if (covers(child)) subtreeCovers = true
         }
-        if (subtreeCovers && formatter.shouldKeepNode(node)) closure.add(node.id)
+        if (subtreeCovers && formatter.isListed(node, options)) closure.add(node.id)
         return subtreeCovers
     }
     covers(windowData.tree)
 
-    sb.appendLine(formatter.buildWindowHeader(windowData))
-    sb.appendLine(CompactTreeFormatter.HEADER)
-    for (node in pageNodes) formatter.appendElementRow(sb, node)
     sb.appendLine(CompactTreeFormatter.HIERARCHY_HEADER)
 
     fun appendHierarchy(
         node: AccessibilityNodeData,
         depth: Int,
     ) {
-        val isKept = formatter.shouldKeepNode(node)
-        if (isKept && node.id in closure) {
+        val isListed = formatter.isListed(node, options)
+        if (isListed && node.id in closure) {
             repeat(depth) { sb.append(CompactTreeFormatter.HIERARCHY_INDENT) }
             sb.appendLine(node.id)
         }
-        val childDepth = if (isKept) depth + 1 else depth
+        val childDepth = if (isListed) depth + 1 else depth
         for (child in node.children) appendHierarchy(child, childDepth)
     }
     appendHierarchy(windowData.tree, 0)
+}
+
+/**
+ * Appends the actions section of [listed], the nodes one window section lists: [CompactTreeFormatter.ACTIONS_HEADER],
+ * a blank line, then `* <node_id>: <label>¦<label>` for each of them with labelled actions, in order. Nothing when
+ * none has any.
+ */
+internal fun appendActionsSection(
+    sb: StringBuilder,
+    listed: List<AccessibilityNodeData>,
+) {
+    if (listed.none { it.actions.isNotEmpty() }) return
+    sb.appendLine(CompactTreeFormatter.ACTIONS_HEADER)
+    sb.appendLine()
+    for (node in listed) {
+        if (node.actions.isEmpty()) continue
+        sb.append(CompactTreeFormatter.ACTIONS_ITEM_PREFIX).append(node.id).append(": ")
+        sb.appendLine(node.actions.joinToString(NodeActionLabels.SEPARATOR))
+    }
 }

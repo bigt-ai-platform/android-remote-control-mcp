@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import com.danielealbano.androidremotecontrolmcp.data.model.GeofenceZone
 import com.danielealbano.androidremotecontrolmcp.testutil.RecordingServerLogRepository
 import io.mockk.every
+import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
 import kotlinx.coroutines.Dispatchers
@@ -170,7 +171,16 @@ class GeofenceConfigRepositoryTest {
             // A main event-channel write rewrites the shared blob WITHOUT the geofence field.
             val changeLogger = SettingsChangeLogger(RecordingServerLogRepository(), Dispatchers.Unconfined, 0L)
             val settingsRepository =
-                SettingsRepositoryImpl(dataStore, changeLogger, EventChannelSettingsImpl(dataStore, changeLogger))
+                SettingsRepositoryImpl(
+                    dataStore,
+                    changeLogger,
+                    EventChannelSettingsImpl(dataStore, changeLogger),
+                    ArcTunnelSettingsImpl(dataStore, changeLogger),
+                    DownloadSettingsImpl(dataStore, changeLogger),
+                    ShellSettingsImpl(dataStore, changeLogger, mockk(relaxed = true)),
+                    ContactsSettingsImpl(dataStore),
+                    StarPromptSettingsImpl(dataStore),
+                )
             settingsRepository.updateNotificationChannelEnabled(true)
 
             // The dedicated geofence key must be untouched — the zone survives.

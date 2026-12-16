@@ -1,10 +1,13 @@
 package com.danielealbano.androidremotecontrolmcp.services.tunnel
 
+import com.danielealbano.androidremotecontrolmcp.R
+import com.danielealbano.androidremotecontrolmcp.data.model.ServerConfig
 import com.danielealbano.androidremotecontrolmcp.data.model.ServerLogEntry
 import com.danielealbano.androidremotecontrolmcp.data.model.TunnelProviderType
 import com.danielealbano.androidremotecontrolmcp.data.model.TunnelStatus
 import com.danielealbano.androidremotecontrolmcp.data.repository.ServerLogRepository
-import com.danielealbano.androidremotecontrolmcp.data.repository.SettingsRepository
+import com.danielealbano.androidremotecontrolmcp.data.repository.log
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -12,7 +15,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -30,9 +32,9 @@ import javax.inject.Singleton
 class TunnelManager
     @Inject
     constructor(
-        private val settingsRepository: SettingsRepository,
         private val cloudflareTunnelProviderFactory: Provider<CloudflareTunnelProvider>,
         private val ngrokTunnelProviderFactory: Provider<NgrokTunnelProvider>,
+        private val arcTunnelProviderFactory: Provider<ArcTunnelProvider>,
         private val serverLogRepository: ServerLogRepository,
     ) {
         private val _tunnelStatus = MutableStateFlow<TunnelStatus>(TunnelStatus.Disconnected)
@@ -43,18 +45,20 @@ class TunnelManager
         private var activeProvider: TunnelProvider? = null
         private var statusRelayJob: Job? = null
 
-        suspend fun start(localPort: Int) {
+        /**
+         * Starts the tunnel of [config], the configuration the server started with (its listeners follow it too):
+         * Cloudflare and ngrok forward to its tunnel local port, the free E2E tunnel serves through [listenerHost].
+         */
+        suspend fun start(
+            config: ServerConfig,
+            listenerHost: TunnelListenerHost,
+        ) {
             mutex.withLock {
-                val config = settingsRepository.serverConfig.first()
-
                 if (!config.tunnelEnabled) return
-
-                // A tunnel always targets an http://localhost origin, so it MUST NOT run while the
-                // server serves HTTPS. (The McpServerService start path enforces this too.)
-                if (config.httpsEnabled) return
 
                 val provider =
                     when (config.tunnelProvider) {
+                        TunnelProviderType.ARC_TUNNEL -> arcTunnelProviderFactory.get().also { it.bind(listenerHost) }
                         TunnelProviderType.CLOUDFLARE -> cloudflareTunnelProviderFactory.get()
                         TunnelProviderType.NGROK -> ngrokTunnelProviderFactory.get()
                     }
@@ -65,7 +69,7 @@ class TunnelManager
                     }
 
                 try {
-                    provider.start(localPort, config)
+                    provider.start(config.tunnelLocalPort, config)
                 } catch (
                     @Suppress("TooGenericExceptionCaught")
                     e: Exception,
@@ -81,16 +85,19 @@ class TunnelManager
         suspend fun stop() {
             mutex.withLock {
                 if (_tunnelStatus.value !is TunnelStatus.Disconnected) {
-                    serverLogRepository.log(ServerLogEntry.Type.TUNNEL, "Tunnel stopped")
+                    serverLogRepository.log(ServerLogEntry.Type.TUNNEL, R.string.log_tunnel_stopped)
                 }
 
                 statusRelayJob?.cancel()
                 statusRelayJob = null
 
-                activeProvider?.stop()
-                activeProvider = null
-
-                _tunnelStatus.value = TunnelStatus.Disconnected
+                // In a finally: a stop cancelled by the caller's timeout must still leave the tunnel shown as gone.
+                try {
+                    activeProvider?.stop()
+                } finally {
+                    activeProvider = null
+                    _tunnelStatus.value = TunnelStatus.Disconnected
+                }
             }
         }
     }

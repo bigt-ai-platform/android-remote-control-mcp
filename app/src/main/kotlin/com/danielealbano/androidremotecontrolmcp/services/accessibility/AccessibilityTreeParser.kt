@@ -4,6 +4,7 @@ import android.graphics.Rect
 import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import javax.inject.Inject
 
 /**
@@ -106,6 +107,7 @@ class AccessibilityTreeParser
             val extras = node.extras
             val webRole = extras?.getString(EXTRA_KEY_CHROME_ROLE)?.takeIf(String::isNotEmpty)
             val targetUrl = extras?.getString(EXTRA_KEY_TARGET_URL)?.takeIf(String::isNotEmpty)
+            val actions = NodeActionLabels.labelsOf(node)
 
             // Max depth protection: return current node as leaf without recursing into children
             if (depth >= MAX_TREE_DEPTH) {
@@ -131,6 +133,7 @@ class AccessibilityTreeParser
                         visible = visible,
                         webRole = webRole,
                         targetUrl = targetUrl,
+                        actions = actions,
                         children = emptyList(),
                     )
 
@@ -197,6 +200,7 @@ class AccessibilityTreeParser
                     visible = visible,
                     webRole = webRole,
                     targetUrl = targetUrl,
+                    actions = actions,
                     children = children,
                 )
 
@@ -221,16 +225,22 @@ class AccessibilityTreeParser
         fun isNodeVisible(node: AccessibilityNodeInfo): Boolean = node.isVisibleToUser
 
         /**
-         * Resolves the text of the node's label association ([AccessibilityNodeInfo.getLabeledBy]),
-         * preferring the label's text and falling back to its content description. Returns null when
-         * there is no label or it has no text. [getLabeledBy] can throw [IllegalStateException] on
-         * stale nodes, so failures are swallowed to null.
+         * Resolves the text of the node's first label association through
+         * [AccessibilityNodeInfoCompat.getLabeledByList] (the API 36 list getter, or the single-label getter it
+         * replaced on older releases), preferring the label's text and falling back to its content description.
+         * Returns null when there is no label or it has no text. Reading the label can throw
+         * [IllegalStateException] on stale nodes, so failures are swallowed to null.
          */
         private fun readLabeledByText(node: AccessibilityNodeInfo): String? =
             runCatching {
-                node.labeledBy?.let { label ->
-                    (label.text?.toString() ?: label.contentDescription?.toString())?.takeIf { it.isNotEmpty() }
-                }
+                AccessibilityNodeInfoCompat
+                    .wrap(node)
+                    .labeledByList
+                    .firstOrNull()
+                    ?.unwrap()
+                    ?.let { label ->
+                        (label.text?.toString() ?: label.contentDescription?.toString())?.takeIf { it.isNotEmpty() }
+                    }
             }.getOrNull()
 
         /**

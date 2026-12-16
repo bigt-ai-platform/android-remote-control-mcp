@@ -12,6 +12,7 @@ import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import android.view.Display
 import android.view.Gravity
@@ -21,6 +22,8 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.TextView
+import com.danielealbano.androidremotecontrolmcp.R
+import com.danielealbano.androidremotecontrolmcp.services.screencapture.ScreenshotPacer
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -49,7 +52,8 @@ class McpAccessibilityService : AccessibilityService() {
 
     private var cacheInvalidationDebouncer: CacheInvalidationDebouncer? = null
 
-    private var toolCallIndicatorView: View? = null
+    /** One pacer per service connection: the platform's interval is tracked per accessibility service connection. */
+    private val screenshotPacer = ScreenshotPacer(SystemClock::uptimeMillis)
 
     @Volatile
     private var currentPackageName: String? = null
@@ -72,6 +76,15 @@ class McpAccessibilityService : AccessibilityService() {
             )
 
         configureServiceInfo()
+
+        toolCallIndicator.onConnected(
+            ToolCallIndicatorWindow(
+                getSystemService(Context.WINDOW_SERVICE) as WindowManager,
+                ::createToolCallIndicatorView,
+                ::createToolCallIndicatorLayoutParams,
+            ),
+            getString(R.string.tool_call_indicator_waiting),
+        ) { toolName, packageId -> toolCallIndicatorText(toolName, resources, packageId, packageManager) }
 
         Log.i(TAG, "Accessibility service connected")
     }
@@ -136,7 +149,7 @@ class McpAccessibilityService : AccessibilityService() {
         currentPackageName = null
         currentActivityName = null
         inputMethodInstance = null
-        removeToolCallIndicator()
+        toolCallIndicator.onDisconnected()
         instance = null
 
         super.onDestroy()
@@ -245,26 +258,6 @@ class McpAccessibilityService : AccessibilityService() {
         return method
     }
 
-    private fun showToolCallIndicatorInternal(toolName: String) {
-        val windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-        val textView = (toolCallIndicatorView as? TextView) ?: createToolCallIndicatorView()
-        textView.text = "MCP controlling · ${formatToolName(toolName)}"
-        if (toolCallIndicatorView == null) {
-            runCatching {
-                windowManager.addView(textView, createToolCallIndicatorLayoutParams())
-                toolCallIndicatorView = textView
-            }.onFailure { Log.w(TAG, "Could not show MCP tool-call indicator", it) }
-        }
-    }
-
-    private fun removeToolCallIndicator() {
-        val view = toolCallIndicatorView ?: return
-        toolCallIndicatorView = null
-        val windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-        runCatching { windowManager.removeView(view) }
-            .onFailure { Log.w(TAG, "Could not remove MCP tool-call indicator", it) }
-    }
-
     private fun createToolCallIndicatorView(): TextView {
         val horizontalPadding = TOOL_INDICATOR_HORIZONTAL_PADDING_DP.dpToPx()
         val verticalPadding = TOOL_INDICATOR_VERTICAL_PADDING_DP.dpToPx()
@@ -332,12 +325,16 @@ class McpAccessibilityService : AccessibilityService() {
 
     /**
      * Takes a screenshot using AccessibilityService.takeScreenshot() API.
-     * Does NOT require user consent.
+     * Does NOT require user consent. Captures are spaced out by [screenshotPacer], since the platform
+     * rejects requests that arrive too close together.
      *
-     * @param timeoutMs Maximum time to wait for screenshot capture.
+     * @param timeoutMs Maximum time to wait for screenshot capture (the pacing wait is not included).
      * @return Bitmap of the screenshot, or null if capture failed or timed out.
      */
     suspend fun takeScreenshotBitmap(timeoutMs: Long = SCREENSHOT_TIMEOUT_MS): Bitmap? =
+        screenshotPacer.paced { captureScreenshotBitmap(timeoutMs) }
+
+    private suspend fun captureScreenshotBitmap(timeoutMs: Long): Bitmap? =
         withTimeoutOrNull(timeoutMs) {
             suspendCancellableCoroutine { continuation ->
                 val executor = Executor { it.run() }
@@ -423,25 +420,49 @@ class McpAccessibilityService : AccessibilityService() {
         var inputMethodInstance: McpInputMethod? = null
             private set
 
-        fun showToolCallIndicator(toolName: String) {
-            if (instance == null) return
-            Handler(Looper.getMainLooper()).post {
-                instance?.showToolCallIndicatorInternal(toolName)
-            }
-        }
+        /**
+         * Posted only while a service is connected: with none there is no window, and the next connect reads the
+         * state. It holds because [onServiceConnected] sets [instance] before [ToolCallIndicatorController.onConnected]
+         * and [onDestroy] calls [ToolCallIndicatorController.onDisconnected] before clearing it.
+         */
+        private val toolCallIndicator =
+            ToolCallIndicatorController(
+                post = { block -> postWhileConnected(instance, { Handler(Looper.getMainLooper()).post(it) }, block) },
+                scheduleHide = { delay, block ->
+                    val handler = Handler(Looper.getMainLooper())
+                    val task = Runnable(block)
+                    val cancel: () -> Unit = { handler.removeCallbacks(task) }
+                    handler.postDelayed(task, delay)
+                    cancel
+                },
+            )
 
-        fun hideToolCallIndicator() {
-            val service = instance ?: return
-            Handler(Looper.getMainLooper()).post {
-                if (instance === service) {
-                    service.removeToolCallIndicator()
-                }
-            }
-        }
+        /** Turns the tool-call indicator on or off for the running MCP server ([ToolCallIndicatorController]). */
+        fun setToolCallIndicatorEnabled(
+            enabled: Boolean,
+            waitSeconds: Int,
+        ) = toolCallIndicator.setEnabled(enabled, waitSeconds)
+
+        fun showToolCallIndicator(
+            toolName: String,
+            appPackageId: String? = null,
+        ) = toolCallIndicator.show(toolName, appPackageId)
+
+        fun finishToolCallIndicator() = toolCallIndicator.finish()
     }
 }
 
-internal fun formatToolName(toolName: String): String = toolName.replace('_', ' ').replaceFirstChar { it.uppercase() }
+/**
+ * Posts [block] with [post] while [service] is connected (not null), else drops it. Top-level so it can be
+ * unit-tested without instantiating the service.
+ */
+internal fun postWhileConnected(
+    service: Any?,
+    post: (() -> Unit) -> Unit,
+    block: () -> Unit,
+) {
+    if (service != null) post(block)
+}
 
 /**
  * Returns true if [eventType] is a structural window change after which cached node bounds may be

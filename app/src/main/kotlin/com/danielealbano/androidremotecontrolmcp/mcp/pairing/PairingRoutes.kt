@@ -1,8 +1,10 @@
 package com.danielealbano.androidremotecontrolmcp.mcp.pairing
 
+import com.danielealbano.androidremotecontrolmcp.R
 import com.danielealbano.androidremotecontrolmcp.data.model.ServerLogEntry
 import com.danielealbano.androidremotecontrolmcp.data.repository.PairedDeviceRepository
 import com.danielealbano.androidremotecontrolmcp.data.repository.ServerLogRepository
+import com.danielealbano.androidremotecontrolmcp.data.repository.log
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
@@ -67,12 +69,12 @@ fun Route.installPairingRoutes(deps: PairingRouteDeps) {
             return@post
         }
         if (!deps.codeRegistry.consume(code)) {
-            deps.serverLog.log(ServerLogEntry.Type.AUTH, "Pairing claim failed from $address")
+            deps.serverLog.log(ServerLogEntry.Type.AUTH, R.string.log_pairing_claim_failed, address)
             call.respondPairError(HttpStatusCode.NotFound, "invalid_code", "invalid or expired pairing code")
             return@post
         }
         val claimed = deps.deviceRepository.claim(body?.name?.take(NAME_MAX), System.currentTimeMillis())
-        deps.serverLog.log(ServerLogEntry.Type.AUTH, "Device paired: ${claimed.device.name ?: claimed.device.id}")
+        deps.serverLog.log(ServerLogEntry.Type.AUTH, R.string.log_device_paired, claimed.device.name ?: claimed.device.id)
         call.respondText(
             McpJson.encodeToString(
                 PairClaimResponse.serializer(),

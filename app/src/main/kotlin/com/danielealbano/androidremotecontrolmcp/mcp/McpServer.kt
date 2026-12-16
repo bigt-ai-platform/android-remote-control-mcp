@@ -5,15 +5,23 @@ import com.danielealbano.androidremotecontrolmcp.BuildConfig
 import com.danielealbano.androidremotecontrolmcp.data.model.ServerConfig
 import com.danielealbano.androidremotecontrolmcp.data.model.ServerLogEntry
 import com.danielealbano.androidremotecontrolmcp.data.repository.ServerLogRepository
+import com.danielealbano.androidremotecontrolmcp.data.repository.logAuthFailure
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthAccessValidator
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthRouteDeps
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.installOAuthRoutes
 import com.danielealbano.androidremotecontrolmcp.mcp.pairing.PairingRouteDeps
 import com.danielealbano.androidremotecontrolmcp.mcp.pairing.installPairingRoutes
 import com.danielealbano.androidremotecontrolmcp.services.sharing.EphemeralFileLinkService
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.TunnelClientAddresses
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.TunnelListenerHost
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.TunnelTlsContext
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.TunnelTlsMaterial
+import com.danielealbano.androidremotecontrolmcp.utils.NetworkUtils
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
+import io.ktor.server.application.ApplicationCallPipeline
 import io.ktor.server.engine.EmbeddedServer
+import io.ktor.server.engine.connector
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.engine.sslConnector
 import io.ktor.server.netty.Netty
@@ -23,9 +31,14 @@ import io.ktor.server.response.respondBytes
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
 import io.ktor.server.routing.routing
+import io.netty.handler.ssl.SslContext
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import java.io.IOException
+import java.net.InetSocketAddress
+import java.net.ServerSocket
 import java.security.KeyStore
+import java.security.SecureRandom
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** TLS material for the HTTPS listener; null when HTTPS is disabled or no certificate is loaded. */
@@ -50,6 +63,11 @@ class HttpsMaterial(
  * @param deps The OAuth authorization-server and pairing collaborators (OAuth used only when
  *   `config.oauthEnabled`; pairing routes mounted when any auth method is enabled).
  * @param serverLog Disk-backed server log sink (auth-failure and, via collaborators, OAuth events).
+ * @param inFlightToolCalls The running tool calls `notifications/cancelled` cancels; MUST be the instance the tools
+ *   are registered with.
+ * @param localhostTunnelPort The port of the plain HTTP listener on 127.0.0.1 a Cloudflare or ngrok tunnel forwards
+ *   to, serving the same application as the main listener; null when none is needed
+ *   (see [McpListenerRules.tunnelListenerPort]).
  */
 class McpServer(
     private val config: ServerConfig,
@@ -58,9 +76,25 @@ class McpServer(
     private val ephemeralFileLinkService: EphemeralFileLinkService,
     private val deps: McpServerDeps,
     private val serverLog: ServerLogRepository,
-) {
+    private val inFlightToolCalls: InFlightToolCalls,
+    private val localhostTunnelPort: Int?,
+) : TunnelListenerHost {
     @Volatile
     private var server: EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration>? = null
+
+    /** The plain HTTP loopback listener a Cloudflare or ngrok tunnel forwards to, when one is needed. */
+    @Volatile
+    private var localhostListener: EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration>? = null
+
+    @Volatile
+    private var tunnelListener: EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration>? = null
+    override val clientAddresses = TunnelClientAddresses()
+
+    /** Test seam: the random loopback port source of the tunnel listener. */
+    internal var tunnelPortChooser: () -> Int = ::randomPort
+
+    /** Test seam: runs between the bind probes and the start of the listeners. */
+    internal var afterBindProbes: () -> Unit = {}
     private val running = AtomicBoolean(false)
 
     private val accessValidator =
@@ -76,24 +110,61 @@ class McpServer(
             return
         }
 
-        Log.i(TAG, "Starting MCP server on ${config.bindingAddress.address}:${config.port}")
+        Log.i(TAG, "Starting MCP server on ${NetworkUtils.urlHost(config.bindHost)}:${config.port}")
+
+        // A port taken between its probe and the bind fails naming the address too
+        fun EmbeddedServer<*, *>.listen(
+            host: String,
+            port: Int,
+        ) {
+            try {
+                start(wait = false)
+            } catch (e: IOException) {
+                throw NetworkUtils.cannotListen(host, port, e)
+            }
+        }
 
         try {
+            // A bind failure fails the start at once, with the address in the message: a Netty engine that cannot bind
+            // takes seconds to shut its event loops down, and reports a bare "Address already in use"
+            NetworkUtils.requireCanListen(config.bindHost, config.port)
+            localhostTunnelPort?.let { NetworkUtils.requireCanListen(LOOPBACK, it) }
+            afterBindProbes()
             server =
                 if (config.httpsEnabled && httpsMaterial != null) {
                     createHttpsServer()
                 } else {
-                    createHttpServer()
+                    createHttpServer(config.bindHost, config.port)
                 }
 
-            server?.start(wait = false)
+            server?.listen(config.bindHost, config.port)
+            // Same application, same authentication: plain HTTP on 127.0.0.1:<tunnel local port>
+            localhostTunnelPort?.let { port ->
+                val listener = createHttpServer(LOOPBACK, port)
+                localhostListener = listener
+                listener.listen(LOOPBACK, port)
+            }
             Log.i(TAG, "MCP server started successfully")
         } catch (e: Exception) {
-            server = null
+            stopListeners(0, 0)
             running.set(false)
             Log.e(TAG, "Failed to start MCP server", e)
             throw e
         }
+    }
+
+    private fun stopListeners(
+        gracePeriodMillis: Long,
+        timeoutMillis: Long,
+    ) {
+        server?.stop(gracePeriodMillis, timeoutMillis)
+        server = null
+        // Like the free E2E tunnel's listener: the tunnel it serves is stopped before the server
+        localhostListener?.stop(
+            TUNNEL_STOP_GRACE_MS.coerceAtMost(gracePeriodMillis),
+            TUNNEL_STOP_TIMEOUT_MS.coerceAtMost(timeoutMillis),
+        )
+        localhostListener = null
     }
 
     /**
@@ -119,19 +190,22 @@ class McpServer(
         ) {
             Log.w(TAG, "MCP SDK server close did not complete within ${timeoutMillis}ms", e)
         }
-        server?.stop(gracePeriodMillis, timeoutMillis)
-        server = null
+        stopListeners(gracePeriodMillis, timeoutMillis)
+        stopTlsListener()
         Log.i(TAG, "MCP server stopped")
     }
 
     fun isRunning(): Boolean = running.get()
 
-    private fun createHttpServer(): EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration> =
+    private fun createHttpServer(
+        host: String,
+        port: Int,
+    ): EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration> =
         embeddedServer(
             factory = Netty,
-            port = config.port,
-            host = config.bindingAddress.address,
-            module = { configureApplication() },
+            port = port,
+            host = host,
+            module = { configureApplication(ClientIpSource.of(config)) },
         )
 
     private fun createHttpsServer(): EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration> {
@@ -145,15 +219,95 @@ class McpServer(
                     keyStorePassword = { material.keyStorePassword },
                     privateKeyPassword = { material.keyStorePassword },
                 ) {
-                    host = config.bindingAddress.address
+                    host = config.bindHost
                     port = config.port
                 }
             },
-            module = { configureApplication() },
+            // A tunnel never forwards to this listener: Cloudflare and ngrok get their own plain HTTP one.
+            module = { configureApplication(ClientIpSource.SOCKET_PEER) },
         )
     }
 
-    private fun io.ktor.server.application.Application.configureApplication() {
+    @Synchronized
+    override fun startTlsListener(
+        material: TunnelTlsMaterial,
+        port: Int?,
+        onRequest: () -> Unit,
+    ): Int {
+        check(running.get()) { "MCP server is not running" }
+        check(tunnelListener == null) { "Tunnel listener is already running" }
+        val sslContext = TunnelTlsContext.create(material)
+        val attempts = if (port == null) TUNNEL_RANDOM_PORT_ATTEMPTS else TUNNEL_FIXED_PORT_ATTEMPTS
+        var lastError: IOException? = null
+        repeat(attempts) { attempt ->
+            val candidate = port ?: tunnelPortChooser()
+            var engine: EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration>? = null
+            try {
+                // Probe with a plain socket first: on a failed bind Ktor's Netty engine shuts its event loops down
+                // with a 2 s quiet period (twice), so a held port would cost seconds per attempt. A port taken
+                // between the probe and the engine bind still fails through the engine below.
+                ServerSocket().use { it.bind(InetSocketAddress(LOOPBACK, candidate)) }
+                engine = createTunnelListener(sslContext, candidate, onRequest)
+                engine.start(wait = false)
+                tunnelListener = engine
+                Log.i(TAG, "Tunnel listener started on 127.0.0.1:$candidate")
+                return candidate
+            } catch (e: IOException) {
+                lastError = e
+                engine?.stop(0, 0)
+                Log.w(TAG, "Tunnel listener port $candidate unavailable (attempt ${attempt + 1})")
+                if (port != null && attempt < attempts - 1) Thread.sleep(TUNNEL_PORT_RETRY_MS)
+            }
+        }
+        throw IllegalStateException("No loopback port for the tunnel listener after $attempts attempts", lastError)
+    }
+
+    @Synchronized
+    override fun stopTlsListener() {
+        tunnelListener?.stop(TUNNEL_STOP_GRACE_MS, TUNNEL_STOP_TIMEOUT_MS)
+        tunnelListener = null
+    }
+
+    private fun randomPort(): Int = SecureRandom().nextInt(TUNNEL_PORT_MAX - TUNNEL_PORT_MIN + 1) + TUNNEL_PORT_MIN
+
+    /**
+     * A plain loopback connector with [sslContext]'s TLS handler first in the pipeline (see [TunnelTlsContext]).
+     * Behind it Ktor's cleartext HTTP/2 handler serves both protocols: an ALPN `h2` client sends the HTTP/2
+     * preface (prior knowledge), an `http/1.1` or ALPN-less client sends HTTP/1.1.
+     */
+    private fun createTunnelListener(
+        sslContext: SslContext,
+        port: Int,
+        onRequest: () -> Unit,
+    ): EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration> =
+        embeddedServer(
+            factory = Netty,
+            configure = {
+                connector {
+                    host = LOOPBACK
+                    this.port = port
+                }
+                enableHttp2 = true
+                enableH2c = true
+                channelPipelineConfig = {
+                    if (get(TunnelTlsContext.HANDLER_NAME) == null) {
+                        val tls = TunnelTlsContext.newHandler(sslContext, channel().alloc())
+                        addFirst(TunnelTlsContext.HANDLER_NAME, tls)
+                    }
+                }
+            },
+            module = {
+                // Nothing on the way here sets or strips a header, as TLS ends on the phone, and the peer is loopback.
+                resolveTunnelClients(clientAddresses)
+                configureApplication(ClientIpSource.FREE_TUNNEL)
+                intercept(ApplicationCallPipeline.Monitoring) { onRequest() }
+            },
+        )
+
+    private fun io.ktor.server.application.Application.configureApplication(clientIpSource: ClientIpSource) {
+        captureHttp2Authority()
+        markClientIpSource(clientIpSource)
+
         // Base plugins in the canonical order (ContentNegotiation → CORS → auth). CORS MUST precede
         // auth so browser preflight OPTIONS (no Authorization header) are answered by CORS instead of
         // being failed closed by auth. The order lives in installMcpBasePlugins so it stays consistent
@@ -172,7 +326,7 @@ class McpServer(
             validatePairedToken = { token -> deps.pairing.deviceRepository.validate(token, System.currentTimeMillis()) }
             excludedPaths = setOf("/health", "/register", "/token", "/authorize", "/authorize/status", "/pair/claim")
             excludedPathPrefixes = setOf(EphemeralFileLinkService.PATH_PREFIX, "/.well-known/")
-            onAuthFailure = { serverLog.log(ServerLogEntry.Type.AUTH, "Authentication failed from $it") }
+            onAuthFailure = { serverLog.logAuthFailure(it) }
         }
 
         // Health check endpoint — unauthenticated, installed before MCP routes.
@@ -225,7 +379,10 @@ class McpServer(
 
         // MCP Stateless Streamable HTTP transport at /mcp, plus the per-request base-URL element
         // scoped to that route. See installMcpStatelessTransport for the rationale.
-        installMcpStatelessTransport(publicUrlOverride = config.publicUrlOverride) {
+        installMcpStatelessTransport(
+            publicUrlOverride = config.publicUrlOverride,
+            inFlightToolCalls = inFlightToolCalls,
+        ) {
             mcpSdkServer
         }
     }
@@ -234,5 +391,13 @@ class McpServer(
         private const val TAG = "MCP:McpServer"
         private const val DEFAULT_GRACE_PERIOD_MS = 1000L
         private const val DEFAULT_TIMEOUT_MS = 5000L
+        private const val LOOPBACK = "127.0.0.1"
+        private const val TUNNEL_PORT_MIN = 49152
+        private const val TUNNEL_PORT_MAX = 65535
+        private const val TUNNEL_RANDOM_PORT_ATTEMPTS = 20
+        private const val TUNNEL_FIXED_PORT_ATTEMPTS = 4
+        private const val TUNNEL_PORT_RETRY_MS = 250L
+        private const val TUNNEL_STOP_GRACE_MS = 100L
+        private const val TUNNEL_STOP_TIMEOUT_MS = 500L
     }
 }

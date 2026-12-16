@@ -4,6 +4,12 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
+import com.danielealbano.androidremotecontrolmcp.data.repository.ArcTunnelSettings
+import com.danielealbano.androidremotecontrolmcp.data.repository.ArcTunnelSettingsImpl
+import com.danielealbano.androidremotecontrolmcp.data.repository.ContactsSettings
+import com.danielealbano.androidremotecontrolmcp.data.repository.ContactsSettingsImpl
+import com.danielealbano.androidremotecontrolmcp.data.repository.DownloadSettings
+import com.danielealbano.androidremotecontrolmcp.data.repository.DownloadSettingsImpl
 import com.danielealbano.androidremotecontrolmcp.data.repository.EventChannelSettings
 import com.danielealbano.androidremotecontrolmcp.data.repository.EventChannelSettingsImpl
 import com.danielealbano.androidremotecontrolmcp.data.repository.OAuthClientRepository
@@ -14,16 +20,23 @@ import com.danielealbano.androidremotecontrolmcp.data.repository.ServerLogReposi
 import com.danielealbano.androidremotecontrolmcp.data.repository.ServerLogRepositoryImpl
 import com.danielealbano.androidremotecontrolmcp.data.repository.SettingsRepository
 import com.danielealbano.androidremotecontrolmcp.data.repository.SettingsRepositoryImpl
+import com.danielealbano.androidremotecontrolmcp.data.repository.StarPromptSettings
+import com.danielealbano.androidremotecontrolmcp.data.repository.StarPromptSettingsImpl
 import com.danielealbano.androidremotecontrolmcp.geo.DbIpGeoResolver
 import com.danielealbano.androidremotecontrolmcp.geo.GeoIpResolver
+import com.danielealbano.androidremotecontrolmcp.mcp.McpListenerRules
+import com.danielealbano.androidremotecontrolmcp.mcp.McpListenerRulesImpl
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.AuthorizationCodeStore
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.AuthorizationCodeStoreImpl
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.JwtTokenService
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.JwtTokenServiceImpl
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthApprovalCoordinator
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthApprovalCoordinatorImpl
+import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthHttpFetcher
+import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OkHttpOAuthHttpFetcher
 import com.danielealbano.androidremotecontrolmcp.mcp.pairing.PairingCodeRegistry
 import com.danielealbano.androidremotecontrolmcp.mcp.pairing.PairingCodeRegistryImpl
+import com.danielealbano.androidremotecontrolmcp.mcp.tools.ToolUsageRecorder
 import com.danielealbano.androidremotecontrolmcp.privacy.PrivacyPipeline
 import com.danielealbano.androidremotecontrolmcp.privacy.PrivacyPipelineImpl
 import com.danielealbano.androidremotecontrolmcp.privacy.model.PrivacyModelStore
@@ -41,14 +54,32 @@ import com.danielealbano.androidremotecontrolmcp.services.accessibility.TypeInpu
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.TypeInputControllerImpl
 import com.danielealbano.androidremotecontrolmcp.services.apps.AppManager
 import com.danielealbano.androidremotecontrolmcp.services.apps.AppManagerImpl
+import com.danielealbano.androidremotecontrolmcp.services.calendar.AndroidCalendarPlatform
+import com.danielealbano.androidremotecontrolmcp.services.calendar.CalendarManager
+import com.danielealbano.androidremotecontrolmcp.services.calendar.CalendarManagerImpl
+import com.danielealbano.androidremotecontrolmcp.services.calendar.CalendarPlatform
+import com.danielealbano.androidremotecontrolmcp.services.calls.AndroidCallLogPlatform
+import com.danielealbano.androidremotecontrolmcp.services.calls.AndroidCallsPlatform
+import com.danielealbano.androidremotecontrolmcp.services.calls.CallLogPlatform
+import com.danielealbano.androidremotecontrolmcp.services.calls.CallsManager
+import com.danielealbano.androidremotecontrolmcp.services.calls.CallsManagerImpl
+import com.danielealbano.androidremotecontrolmcp.services.calls.CallsPlatform
 import com.danielealbano.androidremotecontrolmcp.services.camera.CameraProvider
 import com.danielealbano.androidremotecontrolmcp.services.camera.CameraProviderImpl
 import com.danielealbano.androidremotecontrolmcp.services.channel.EventDispatcher
 import com.danielealbano.androidremotecontrolmcp.services.channel.EventDispatcherImpl
+import com.danielealbano.androidremotecontrolmcp.services.contacts.AndroidContactsPlatform
+import com.danielealbano.androidremotecontrolmcp.services.contacts.ContactsManager
+import com.danielealbano.androidremotecontrolmcp.services.contacts.ContactsManagerImpl
+import com.danielealbano.androidremotecontrolmcp.services.contacts.ContactsPlatform
 import com.danielealbano.androidremotecontrolmcp.services.intents.IntentDispatcher
 import com.danielealbano.androidremotecontrolmcp.services.intents.IntentDispatcherImpl
+import com.danielealbano.androidremotecontrolmcp.services.mcp.McpServerStarter
+import com.danielealbano.androidremotecontrolmcp.services.mcp.McpServerStarterImpl
 import com.danielealbano.androidremotecontrolmcp.services.notifications.NotificationProvider
 import com.danielealbano.androidremotecontrolmcp.services.notifications.NotificationProviderImpl
+import com.danielealbano.androidremotecontrolmcp.services.power.ScreenWaker
+import com.danielealbano.androidremotecontrolmcp.services.power.ScreenWakerImpl
 import com.danielealbano.androidremotecontrolmcp.services.screencapture.ApiLevelProvider
 import com.danielealbano.androidremotecontrolmcp.services.screencapture.DefaultApiLevelProvider
 import com.danielealbano.androidremotecontrolmcp.services.screencapture.ScreenCaptureProvider
@@ -57,6 +88,11 @@ import com.danielealbano.androidremotecontrolmcp.services.sharing.EphemeralFileL
 import com.danielealbano.androidremotecontrolmcp.services.sharing.EphemeralFileLinkServiceImpl
 import com.danielealbano.androidremotecontrolmcp.services.sharing.SharedContentInbox
 import com.danielealbano.androidremotecontrolmcp.services.sharing.SharedContentInboxImpl
+import com.danielealbano.androidremotecontrolmcp.services.shell.AppRestarter
+import com.danielealbano.androidremotecontrolmcp.services.shell.AppRestarterImpl
+import com.danielealbano.androidremotecontrolmcp.services.star.StarPromptUsageRecorder
+import com.danielealbano.androidremotecontrolmcp.services.storage.DownloadHttpClient
+import com.danielealbano.androidremotecontrolmcp.services.storage.DownloadHttpClientImpl
 import com.danielealbano.androidremotecontrolmcp.services.storage.FileOperationProvider
 import com.danielealbano.androidremotecontrolmcp.services.storage.FileOperationProviderImpl
 import com.danielealbano.androidremotecontrolmcp.services.storage.MediaStoreFileOperations
@@ -67,6 +103,19 @@ import com.danielealbano.androidremotecontrolmcp.services.storage.StorageLocatio
 import com.danielealbano.androidremotecontrolmcp.services.storage.StorageLocationProviderImpl
 import com.danielealbano.androidremotecontrolmcp.services.tunnel.AndroidCloudflareBinaryResolver
 import com.danielealbano.androidremotecontrolmcp.services.tunnel.CloudflaredBinaryResolver
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.AndroidArcTunnelKeyStore
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelCtAlerts
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelCtAlertsImpl
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelEnrollment
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelEnrollmentImpl
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelKeyStore
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelRenewals
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelRenewalsImpl
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelReportedDevice
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelServiceAlerts
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelServiceAlertsImpl
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelServiceStatus
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelServiceStatusImpl
 import com.danielealbano.androidremotecontrolmcp.services.update.AppVersionProvider
 import com.danielealbano.androidremotecontrolmcp.services.update.BuildConfigAppVersionProvider
 import com.danielealbano.androidremotecontrolmcp.services.update.OtaManifestChecker
@@ -163,6 +212,13 @@ object AppModule {
     fun providePrivacyModelStore(
         @ApplicationContext context: Context,
     ): PrivacyModelStore = PrivacyModelStore(context.filesDir)
+
+    /**
+     * Provides what the phone reports about itself to the free E2E tunnel service, read from `Build` once.
+     */
+    @Provides
+    @Singleton
+    fun provideArcTunnelReportedDevice(): ArcTunnelReportedDevice = ArcTunnelReportedDevice.fromBuild()
 }
 
 @Module
@@ -179,6 +235,25 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindEventChannelSettings(impl: EventChannelSettingsImpl): EventChannelSettings
+
+    /** Binds the free E2E tunnel settings slice delegated to by [SettingsRepositoryImpl]. */
+    @Binds
+    @Singleton
+    abstract fun bindArcTunnelSettings(impl: ArcTunnelSettingsImpl): ArcTunnelSettings
+
+    @Binds
+    @Singleton
+    abstract fun bindDownloadSettings(impl: DownloadSettingsImpl): DownloadSettings
+
+    /** Binds the contacts tools' settings slice delegated to by [SettingsRepositoryImpl]. */
+    @Binds
+    @Singleton
+    abstract fun bindContactsSettings(impl: ContactsSettingsImpl): ContactsSettings
+
+    /** Binds the GitHub star card's settings slice delegated to by [SettingsRepositoryImpl]. */
+    @Binds
+    @Singleton
+    abstract fun bindStarPromptSettings(impl: StarPromptSettingsImpl): StarPromptSettings
 
     /** Binds the persisted OAuth client registry. */
     @Binds
@@ -208,6 +283,18 @@ abstract class ServiceModule {
     @Binds
     @Singleton
     abstract fun bindAccessibilityNodeCache(impl: AccessibilityNodeCacheImpl): AccessibilityNodeCache
+
+    @Binds
+    abstract fun bindAppRestarter(impl: AppRestarterImpl): AppRestarter
+
+    @Binds
+    @Singleton
+    abstract fun bindMcpServerStarter(impl: McpServerStarterImpl): McpServerStarter
+
+    /** Binds the recorder of the days with a successful tool call (GitHub star card). */
+    @Binds
+    @Singleton
+    abstract fun bindToolUsageRecorder(impl: StarPromptUsageRecorder): ToolUsageRecorder
 
     @Binds
     @Singleton
@@ -250,7 +337,19 @@ abstract class ServiceModule {
 
     @Binds
     @Singleton
+    abstract fun bindDownloadHttpClient(impl: DownloadHttpClientImpl): DownloadHttpClient
+
+    @Binds
+    @Singleton
+    abstract fun bindMcpListenerRules(impl: McpListenerRulesImpl): McpListenerRules
+
+    @Binds
+    @Singleton
     abstract fun bindAppManager(impl: AppManagerImpl): AppManager
+
+    @Binds
+    @Singleton
+    abstract fun bindScreenWaker(impl: ScreenWakerImpl): ScreenWaker
 
     @Binds
     @Singleton
@@ -263,6 +362,34 @@ abstract class ServiceModule {
     @Binds
     @Singleton
     abstract fun bindNotificationProvider(impl: NotificationProviderImpl): NotificationProvider
+
+    @Binds
+    @Singleton
+    abstract fun bindContactsPlatform(impl: AndroidContactsPlatform): ContactsPlatform
+
+    @Binds
+    @Singleton
+    abstract fun bindContactsManager(impl: ContactsManagerImpl): ContactsManager
+
+    @Binds
+    @Singleton
+    abstract fun bindCallsPlatform(impl: AndroidCallsPlatform): CallsPlatform
+
+    @Binds
+    @Singleton
+    abstract fun bindCallLogPlatform(impl: AndroidCallLogPlatform): CallLogPlatform
+
+    @Binds
+    @Singleton
+    abstract fun bindCallsManager(impl: CallsManagerImpl): CallsManager
+
+    @Binds
+    @Singleton
+    abstract fun bindCalendarPlatform(impl: AndroidCalendarPlatform): CalendarPlatform
+
+    @Binds
+    @Singleton
+    abstract fun bindCalendarManager(impl: CalendarManagerImpl): CalendarManager
 
     @Binds
     @Singleton
@@ -296,6 +423,10 @@ abstract class ServiceModule {
 
     @Binds
     @Singleton
+    abstract fun bindOAuthHttpFetcher(impl: OkHttpOAuthHttpFetcher): OAuthHttpFetcher
+
+    @Binds
+    @Singleton
     abstract fun bindPairingCodeRegistry(impl: PairingCodeRegistryImpl): PairingCodeRegistry
 
     @Binds
@@ -321,4 +452,32 @@ abstract class ServiceModule {
     @Binds
     @Singleton
     abstract fun bindUpdateNotifier(impl: UpdateNotifierImpl): UpdateNotifier
+
+    /** Binds the AndroidKeyStore-backed key store of the free E2E tunnel client. */
+    @Binds
+    @Singleton
+    abstract fun bindArcTunnelKeyStore(impl: AndroidArcTunnelKeyStore): ArcTunnelKeyStore
+
+    /** Binds the free E2E tunnel enrollment service. */
+    @Binds
+    @Singleton
+    abstract fun bindArcTunnelEnrollment(impl: ArcTunnelEnrollmentImpl): ArcTunnelEnrollment
+
+    /** Binds the certificate renewals of the free E2E tunnel. */
+    @Binds
+    @Singleton
+    abstract fun bindArcTunnelRenewals(impl: ArcTunnelRenewalsImpl): ArcTunnelRenewals
+
+    /** Binds the Certificate Transparency alert state of the free E2E tunnel. */
+    @Binds
+    @Singleton
+    abstract fun bindArcTunnelCtAlerts(impl: ArcTunnelCtAlertsImpl): ArcTunnelCtAlerts
+
+    @Binds
+    @Singleton
+    abstract fun bindArcTunnelServiceStatus(impl: ArcTunnelServiceStatusImpl): ArcTunnelServiceStatus
+
+    @Binds
+    @Singleton
+    abstract fun bindArcTunnelServiceAlerts(impl: ArcTunnelServiceAlertsImpl): ArcTunnelServiceAlerts
 }

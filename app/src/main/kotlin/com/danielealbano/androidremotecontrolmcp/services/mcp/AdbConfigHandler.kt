@@ -2,7 +2,9 @@ package com.danielealbano.androidremotecontrolmcp.services.mcp
 
 import android.content.Context
 import android.content.Intent
+import android.net.InetAddresses
 import android.util.Log
+import com.danielealbano.androidremotecontrolmcp.R
 import com.danielealbano.androidremotecontrolmcp.data.model.BindingAddress
 import com.danielealbano.androidremotecontrolmcp.data.model.CertificateSource
 import com.danielealbano.androidremotecontrolmcp.data.model.CloudflareTunnelMode
@@ -11,7 +13,12 @@ import com.danielealbano.androidremotecontrolmcp.data.model.ToolPermissionsConfi
 import com.danielealbano.androidremotecontrolmcp.data.model.TunnelProviderType
 import com.danielealbano.androidremotecontrolmcp.data.repository.ServerLogRepository
 import com.danielealbano.androidremotecontrolmcp.data.repository.SettingsRepository
+import com.danielealbano.androidremotecontrolmcp.data.repository.log
+import com.danielealbano.androidremotecontrolmcp.services.shell.ShellAdbConfigApplier
 import com.danielealbano.androidremotecontrolmcp.services.storage.StorageLocationProvider
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelEnrollment
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelEnv
+import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelHosts
 import com.danielealbano.androidremotecontrolmcp.utils.RecentsUtils
 
 /**
@@ -20,13 +27,19 @@ import com.danielealbano.androidremotecontrolmcp.utils.RecentsUtils
  *
  * Extracted from [AdbConfigReceiver] to allow unit testing without
  * Hilt's [dagger.hilt.android.AndroidEntryPoint] injection lifecycle.
+ *
+ * [isIpLiteral] tells an IP address literal from anything else, never resolving a host name.
  */
 @Suppress("TooManyFunctions")
 class AdbConfigHandler(
     private val settingsRepository: SettingsRepository,
     private val storageLocationProvider: StorageLocationProvider,
     private val serverLogRepository: ServerLogRepository,
+    private val arcTunnelEnrollment: ArcTunnelEnrollment,
+    private val isIpLiteral: (String) -> Boolean = InetAddresses::isNumericAddress,
 ) {
+    private val shellAdbConfigApplier = ShellAdbConfigApplier(settingsRepository)
+
     /**
      * Dispatches the intent to the appropriate handler based on its action.
      */
@@ -47,8 +60,11 @@ class AdbConfigHandler(
         context: Context,
         intent: Intent,
     ) {
+        // The one-time migrations run before this broadcast's writes, so a fresh install configured over
+        // ADB keeps the new default tunnel provider.
+        settingsRepository.ensureAuthModelMigrated()
         Log.i(TAG, "Received ADB configuration broadcast")
-        serverLogRepository.log(ServerLogEntry.Type.SETTINGS, "Configuration update received via ADB")
+        serverLogRepository.log(ServerLogEntry.Type.SETTINGS, R.string.log_adb_config_received)
 
         applyBearerToken(intent)
         applyOauthEnabled(intent)
@@ -58,6 +74,7 @@ class AdbConfigHandler(
         applyPort(intent)
         applyAutoStartOnBoot(intent)
         applyHideFromRecents(context, intent)
+        applyToolCallIndicator(intent)
         applyHttpsEnabled(intent)
         applyCertificateSource(intent)
         applyCertificateHostname(intent)
@@ -68,13 +85,20 @@ class AdbConfigHandler(
         applyCloudflareTunnelExtraArgs(intent)
         applyNgrokAuthtoken(intent)
         applyNgrokDomain(intent)
+        applyTunnelLocalPort(intent)
+        applyArcTunnelBaseAddress(intent)
+        applyArcTunnelCtCheckEnabled(intent)
+        applyArcTunnelStatusCheckEnabled(intent)
         applyFileSizeLimit(intent)
         applyAllowHttpDownloads(intent)
         applyAllowUnverifiedHttpsCerts(intent)
+        applyBlockLocalNetworkDownloads(intent)
         applyDownloadTimeout(intent)
         applyDeviceSlug(intent)
         applyToolPermissions(intent)
+        shellAdbConfigApplier.apply(intent)
         applyStorageLocationPermissions(intent)
+        applyArcTunnelEnroll(intent)
 
         Log.i(TAG, "ADB configuration applied successfully")
     }
@@ -130,30 +154,35 @@ class AdbConfigHandler(
         )
     }
 
+    /**
+     * `127.0.0.1` selects Localhost, `0.0.0.0` All networks, any other IP address literal Specific IP with that
+     * address, as given: the server start checks it, refusing one the device does not have or one with a zone index.
+     */
     private suspend fun applyBindingAddress(intent: Intent) {
-        val value = intent.getStringExtra(EXTRA_BINDING_ADDRESS) ?: return
-        val address =
-            when (value) {
-                BindingAddress.NETWORK.address -> {
-                    BindingAddress.NETWORK
-                }
-
-                BindingAddress.LOCALHOST.address -> {
-                    BindingAddress.LOCALHOST
-                }
-
-                else -> {
-                    Log.w(
-                        TAG,
-                        "Ignoring unrecognized binding_address '$value' " +
-                            "(valid: ${BindingAddress.LOCALHOST.address}, " +
-                            "${BindingAddress.NETWORK.address})",
-                    )
-                    return
-                }
+        val value = intent.getStringExtra(EXTRA_BINDING_ADDRESS)?.trim() ?: return
+        when {
+            value == BindingAddress.NETWORK.address || value == BindingAddress.LOCALHOST.address -> {
+                val address = BindingAddress.fromAddress(value)
+                settingsRepository.updateBindingAddress(address)
+                Log.i(TAG, "Binding address updated to $address")
             }
-        settingsRepository.updateBindingAddress(address)
-        Log.i(TAG, "Binding address updated to $address")
+
+            // Without its zone index, which the start refuses with a clear error
+            isIpLiteral(value.substringBefore('%')) -> {
+                settingsRepository.updateSpecificBindAddress(value)
+                settingsRepository.updateBindingAddress(BindingAddress.SPECIFIC)
+                Log.i(TAG, "Binding address updated to the specific IP $value")
+            }
+
+            else -> {
+                Log.w(
+                    TAG,
+                    "Ignoring unrecognized binding_address '$value' " +
+                        "(valid: ${BindingAddress.LOCALHOST.address}, ${BindingAddress.NETWORK.address} " +
+                        "or an IP address of the device)",
+                )
+            }
+        }
     }
 
     private suspend fun applyPort(intent: Intent) {
@@ -165,6 +194,18 @@ class AdbConfigHandler(
                 Log.i(TAG, "Port updated to $it")
             },
             onFailure = { Log.w(TAG, "Ignoring invalid port $value: ${it.message}") },
+        )
+    }
+
+    private suspend fun applyTunnelLocalPort(intent: Intent) {
+        if (!intent.hasExtra(EXTRA_TUNNEL_LOCAL_PORT)) return
+        val value = intent.getIntExtra(EXTRA_TUNNEL_LOCAL_PORT, -1)
+        settingsRepository.validatePort(value).fold(
+            onSuccess = {
+                settingsRepository.updateTunnelLocalPort(it)
+                Log.i(TAG, "Tunnel local port updated to $it")
+            },
+            onFailure = { Log.w(TAG, "Ignoring invalid tunnel_local_port $value: ${it.message}") },
         )
     }
 
@@ -230,17 +271,15 @@ class AdbConfigHandler(
 
     private suspend fun applyTunnelProvider(intent: Intent) {
         val value = intent.getStringExtra(EXTRA_TUNNEL_PROVIDER) ?: return
-        val provider =
-            try {
-                TunnelProviderType.valueOf(value)
-            } catch (_: IllegalArgumentException) {
-                Log.w(
-                    TAG,
-                    "Ignoring invalid tunnel_provider '$value' " +
-                        "(valid: ${TunnelProviderType.entries.joinToString()})",
-                )
-                return
-            }
+        val provider = TunnelProviderType.fromAdbValue(value)
+        if (provider == null) {
+            Log.w(
+                TAG,
+                "Ignoring invalid tunnel_provider '$value' " +
+                    "(valid: ${TunnelProviderType.entries.joinToString { it.adbValue }})",
+            )
+            return
+        }
         settingsRepository.updateTunnelProvider(provider)
         Log.i(TAG, "Tunnel provider updated to $provider")
     }
@@ -295,6 +334,45 @@ class AdbConfigHandler(
         Log.i(TAG, "ngrok domain updated to '$value'")
     }
 
+    private suspend fun applyArcTunnelBaseAddress(intent: Intent) {
+        val value = intent.getStringExtra(EXTRA_ARC_TUNNEL_BASE_ADDRESS) ?: return
+        if (!ArcTunnelHosts.isValidBaseAddress(value)) {
+            Log.w(TAG, "Ignoring invalid arc_tunnel_base_address '$value'")
+            return
+        }
+        settingsRepository.updateArcTunnelBaseAddress(value)
+        Log.i(TAG, "Free E2E tunnel base address updated to '$value'")
+    }
+
+    private suspend fun applyArcTunnelCtCheckEnabled(intent: Intent) {
+        if (!intent.hasExtra(EXTRA_ARC_TUNNEL_CT_CHECK_ENABLED)) return
+        val value = intent.getBooleanExtra(EXTRA_ARC_TUNNEL_CT_CHECK_ENABLED, true)
+        settingsRepository.updateArcTunnelCtCheckEnabled(value)
+        Log.i(TAG, "Free E2E tunnel certificate check updated to $value")
+    }
+
+    private suspend fun applyArcTunnelStatusCheckEnabled(intent: Intent) {
+        if (!intent.hasExtra(EXTRA_ARC_TUNNEL_STATUS_CHECK_ENABLED)) return
+        val value = intent.getBooleanExtra(EXTRA_ARC_TUNNEL_STATUS_CHECK_ENABLED, true)
+        settingsRepository.updateArcTunnelStatusCheckEnabled(value)
+        Log.i(TAG, "Free E2E tunnel status check updated to $value")
+    }
+
+    /**
+     * `--ez arc_tunnel_enroll true`: enrolls (or resumes issuance) in the background with the settings just
+     * applied.
+     */
+    private suspend fun applyArcTunnelEnroll(intent: Intent) {
+        if (!intent.getBooleanExtra(EXTRA_ARC_TUNNEL_ENROLL, false)) return
+        if (isServerActive(McpServerService.serverStatus.value)) {
+            Log.w(TAG, "arc_tunnel_enroll ignored: stop the MCP server first")
+            return
+        }
+        val env = ArcTunnelEnv.from(settingsRepository.getServerConfig())
+        arcTunnelEnrollment.requestEnroll(env)
+        Log.i(TAG, "Free E2E tunnel enrollment requested for ${env.baseAddress}")
+    }
+
     private suspend fun applyFileSizeLimit(intent: Intent) {
         if (!intent.hasExtra(EXTRA_FILE_SIZE_LIMIT_MB)) return
         val value = intent.getIntExtra(EXTRA_FILE_SIZE_LIMIT_MB, -1)
@@ -319,6 +397,30 @@ class AdbConfigHandler(
         val value = intent.getBooleanExtra(EXTRA_ALLOW_UNVERIFIED_HTTPS_CERTS, false)
         settingsRepository.updateAllowUnverifiedHttpsCerts(value)
         Log.i(TAG, "Allow unverified HTTPS certs updated to $value")
+    }
+
+    private suspend fun applyBlockLocalNetworkDownloads(intent: Intent) {
+        if (!intent.hasExtra(EXTRA_BLOCK_LOCAL_NETWORK_DOWNLOADS)) return
+        val value = intent.getBooleanExtra(EXTRA_BLOCK_LOCAL_NETWORK_DOWNLOADS, false)
+        settingsRepository.updateBlockLocalNetworkDownloads(value)
+        Log.i(TAG, "Block local network downloads updated to $value")
+    }
+
+    private suspend fun applyToolCallIndicator(intent: Intent) {
+        if (intent.hasExtra(EXTRA_TOOL_CALL_INDICATOR_ENABLED)) {
+            val enabled = intent.getBooleanExtra(EXTRA_TOOL_CALL_INDICATOR_ENABLED, false)
+            settingsRepository.updateToolCallIndicatorEnabled(enabled)
+            Log.i(TAG, "Tool-call indicator enabled updated to $enabled")
+        }
+        if (!intent.hasExtra(EXTRA_TOOL_CALL_INDICATOR_WAIT_SECONDS)) return
+        val seconds = intent.getIntExtra(EXTRA_TOOL_CALL_INDICATOR_WAIT_SECONDS, -1)
+        settingsRepository.validateToolCallIndicatorWaitSeconds(seconds).fold(
+            onSuccess = {
+                settingsRepository.updateToolCallIndicatorWaitSeconds(it)
+                Log.i(TAG, "Tool-call indicator wait updated to ${it}s")
+            },
+            onFailure = { Log.w(TAG, "Ignoring invalid tool_call_indicator_wait_seconds $seconds: ${it.message}") },
+        )
     }
 
     private suspend fun applyDownloadTimeout(intent: Intent) {
@@ -409,6 +511,8 @@ class AdbConfigHandler(
         internal const val EXTRA_PORT = "port"
         internal const val EXTRA_AUTO_START_ON_BOOT = "auto_start_on_boot"
         internal const val EXTRA_HIDE_FROM_RECENTS = "hide_from_recents"
+        internal const val EXTRA_TOOL_CALL_INDICATOR_ENABLED = "tool_call_indicator_enabled"
+        internal const val EXTRA_TOOL_CALL_INDICATOR_WAIT_SECONDS = "tool_call_indicator_wait_seconds"
         internal const val EXTRA_HTTPS_ENABLED = "https_enabled"
         internal const val EXTRA_CERTIFICATE_SOURCE = "certificate_source"
         internal const val EXTRA_CERTIFICATE_HOSTNAME = "certificate_hostname"
@@ -419,9 +523,15 @@ class AdbConfigHandler(
         internal const val EXTRA_CLOUDFLARE_TUNNEL_EXTRA_ARGS = "cloudflare_tunnel_extra_args"
         internal const val EXTRA_NGROK_AUTHTOKEN = "ngrok_authtoken"
         internal const val EXTRA_NGROK_DOMAIN = "ngrok_domain"
+        internal const val EXTRA_TUNNEL_LOCAL_PORT = "tunnel_local_port"
+        internal const val EXTRA_ARC_TUNNEL_BASE_ADDRESS = "arc_tunnel_base_address"
+        internal const val EXTRA_ARC_TUNNEL_CT_CHECK_ENABLED = "arc_tunnel_ct_check_enabled"
+        internal const val EXTRA_ARC_TUNNEL_STATUS_CHECK_ENABLED = "arc_tunnel_status_check_enabled"
+        internal const val EXTRA_ARC_TUNNEL_ENROLL = "arc_tunnel_enroll"
         internal const val EXTRA_FILE_SIZE_LIMIT_MB = "file_size_limit_mb"
         internal const val EXTRA_ALLOW_HTTP_DOWNLOADS = "allow_http_downloads"
         internal const val EXTRA_ALLOW_UNVERIFIED_HTTPS_CERTS = "allow_unverified_https_certs"
+        internal const val EXTRA_BLOCK_LOCAL_NETWORK_DOWNLOADS = "block_local_network_downloads"
         internal const val EXTRA_DOWNLOAD_TIMEOUT_SECONDS = "download_timeout_seconds"
         internal const val EXTRA_DEVICE_SLUG = "device_slug"
         internal const val EXTRA_TOOL_PERMISSIONS = "tool_permissions"

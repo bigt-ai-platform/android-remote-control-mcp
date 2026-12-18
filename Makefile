@@ -1,10 +1,9 @@
-.PHONY: help check-deps check-deps-updates update-deps build build-foss build-release clean \
+.PHONY: help check-deps check-deps-updates update-deps build build-release clean \
         test-unit test-integration test-e2e test coverage privacy-benchmark \
         lint lint-fix \
         install install-release uninstall grant-permissions start-server forward-port \
         setup-emulator start-emulator stop-emulator \
         logs logs-clear \
-        build-release-bundle \
         version-bump-patch version-bump-minor version-bump-major \
         compile-cloudflared compile-ngrok-native check-so-alignment \
         all ci
@@ -14,8 +13,8 @@ ANDROID_HOME ?= $(HOME)/Android/Sdk
 GRADLE := ./gradlew
 ADB := adb
 APP_ID := com.danielealbano.androidremotecontrolmcp
-# The gms debug build that `make install` installs (the foss debug build is $(APP_ID).foss.debug).
-APP_ID_DEBUG := $(APP_ID).gms.debug
+# The FOSS debug build that `make install` installs.
+APP_ID_DEBUG := $(APP_ID).foss.debug
 EMULATOR_NAME := mcp_test_emulator
 EMULATOR_DEVICE := pixel_6
 EMULATOR_API := 34
@@ -127,23 +126,11 @@ update-deps: ## Update version catalog with latest stable versions (interactive)
 # Build
 # ─────────────────────────────────────────────────────────────────────────────
 
-build: compile-cloudflared compile-ngrok-native ## Build gms debug APK
-	$(GRADLE) assembleGmsDebug
-
-build-foss: compile-cloudflared compile-ngrok-native ## Build foss (F-Droid) debug APK
+build: compile-cloudflared compile-ngrok-native ## Build FOSS debug APK
 	$(GRADLE) assembleFossDebug
 
-build-release: compile-cloudflared compile-ngrok-native ## Build gms + foss release APKs
-	$(GRADLE) assembleGmsRelease assembleFossRelease
-
-build-release-bundle: compile-cloudflared compile-ngrok-native ## Build signed gms release AAB for Google Play upload
-	@test -f keystore.properties || { \
-		echo "ERROR: keystore.properties not found — the AAB would be UNSIGNED and rejected by Google Play."; \
-		echo "Create it from keystore.properties.example first."; \
-		exit 1; \
-	}
-	$(GRADLE) bundleGmsRelease
-	@echo "AAB: app/build/outputs/bundle/gmsRelease/app-gms-release.aab"
+build-release: compile-cloudflared compile-ngrok-native ## Build FOSS release APK
+	$(GRADLE) assembleFossRelease
 
 clean: ## Clean build artifacts
 	$(GRADLE) clean
@@ -156,7 +143,7 @@ test-unit: ## Run unit tests (includes integration tests since both are JVM-base
 	$(if $(wildcard .env),set -a && . ./.env && set +a &&,) $(GRADLE) :app:test :privacy:test :privacy-benchmark:test
 
 test-integration: ## Run integration tests (JVM-based, no emulator required)
-	$(if $(wildcard .env),set -a && . ./.env && set +a &&,) $(GRADLE) :app:testGmsDebugUnitTest --tests "com.danielealbano.androidremotecontrolmcp.integration.*"
+	$(if $(wildcard .env),set -a && . ./.env && set +a &&,) $(GRADLE) :app:testFossDebugUnitTest --tests "com.danielealbano.androidremotecontrolmcp.integration.*"
 
 test-e2e: ## Run E2E tests (requires rootful podman socket)
 	$(if $(wildcard .env),set -a && . ./.env && set +a &&,) DOCKER_HOST=unix:///run/podman/podman.sock TESTCONTAINERS_RYUK_DISABLED=true $(GRADLE) :e2e-tests:cleanTest :e2e-tests:test
@@ -184,11 +171,11 @@ lint-fix: ## Auto-fix linting issues
 # Device Management
 # ─────────────────────────────────────────────────────────────────────────────
 
-install: ## Install gms debug APK on connected device/emulator
-	$(GRADLE) installGmsDebug
+install: ## Install FOSS debug APK on connected device/emulator
+	$(GRADLE) installFossDebug
 
-install-release: ## Install gms release APK on connected device/emulator
-	$(GRADLE) installGmsRelease
+install-release: ## Install FOSS release APK on connected device/emulator
+	$(GRADLE) installFossRelease
 
 uninstall: ## Uninstall app from connected device/emulator
 	$(ADB) uninstall $(APP_ID) 2>/dev/null || true
@@ -501,7 +488,7 @@ check-so-alignment: ## Check 16KB page alignment of native .so libraries in debu
 		echo "ERROR: llvm-objdump not found. Install LLVM toolchain."; \
 		exit 1; \
 	fi; \
-	APK="app/build/outputs/apk/gms/debug/app-gms-debug.apk"; \
+	APK="app/build/outputs/apk/foss/debug/app-foss-debug.apk"; \
 	if [ ! -f "$$APK" ]; then \
 		echo "Debug APK not found. Run 'make build' first."; \
 		exit 1; \

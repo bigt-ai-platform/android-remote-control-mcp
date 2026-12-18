@@ -126,7 +126,7 @@ val compileTestSu =
 
 tasks.withType<Test> {
     // Ensure both the main app and compose test app APKs are built before E2E tests run.
-    dependsOn(":app:assembleGmsDebug", ":compose-test-app:assembleDebug")
+    dependsOn(":app:assembleFossDebug", ":compose-test-app:assembleDebug")
     dependsOn(compileTestSu)
     systemProperty("e2e.testSu", testSuBinary.get().asFile.absolutePath)
 

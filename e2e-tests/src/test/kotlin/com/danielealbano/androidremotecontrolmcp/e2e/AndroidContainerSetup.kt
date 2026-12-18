@@ -30,11 +30,11 @@ object AndroidContainerSetup {
     private const val MEMORY_BYTES = 8L * 1024 * 1024 * 1024 // 8 GB
     private const val PIDS_LIMIT = 16_384L
 
-    internal const val APP_PACKAGE = "com.danielealbano.androidremotecontrolmcp.gms.debug"
+    internal const val APP_PACKAGE = "com.danielealbano.androidremotecontrolmcp.foss.debug"
 
     // The E2E/OAuth broadcast ACTIONS are hardcoded in E2EConfigReceiver/OAuthApprovalTestReceiver using
     // their source package (com.danielealbano.androidremotecontrolmcp.debug) — NOT the applicationId. They
-    // must be sent verbatim, independent of the flavor's applicationId suffix (…gms.debug).
+    // must be sent verbatim, independent of the flavor's applicationId suffix (…foss.debug).
     private const val E2E_ACTION_BASE = "com.danielealbano.androidremotecontrolmcp.debug"
     private const val CALCULATOR_APK_RESOURCE = "/simple-calculator.apk"
     private const val E2E_CONFIG_RECEIVER_CLASS =

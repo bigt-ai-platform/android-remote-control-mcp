@@ -52,26 +52,6 @@ object TranslationChecks {
         return problems
     }
 
-    /**
-     * The full translations of the main strings ([mainLanguages], `values-*` folder names) without their gms strings
-     * ([gmsLanguages]), which the gms build would show in English; [overrideOnly] languages need no gms file.
-     */
-    fun languagesMissingGms(
-        mainLanguages: Set<String>,
-        gmsLanguages: Set<String>,
-        overrideOnly: Set<String>,
-    ): Set<String> = mainLanguages - overrideOnly - gmsLanguages
-
-    /**
-     * The strings a language that only overrides some strings overrides in main ([mainOverride]) but not in gms
-     * ([gmsOverride]), among the ones gms has its own text of ([gmsSource]): the gms build would show its main text.
-     */
-    fun gmsOverridesMissing(
-        mainOverride: Map<String, Entry>,
-        gmsSource: Map<String, Entry>,
-        gmsOverride: Map<String, Entry>,
-    ): Set<String> = (mainOverride.keys intersect gmsSource.keys) - gmsOverride.keys
-
     private fun entryProblems(
         what: String,
         english: Entry,

@@ -27,7 +27,6 @@ Gradle Plugin, ...) are not part of the app and are not listed.
 | Dagger and Hilt | Apache-2.0 | https://github.com/google/dagger |
 | Material Components for Android | Apache-2.0 | https://github.com/material-components/material-components-android |
 | Accompanist | Apache-2.0 | https://github.com/google/accompanist |
-| Google Play services client libraries (`com.google.android.gms`, `gms` flavor only) | Android Software Development Kit License | https://developer.android.com/studio/terms |
 | Guava (`guava`, `failureaccess`, `listenablefuture`) | Apache-2.0 | https://github.com/google/guava |
 | J2ObjC annotations | Apache-2.0 | https://github.com/google/j2objc |
 | Error Prone annotations | Apache-2.0 | https://github.com/google/error-prone |

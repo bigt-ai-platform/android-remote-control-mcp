@@ -6,7 +6,7 @@ interface BatteryOptimizationManager {
     fun isIgnoringBatteryOptimizations(): Boolean
 
     /**
-     * Launch the flavor-appropriate exemption flow (direct request on gms, settings list on foss).
+     * Launch the flavor-appropriate exemption flow (the settings list in the FOSS build).
      * MUST be called while the app is in the foreground (invoked from a button tap). Implementations
      * start the Activity from the injected application context with FLAG_ACTIVITY_NEW_TASK, so no
      * Activity reference is passed in.

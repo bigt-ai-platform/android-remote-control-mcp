@@ -35,7 +35,7 @@ class E2EArcTunnelDeviceTest {
         val device = requireNotNull(found)
         serial = device
         val rootDir = System.getProperty("project.rootDir") ?: error("System property 'project.rootDir' not set")
-        DeviceAdb.install(device, "$rootDir/app/build/outputs/apk/gms/debug/app-gms-debug.apk")
+        DeviceAdb.install(device, "$rootDir/app/build/outputs/apk/foss/debug/app-foss-debug.apk")
         AndroidContainerSetup.stopMcpServerOn(device)
         before = AndroidContainerSetup.queryArcTunnel(device)
         setBearer(device, token, enabled = true)

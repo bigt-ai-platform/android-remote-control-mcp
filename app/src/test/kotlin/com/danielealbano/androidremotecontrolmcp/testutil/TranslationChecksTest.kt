@@ -129,38 +129,6 @@ class TranslationChecksTest {
     }
 
     @Test
-    fun `a full translation without its gms strings is caught, a language that only overrides some is not`() {
-        assertEquals(
-            setOf("values-it"),
-            TranslationChecks.languagesMissingGms(
-                mainLanguages = setOf("values-it", "values-fr", "values-fr-rCA"),
-                gmsLanguages = setOf("values-fr"),
-                overrideOnly = setOf("values-fr-rCA"),
-            ),
-        )
-    }
-
-    @Test
-    fun `a main override of a string gms has its own text of needs a gms override`() {
-        val gmsSource = TranslationChecks.parse("<resources><string name=\"server_start\">Start</string></resources>")
-        val mainOverride =
-            TranslationChecks.parse(
-                "<resources><string name=\"server_start\">Lancia</string>" +
-                    "<string name=\"storage_remove\">Togli</string></resources>",
-            )
-
-        assertEquals(setOf("server_start"), TranslationChecks.gmsOverridesMissing(mainOverride, gmsSource, emptyMap()))
-        assertEquals(
-            emptySet<String>(),
-            TranslationChecks.gmsOverridesMissing(
-                mainOverride,
-                gmsSource,
-                gmsOverride = mapOf("server_start" to mainOverride.getValue("server_start")),
-            ),
-        )
-    }
-
-    @Test
     fun `a file with a DOCTYPE is refused`() {
         val withDoctype =
             "<!DOCTYPE resources [<!ENTITY e \"x\">]>" +

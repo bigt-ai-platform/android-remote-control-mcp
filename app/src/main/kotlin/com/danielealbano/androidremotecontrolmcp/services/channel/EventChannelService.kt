@@ -248,7 +248,7 @@ class EventChannelService : Service() {
         } else {
             callEventListener?.updateConfig(config.calls)
         }
-        // Geofence config is observed independently by the GeofenceChannelController (gms); nothing to do here.
+        // Geofence config is observed independently by the GeofenceChannelController; nothing to do here.
     }
 
     // Checked on the service itself, never on applicationContext

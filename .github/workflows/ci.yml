@@ -250,8 +250,8 @@ jobs:
           path: .dbip-cache
           key: dbip-csv-${{ steps.dbip-month.outputs.month }}
 
-      - name: Build gms debug APK (required by E2E tests)
-        run: ./gradlew assembleGmsDebug
+      - name: Build FOSS debug APK (required by E2E tests)
+        run: ./gradlew assembleFossDebug
 
       - name: Set up Android platform-tools (adb)
         run: |
@@ -319,15 +319,11 @@ jobs:
     name: Build Release - ${{ matrix.label }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    # One runner per flavour so gms and foss assemble in parallel instead of one job
-    # building all four APKs serially. fail-fast off: a foss break must not cancel gms.
+    # Single FOSS flavor (no Google Play Services dependency).
     strategy:
       fail-fast: false
       matrix:
         include:
-          - flavor: gms
-            label: GMS
-            cap: Gms
           - flavor: foss
             label: FOSS
             cap: Foss

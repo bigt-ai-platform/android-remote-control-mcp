@@ -16,9 +16,9 @@ import kotlinx.coroutines.runBlocking
 object SharedAndroidContainer {
     /**
      * Path to the debug APK, relative to the project root.
-     * Must be built before running E2E tests: `./gradlew assembleGmsDebug`
+     * Must be built before running E2E tests: `./gradlew assembleFossDebug`
      */
-    private const val APK_RELATIVE_PATH = "app/build/outputs/apk/gms/debug/app-gms-debug.apk"
+    private const val APK_RELATIVE_PATH = "app/build/outputs/apk/foss/debug/app-foss-debug.apk"
 
     /**
      * Path to the compose test app APK, relative to the project root.

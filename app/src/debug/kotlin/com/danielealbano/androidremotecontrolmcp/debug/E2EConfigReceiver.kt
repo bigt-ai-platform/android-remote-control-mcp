@@ -85,8 +85,7 @@ import javax.inject.Inject
  * adb shell am broadcast -a ....E2E_ARC_TUNNEL_CHAIN_PROBE -n ...
  * ```
  *
- * Where `<app-id>` is `com.danielealbano.androidremotecontrolmcp.gms.debug` (gms flavor) or
- * `com.danielealbano.androidremotecontrolmcp.foss.debug` (foss flavor): this receiver exists only in debug builds.
+ * Where `<app-id>` is `com.danielealbano.androidremotecontrolmcp.foss.debug`: this receiver exists only in debug builds.
  * The actions keep the receiver's source package (`com.danielealbano.androidremotecontrolmcp.debug`).
  */
 @AndroidEntryPoint

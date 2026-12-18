@@ -53,7 +53,7 @@ class OtaManifestCheckerImpl
         private val sharedClient: HttpClient by lazy { buildClient() }
         internal var clientProvider: () -> HttpClient = { sharedClient }
 
-        // The distribution flavor selects which manifest to read (`gms` vs `foss`). Overridable for tests.
+        // The distribution flavor selects which manifest to read (`foss`). Overridable for tests.
         internal var flavor: String = BuildConfig.FLAVOR
 
         override suspend fun fetchLatestManifest(): OtaManifest? =

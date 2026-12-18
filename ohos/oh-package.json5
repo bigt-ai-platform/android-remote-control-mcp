@@ -1,0 +1,11 @@
+{
+  "modelVersion": "5.1.0",
+  "name": "mobileagent-ohos",
+  "version": "1.0.0",
+  "description": "HarmonyOS MCP remote control app",
+  "main": "",
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {},
+  "devDependencies": {}
+}

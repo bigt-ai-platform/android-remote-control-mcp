@@ -55,6 +55,9 @@ e2e-tests/bin/
 # Android profiling
 *.hprof
 
+# HarmonyOS hvigor cache
+.hvigor/
+
 # Crash logs
 crash-reports/
 
@@ -69,6 +72,9 @@ test-results/
 
 # Native binaries in jniLibs (build artifacts — cloudflared from make compile-cloudflared, ngrok from Gradle extractNgrokNative)
 app/src/main/jniLibs/
+
+# HarmonyOS native tunnel library (built by scripts/ohos/build_native_tunnels.sh)
+ohos/entry/libs/
 
 # MCP client configuration (contains tokens)
 .mcp.json

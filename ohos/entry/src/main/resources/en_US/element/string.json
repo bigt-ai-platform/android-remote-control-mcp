@@ -1,0 +1,8 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "HarmonyOS MCP remote control server" },
+    { "name": "EntryAbility_desc", "value": "MobileMCP settings and MCP server control" },
+    { "name": "EntryAbility_label", "value": "MobileMCP" },
+    { "name": "permission_reason", "value": "Used by MCP tools to access device data and perform requested actions." }
+  ]
+}

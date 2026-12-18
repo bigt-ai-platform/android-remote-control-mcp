@@ -1,0 +1,6 @@
+.gradle/
+.hvigor/
+build/
+node_modules/
+oh_modules/
+local.properties

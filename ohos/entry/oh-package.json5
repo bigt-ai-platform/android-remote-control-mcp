@@ -1,0 +1,13 @@
+{
+  "modelVersion": "5.1.0",
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "HarmonyOS MCP remote control entry module",
+  "main": "",
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "libtunnels.so": "file:./src/main/cpp/types/libtunnels"
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,6 @@
+{
+  "accessibilityCapabilities": ["retrieve", "gesture"],
+  "accessibilityAbilityTypes": ["generic"],
+  "accessibilityCapabilityRationale": "Allows MCP clients to inspect and control the device on behalf of the user.",
+  "settingsAbility": "EntryAbility"
+}

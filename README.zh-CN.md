@@ -41,7 +41,7 @@ MobileMCP 是一款直接在手机上运行 MCP 服务器的 Android 应用，�
 ## 快速开始
 
 1. [安装应用](https://arc.danielealbano.me/getting-started/install/)：在手机上从 [Releases](https://github.com/danielealbano/android-remote-control-mcp/releases) 页面下载应用并打开该文件即可，只需几分钟，无需电脑。
-2. [设置手机](https://arc.danielealbano.me/getting-started/setup/)：开启应用的无障碍服务和免费隧道，授予您需要的可选权限，然后在“服务器”标签页上点按“启动”。
+2. [设置手机](https://arc.danielealbano.me/getting-started/setup/)：开启应用的无障碍服务，授予您需要的可选权限，然后在“服务器”标签页上点按“启动”；远程访问默认已通过免费的 Cloudflare Quick Tunnel 开启。
 3. 连接 AI 智能体：可以是[在线智能体](https://arc.danielealbano.me/getting-started/connect-online-agents/)，例如 Claude.ai、ChatGPT、Gemini 或 Kimi，只需添加手机并在手机上批准登录；也可以是[电脑上的智能体](https://arc.danielealbano.me/getting-started/connect-desktop-and-coding-agents/)，例如 Claude Code，使用地址和令牌连接。
 
 [文档](https://arc.danielealbano.me)涵盖使用指南、配置、安全模型以及全部 95 个工具的参考说明，其源文件位于 [docs/](docs/README.md)，GitHub 上也会显示相同的页面。

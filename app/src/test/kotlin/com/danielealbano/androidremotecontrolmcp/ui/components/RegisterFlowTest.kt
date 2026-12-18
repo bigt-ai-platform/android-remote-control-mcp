@@ -128,7 +128,7 @@ class RegisterFlowTest {
         assertEquals(failed, tap(tunnelOn, TunnelStatus.Error("cloudflared binary not found"), running))
         assertEquals(failed, tap(tunnelOn, wrongRoute, running))
         assertEquals(waitingState, tap(tunnelOn, connected(TunnelProviderType.CLOUDFLARE), running))
-        assertEquals(null, tap(ServerConfig(), connected, running))
+        assertEquals(null, tap(ServerConfig(tunnelEnabled = false), connected, running))
     }
 
     @Test

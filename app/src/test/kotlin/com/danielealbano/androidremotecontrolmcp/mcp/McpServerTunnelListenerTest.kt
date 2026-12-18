@@ -60,7 +60,12 @@ class McpServerTunnelListenerTest {
     fun setUp() {
         server =
             McpServer(
-                ServerConfig(port = freePort(), bindingAddress = BindingAddress.LOCALHOST, bearerToken = TOKEN),
+                ServerConfig(
+                    port = freePort(),
+                    bindingAddress = BindingAddress.LOCALHOST,
+                    bearerToken = TOKEN,
+                    tunnelEnabled = false,
+                ),
                 null,
                 mockk<Server>(relaxed = true),
                 mockk(relaxed = true),

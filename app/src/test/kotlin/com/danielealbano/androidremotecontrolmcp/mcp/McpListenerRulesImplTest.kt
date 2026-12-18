@@ -149,7 +149,7 @@ class McpListenerRulesImplTest {
     inner class TunnelListener {
         @Test
         fun `no tunnel, or the free E2E tunnel, needs no listener and checks no port`() {
-            assertNull(rules.tunnelListenerPort(ServerConfig(httpsEnabled = true)))
+            assertNull(rules.tunnelListenerPort(ServerConfig(httpsEnabled = true, tunnelEnabled = false)))
             val arc = tunnel(https = true, provider = TunnelProviderType.ARC_TUNNEL)
             assertNull(rules.tunnelListenerPort(arc))
             assertNull(rules.check(arc).startProblem)

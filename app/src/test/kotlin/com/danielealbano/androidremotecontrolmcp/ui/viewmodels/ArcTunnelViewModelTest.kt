@@ -222,7 +222,7 @@ class ArcTunnelViewModelTest {
             assertEquals(ArcTunnelUrlState.NotEnrolled, viewModel.url.value)
 
             savedUrl = URL
-            config.value = config.value.copy(tunnelEnabled = true)
+            config.value = config.value.copy(tunnelEnabled = true, tunnelProvider = TunnelProviderType.ARC_TUNNEL)
             advanceUntilIdle()
             assertEquals(ArcTunnelUrlState.Enrolled(URL), viewModel.url.value)
         }

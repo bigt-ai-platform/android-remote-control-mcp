@@ -1,6 +1,6 @@
 # Set up the phone
 
-Once the app is installed, it needs the accessibility service before it can do anything, a few optional permissions for the tools that use them, the free tunnel so a client can reach it from anywhere, and a running server, and the Server tab shows a warning card until the required permission is granted: its Enable button opens Android's accessibility settings directly, and the same switch is also in Settings, Permissions.
+Once the app is installed, it needs the accessibility service before it can do anything, a few optional permissions for the tools that use them, the tunnel so a client can reach it from anywhere (on by default with the free Cloudflare Quick Tunnel), and a running server, and the Server tab shows a warning card until the required permission is granted: its Enable button opens Android's accessibility settings directly, and the same switch is also in Settings, Permissions.
 
 ## The accessibility service
 
@@ -14,14 +14,14 @@ Notifications are optional and recommended, since sign-in approvals from Claude,
 
 The Camera, Microphone, Location, Contacts, Calls and Calendar permissions, and Installed app list on the phones that have it, turn on the tools that need them, and the app works without any of them, with only the dependent tools turned off until they are granted, while [the permissions page](../guides/permissions.md) lists every permission and what it is for. If you plan to use the file tools, Settings, Storage is where you add folders beyond the built-in ones, through the system file picker, and choose for each one whether the tools may write and delete.
 
-## Turn on the tunnel
+## Remote access and tunnels
 
 A tunnel gives the phone a public HTTPS address that works from anywhere, which is what Claude.ai, ChatGPT and Gemini need to reach it, since they connect from the internet and not from your network, and the app offers three, the free end-to-end encrypted tunnel of the project, Cloudflare and ngrok.
 
-The free tunnel is the one to use, since it costs nothing and needs no account or token, it is the default, so it needs nothing beyond turning it on, and it is the only one that is end-to-end encrypted, with TLS ending on the phone itself, so the service that relays the connections cannot read them, while Cloudflare and ngrok end TLS on their own servers and can read everything that passes through.
+Remote access is on by default with Cloudflare Quick Tunnels in Free mode, which need no account or token and give the phone a random `*.trycloudflare.com` address that lasts as long as the tunnel, while Cloudflare and ngrok end TLS on their own servers and can read everything that passes through.
 
-To turn it on, open Settings, Tunnel, turn on Remote Access and tap Continue when the app asks whether to set up the free E2E tunnel, which takes about 10 to 30 seconds the first time, while the phone registers and gets its certificate, and keep in mind that the free tunnel works with the builds of the Releases page, while [reaching the server](../guides/remote-access.md) describes Cloudflare, ngrok and the ways that need no tunnel at all, such as Tailscale and the local network.
+For end-to-end encryption, open Settings, Tunnel and choose Free E2E tunnel as the Tunnel Provider, then tap Continue when the app asks whether to set up the free E2E tunnel, which takes about 10 to 30 seconds the first time while the phone registers and gets its certificate: TLS ends on the phone itself, so the service that relays the connections cannot read them, and keep in mind that the free E2E tunnel works with the builds of the Releases page, while [reaching the server](../guides/remote-access.md) describes Cloudflare, ngrok and the ways that need no tunnel at all, such as Tailscale and the local network.
 
 ## Start the server
 
-Go back to the Server tab and tap Start, and once the server runs the tab shows its public address, such as `https://<name>.d.arc-tunnel.io/mcp`, together with the bearer token and a Register with card whose buttons add the phone to Claude, ChatGPT or Gemini, so the last step is [connecting an online agent](connect-online-agents.md), or [a desktop or coding agent](connect-desktop-and-coding-agents.md) such as Claude Code.
+Go back to the Server tab and tap Start, and once the server runs the tab shows its public address, such as `https://<random>.trycloudflare.com/mcp` (or `https://<name>.d.arc-tunnel.io/mcp` with the free E2E tunnel), together with the bearer token and a Register with card whose buttons add the phone to Claude, ChatGPT or Gemini, so the last step is [connecting an online agent](connect-online-agents.md), or [a desktop or coding agent](connect-desktop-and-coding-agents.md) such as Claude Code.

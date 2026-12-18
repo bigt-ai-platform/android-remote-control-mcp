@@ -134,7 +134,7 @@ class RegisterLinksTest {
     @DisplayName("without a tunnel the card only asks for one")
     fun noTunnel() {
         val endpoint = TunnelEndpoint("https://abc.d.arc-tunnel.io", valid = true)
-        val state = RegisterLinks.cardState(ServerConfig(), connected(endpoint), running)
+        val state = RegisterLinks.cardState(ServerConfig(tunnelEnabled = false), connected(endpoint), running)
         assertEquals(RegisterCardState.NoTunnel, state)
     }
 

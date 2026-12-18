@@ -68,15 +68,15 @@ class ServerConfigTest {
         }
 
         @Test
-        fun `default tunnelEnabled is false`() {
+        fun `default tunnelEnabled is true`() {
             val config = ServerConfig()
-            assertFalse(config.tunnelEnabled)
+            assertTrue(config.tunnelEnabled)
         }
 
         @Test
-        fun `default tunnelProvider is ARC_TUNNEL`() {
+        fun `default tunnelProvider is CLOUDFLARE`() {
             val config = ServerConfig()
-            assertEquals(TunnelProviderType.ARC_TUNNEL, config.tunnelProvider)
+            assertEquals(TunnelProviderType.CLOUDFLARE, config.tunnelProvider)
         }
 
         @Test

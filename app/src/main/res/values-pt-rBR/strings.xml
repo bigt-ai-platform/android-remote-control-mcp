@@ -708,6 +708,11 @@
     <string name="privacy_card_title">Preocupado com dados pessoais?</string>
     <string name="privacy_card_action">Configurar Modo de privacidade</string>
     <string name="privacy_card_dismiss">Dispensar</string>
+    <string name="register_dai_card_title">Emparelhar com dai</string>
+    <string name="register_dai_card_no_tunnel">Ative um túnel primeiro. O dai alcança este dispositivo pela sua URL pública.</string>
+    <string name="register_dai_steps">URL copiada. Cole-a como URL base no dai e depois insira o código de emparelhamento exibido na tela do Servidor.</string>
+    <string name="register_dai_button_description">Emparelhar com %1$s</string>
+    <string name="register_dai_ask_start">O servidor precisa estar em execução para emparelhar. Iniciar?</string>
     <string name="register_card_title">Registrar no</string>
     <string name="register_card_dismiss">Dispensar</string>
     <string name="register_card_no_tunnel">Primeiro, ative um túnel. Claude, ChatGPT e Gemini acessam este dispositivo pela URL pública dele.</string>

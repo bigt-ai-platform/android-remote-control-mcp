@@ -700,6 +700,11 @@
     <string name="privacy_card_title">Risau tentang data peribadi?</string>
     <string name="privacy_card_action">Sediakan Mod Privasi</string>
     <string name="privacy_card_dismiss">Ketepikan</string>
+    <string name="register_dai_card_title">Pasangkan dengan dai</string>
+    <string name="register_dai_card_no_tunnel">Dayakan terowong dahulu. dai mencapai peranti ini melalui URL awamnya.</string>
+    <string name="register_dai_steps">URL disalin. Tampalkan sebagai URL asas dalam dai, kemudian masukkan kod pemasangan yang dipaparkan pada skrin Pelayan.</string>
+    <string name="register_dai_button_description">Pasangkan dengan %1$s</string>
+    <string name="register_dai_ask_start">Pelayan mesti berjalan untuk memasangkan. Mulakan sekarang?</string>
     <string name="register_card_title">Daftar dengan</string>
     <string name="register_card_dismiss">Ketepikan</string>
     <string name="register_card_no_tunnel">Dayakan terowong dahulu. Claude, ChatGPT dan Gemini mencapai peranti ini melalui URL awamnya.</string>

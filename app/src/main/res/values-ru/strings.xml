@@ -712,6 +712,11 @@
     <string name="privacy_card_title">Беспокоитесь о личных данных?</string>
     <string name="privacy_card_action">Режим конфиденциальности</string>
     <string name="privacy_card_dismiss">Скрыть</string>
+    <string name="register_dai_card_title">Сопряжение с dai</string>
+    <string name="register_dai_card_no_tunnel">Сначала включите туннель. dai подключается к этому устройству по публичному URL.</string>
+    <string name="register_dai_steps">URL скопирован. Вставьте его как Base URL в dai, затем введите код сопряжения, показанный на экране «Сервер».</string>
+    <string name="register_dai_button_description">Сопряжение с %1$s</string>
+    <string name="register_dai_ask_start">Для сопряжения сервер должен быть запущен. Запустить?</string>
     <string name="register_card_title">Зарегистрировать в</string>
     <string name="register_card_dismiss">Скрыть</string>
     <string name="register_card_no_tunnel">Сначала включите туннель. Claude, ChatGPT и Gemini подключаются к этому устройству через его публичный URL.</string>

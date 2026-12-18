@@ -700,6 +700,11 @@
     <string name="privacy_card_title">担心个人数据泄露？</string>
     <string name="privacy_card_action">设置隐私模式</string>
     <string name="privacy_card_dismiss">关闭</string>
+    <string name="register_dai_card_title">与 dai 配对</string>
+    <string name="register_dai_card_no_tunnel">请先启用隧道。dai 通过其公共 URL 访问此设备。</string>
+    <string name="register_dai_steps">已复制 URL。请将其作为 Base URL 粘贴到 dai 中，然后输入服务器屏幕上显示的配对码。</string>
+    <string name="register_dai_button_description">与 %1$s 配对</string>
+    <string name="register_dai_ask_start">配对前服务器必须正在运行。现在启动吗？</string>
     <string name="register_card_title">注册到</string>
     <string name="register_card_dismiss">关闭</string>
     <string name="register_card_no_tunnel">请先启用隧道。Claude、ChatGPT 和 Gemini 通过隧道的公开 URL 访问此设备。</string>

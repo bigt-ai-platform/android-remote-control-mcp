@@ -740,6 +740,11 @@
     <string name="privacy_card_title">هل تقلق بشأن بياناتك الشخصية؟</string>
     <string name="privacy_card_action">إعداد وضع الخصوصية</string>
     <string name="privacy_card_dismiss">تجاهل</string>
+    <string name="register_dai_card_title">الاقتران بـ dai</string>
+    <string name="register_dai_card_no_tunnel">فعّل نفقًا أولاً. يصل dai إلى هذا الجهاز عبر عنوان URL العام.</string>
+    <string name="register_dai_steps">تم نسخ عنوان URL. الصقه كعنوان Base URL في dai، ثم أدخل رمز الاقتران الظاهر في شاشة الخادم.</string>
+    <string name="register_dai_button_description">الاقتران مع %1$s</string>
+    <string name="register_dai_ask_start">يجب أن يكون الخادم قيد التشغيل للاقتران. هل تريد تشغيله؟</string>
     <string name="register_card_title">سجل مع</string>
     <string name="register_card_dismiss">رفض</string>
     <string name="register_card_no_tunnel">قم بتمكين النفق أولاً. تصل Claude وChatGPT وGemini إلى هذا الجهاز من خلال URL العام.</string>

@@ -2,7 +2,7 @@
 
 Claude.ai, ChatGPT, Gemini and Kimi reach the phone over the internet, so they need the tunnel on and the server running, as in [setting up the phone](setup.md), and you add the phone to them by pasting its public address and approving the login on the phone, with no token to copy, while Claude Code, Claude Desktop and other agents on your computer are covered in [connecting a desktop or coding agent](connect-desktop-and-coding-agents.md).
 
-On the phone, the buttons of the Register with card on the Server tab copy the address and open the page of Claude, ChatGPT or Gemini, after asking to start the server, to turn on OAuth or to restart the server after a change in Settings, Access when one of them is needed, and after waiting for the address while the tunnel has not given it yet.
+On the phone, the Server tab shows the phone's public `/mcp` address in Connection info once the server and tunnel are running; copy it as the Server URL of Claude, ChatGPT or Gemini, and approve the login on the phone as below.
 
 ## Approving a login
 
@@ -48,11 +48,9 @@ Claude.ai adds the phone as a custom connector, which Claude Desktop then shares
 
 ### From the phone
 
-1. On the Server tab, tap Claude on the Register with card, which opens the Add custom connector form of Claude in the browser with the address already filled in, after signing you in to Claude if you are not.
+1. Open the Add custom connector form of Claude in the browser, after signing in to Claude if you are not, and paste the phone's public `/mcp` address from the Server tab as the Server URL.
 
-   ![The Register with card on the Server screen, with its Claude button](../assets/connect/claude-phone/01.png)
-
-2. Claude warns that an external link filled in the form, so check that the Server URL is the address of the phone and tap Continue.
+2. Check that the Server URL is the address of the phone and tap Continue.
 
    ![The Add custom connector form with the warning about the external link, the address of the phone and the Continue button](../assets/connect/claude-phone/02.png)
 
@@ -112,9 +110,7 @@ ChatGPT adds the phone as a custom MCP server on [chatgpt.com/plugins](https://c
 
 ### From the phone
 
-1. On the Server tab, tap ChatGPT.com on the Register with card, which copies the address and opens chatgpt.com/plugins in the browser.
-
-   ![The Register with card on the Server screen, with its ChatGPT.com button](../assets/connect/chatgpt-phone/01.png)
+1. Open chatgpt.com/plugins in the browser of the phone.
 
 2. Tap the plus button.
 
@@ -188,9 +184,7 @@ Gemini adds the phone as a custom app from [gemini.google.com](https://gemini.go
 
 ### From the phone
 
-1. On the Server tab, tap Gemini on the Register with card, which copies the address and opens the Connectors page in the browser.
-
-   ![The Register with card on the Server screen, with its Gemini button](../assets/connect/gemini-phone/01.png)
+1. Open the Connectors page of Gemini in the browser of the phone.
 
 2. Tap the plus button.
 

@@ -51,6 +51,9 @@ class RegisterLinksTest {
     fun linkPerTarget() {
         val mcpUrl = "https://abc.d.arc-tunnel.io/mcp"
         val name = "work - MobileMCP"
+        assertEquals(RegisterLinks.DAI_MOBILE_URL, RegisterLinks.link(RegisterTarget.DAI, mcpUrl) { name })
+        assertEquals("https://abc.d.arc-tunnel.io", RegisterLinks.clipValue(RegisterTarget.DAI, mcpUrl))
+        assertEquals(mcpUrl, RegisterLinks.clipValue(RegisterTarget.CLAUDE, mcpUrl))
         assertEquals(RegisterLinks.claudeUrl(name, mcpUrl), RegisterLinks.link(RegisterTarget.CLAUDE, mcpUrl) { name })
         assertEquals("https://chatgpt.com/plugins", RegisterLinks.link(RegisterTarget.CHATGPT, mcpUrl) { name })
         assertEquals(
@@ -88,7 +91,7 @@ class RegisterLinksTest {
     @Test
     @DisplayName("the card hints only at a failed tunnel: a tap handles the other states")
     fun hints() {
-        assertEquals(listOf(R.string.register_card_no_tunnel), RegisterCardState.NoTunnel.hintsRes)
+        assertEquals(listOf(R.string.register_dai_card_no_tunnel), RegisterCardState.NoTunnel.hintsRes)
         val failed = RegisterCardState.TunnelEnabled(TunnelUrl.Missing.TUNNEL_FAILED, false, false)
         assertEquals(listOf(R.string.register_card_tunnel_failed), failed.hintsRes)
         val known = TunnelUrl.Known("https://a/mcp")

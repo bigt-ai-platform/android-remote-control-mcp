@@ -37,10 +37,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * The home-screen "Register with" card for [serverConfig], [tunnelStatus] and [serverStatus], followed by its spacing,
+ * The home-screen "Pair with dai" card for [serverConfig], [tunnelStatus] and [serverStatus], followed by its spacing,
  * or nothing once [dismissed]; with the dialog of the [flow] a tap started ([onRegister], [onConfirm], [onClose]).
- * Once the flow is [RegisterFlowState.Ready], the service's page opens; the Claude button names the connector after
- * the device slug or the phone ([RegisterLinks.connectorName]).
+ * Once the flow is [RegisterFlowState.Ready], dai's Mobile page opens with the base URL copied.
  */
 @Composable
 fun RegisterWithSection(
@@ -58,7 +57,7 @@ fun RegisterWithSection(
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     RegisterWithCard(
-        state = RegisterLinks.cardState(serverConfig, tunnelStatus, serverStatus),
+        state = RegisterLinks.cardState(serverConfig, tunnelStatus, serverStatus, oauthRequired = false),
         onRegister = onRegister,
         onDismiss = onDismiss,
     )
@@ -77,9 +76,9 @@ fun RegisterWithSection(
 }
 
 /**
- * The home-screen "Register with" card: without a tunnel only a message that one is needed, else a button per
- * [RegisterTarget], and a hint when the tunnel has no working URL. A button tapped before the URL can be registered
- * asks to get there ([RegisterFlow]).
+ * The home-screen "Pair with dai" card: without a tunnel only a message that one is needed, else the dai button, and
+ * a hint when the tunnel has no working URL. A button tapped before the URL can be registered asks to get there
+ * ([RegisterFlow]).
  */
 @Composable
 fun RegisterWithCard(
@@ -90,15 +89,15 @@ fun RegisterWithCard(
 ) {
     CalloutCard(
         icon = Icons.Default.Link,
-        title = stringResource(R.string.register_card_title),
+        title = stringResource(R.string.register_dai_card_title),
         modifier = modifier,
         body = registerCardBody(state),
     ) {
         if (state is RegisterCardState.TunnelEnabled) {
-            RegisterTarget.entries.forEach { target ->
+            listOf(RegisterTarget.DAI).forEach { target ->
                 val label = stringResource(target.labelRes)
-                // Spoken with its context ("Register with Claude"), not only the service name.
-                val description = stringResource(R.string.register_button_description, label)
+                // Spoken with its context ("Pair with dai"), not only the service name.
+                val description = stringResource(target.descriptionRes, label)
                 TextButton(
                     onClick = { onRegister(target) },
                     modifier = Modifier.semantics { contentDescription = description },
@@ -138,7 +137,7 @@ internal suspend fun registerWith(
     val (link, browser) =
         withContext(Dispatchers.IO) { RegisterLinks.link(target, mcpUrl, connectorName) to defaultBrowser(context) }
     val label = context.getString(R.string.register_clip_label)
-    clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(label, mcpUrl)))
+    clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(label, RegisterLinks.clipValue(target, mcpUrl))))
     val opened =
         try {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(link)).addCategory(Intent.CATEGORY_BROWSABLE)

@@ -704,6 +704,11 @@
     <string name="privacy_card_title">వ్యక్తిగత డేటాపై ఆందోళనా?</string>
     <string name="privacy_card_action">గోప్యతా మోడ్ సెటప్ చేయి</string>
     <string name="privacy_card_dismiss">విస్మరించు</string>
+    <string name="register_dai_card_title">daiతో పెయిర్ చేయండి</string>
+    <string name="register_dai_card_no_tunnel">ముందుగా టన్నెల్ ప్రారంభించండి. dai దాని పబ్లిక్ URL ద్వారా ఈ పరికరానికి చేరుకుంటుంది.</string>
+    <string name="register_dai_steps">URL కాపీ అయింది. దాన్ని daiలో Base URLగా పేస్ట్ చేసి, సర్వర్ స్క్రీన్‌లో చూపబడిన పెయిరింగ్ కోడ్‌ను నమోదు చేయండి.</string>
+    <string name="register_dai_button_description">%1$sతో పెయిర్ చేయండి</string>
+    <string name="register_dai_ask_start">పెయిర్ చేయడానికి సర్వర్ నడుస్తుండాలి. ప్రారంభించాలా?</string>
     <string name="register_card_title">ఇందులో నమోదు</string>
     <string name="register_card_dismiss">విస్మరించు</string>
     <string name="register_card_no_tunnel">ముందుగా ఒక టన్నెల్‌ను ప్రారంభించండి. Claude, ChatGPT, Gemini ఈ పరికరాన్ని దాని పబ్లిక్ URL ద్వారా చేరుకుంటాయి.</string>

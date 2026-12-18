@@ -708,6 +708,11 @@
     <string name="privacy_card_title">Inquiet pour vos données personnelles ?</string>
     <string name="privacy_card_action">Mode Confidentialité</string>
     <string name="privacy_card_dismiss">Ignorer</string>
+    <string name="register_dai_card_title">Associer à dai</string>
+    <string name="register_dai_card_no_tunnel">Activez d\'abord un tunnel. dai atteint cet appareil via son URL publique.</string>
+    <string name="register_dai_steps">URL copiée. Collez-la comme URL de base dans dai, puis saisissez le code d\'appairage affiché sur l\'écran Serveur.</string>
+    <string name="register_dai_button_description">Associer à %1$s</string>
+    <string name="register_dai_ask_start">Le serveur doit être en cours d\'exécution pour associer. Le démarrer ?</string>
     <string name="register_card_title">S\'inscrire avec</string>
     <string name="register_card_dismiss">Ignorer</string>
     <string name="register_card_no_tunnel">Activez d\'abord un tunnel. Claude, ChatGPT et Gemini accèdent à cet appareil via son URL publique.</string>

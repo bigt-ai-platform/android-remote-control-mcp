@@ -704,6 +704,11 @@
     <string name="privacy_card_title">निजी डेटा की चिंता है?</string>
     <string name="privacy_card_action">निजता मोड सेट अप करें</string>
     <string name="privacy_card_dismiss">खारिज करें</string>
+    <string name="register_dai_card_title">dai से पेयर करें</string>
+    <string name="register_dai_card_no_tunnel">पहले एक टनल सक्षम करें। dai सार्वजनिक URL के माध्यम से इस डिवाइस तक पहुँचता है।</string>
+    <string name="register_dai_steps">URL कॉपी हो गया। इसे dai में Base URL के रूप में पेस्ट करें, फिर सर्वर स्क्रीन पर दिखाया गया पेयरिंग कोड दर्ज करें।</string>
+    <string name="register_dai_button_description">%1$s से पेयर करें</string>
+    <string name="register_dai_ask_start">पेयर करने के लिए सर्वर चालू होना चाहिए। क्या इसे शुरू करें?</string>
     <string name="register_card_title">यहां रजिस्टर करें</string>
     <string name="register_card_dismiss">खारिज करें</string>
     <string name="register_card_no_tunnel">पहले कोई टनल चालू करें. Claude, ChatGPT और Gemini इस डिवाइस तक इसके सार्वजनिक URL से पहुंचते हैं.</string>

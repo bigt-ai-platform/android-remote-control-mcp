@@ -22,7 +22,7 @@ import com.danielealbano.androidremotecontrolmcp.utils.uiText
 private const val PROGRESS_SIZE_DP = 16
 
 /**
- * The dialog of a "Register with" [flow]: the question with its yes ([onConfirm]) and Cancel, the wait for the URL
+ * The dialog of a pair/register [flow]: the question with its yes ([onConfirm]) and Cancel, the wait for the URL
  * with Cancel, or the failure with Close; all of them end with [onClose]. The wait stays up until the URL is there:
  * a tap outside does not close it, Back cancels it. Nothing for no flow or a [RegisterFlowState.Ready] one.
  */
@@ -110,8 +110,8 @@ private fun FailedDialog(
     )
 }
 
-/** "Register with <service>". */
+/** "Pair with <service>". */
 @Composable
 private fun DialogTitle(target: RegisterTarget) {
-    Text(stringResource(R.string.register_button_description, stringResource(target.labelRes)))
+    Text(stringResource(target.descriptionRes, stringResource(target.labelRes)))
 }

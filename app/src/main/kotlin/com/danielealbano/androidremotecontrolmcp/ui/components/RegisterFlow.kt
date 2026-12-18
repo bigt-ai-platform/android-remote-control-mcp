@@ -24,14 +24,14 @@ sealed interface RegisterFailure {
     ) : RegisterFailure
 }
 
-/** The saved settings and the live statuses a "Register with" button decides on. */
+/** The saved settings and the live statuses a pair/register button decides on. */
 data class RegisterSnapshot(
     val config: ServerConfig,
     val tunnelStatus: TunnelStatus,
     val serverStatus: ServerStatus,
 )
 
-/** Where a tap on [target]'s "Register with" button stands. */
+/** Where a tap on [target]'s pairing/register button stands. */
 sealed interface RegisterFlowState {
     val target: RegisterTarget
 
@@ -60,7 +60,7 @@ sealed interface RegisterFlowState {
     ) : RegisterFlowState
 }
 
-/** The steps of the "Register with" buttons: what a tap leads to, and when the wait for the URL ends. */
+/** The steps of the pairing/register buttons: what a tap leads to, and when the wait for the URL ends. */
 object RegisterFlow {
     /**
      * A tap on [target] with [snapshot]: [RegisterFlowState.Ready] when the URL can be registered now, else a
@@ -74,8 +74,8 @@ object RegisterFlow {
     ): RegisterFlowState? {
         if (!snapshot.config.tunnelEnabled) return null
         val now = waiting(target, snapshot)
-        val enableOauth = !snapshot.config.oauthEnabled
-        val server = serverAction(snapshot, enableOauth)
+        val enableOauth = target.oauthRequired && !snapshot.config.oauthEnabled
+        val server = serverAction(snapshot, enableOauth, target.oauthRequired)
         return when {
             now is RegisterFlowState.Ready -> {
                 now
@@ -107,7 +107,13 @@ object RegisterFlow {
         snapshot: RegisterSnapshot,
         serverWasUp: Boolean = false,
     ): RegisterFlowState? {
-        val state = RegisterLinks.cardState(snapshot.config, snapshot.tunnelStatus, snapshot.serverStatus)
+        val state =
+            RegisterLinks.cardState(
+                snapshot.config,
+                snapshot.tunnelStatus,
+                snapshot.serverStatus,
+                oauthRequired = target.oauthRequired,
+            )
         val enabled = state as? RegisterCardState.TunnelEnabled
         val mcpUrl = enabled?.mcpUrl
         val server = snapshot.serverStatus
@@ -141,7 +147,11 @@ object RegisterFlow {
     fun questionRes(asking: RegisterFlowState.Asking): Int =
         when (asking.server) {
             ServerAction.START -> {
-                if (asking.enableOauth) R.string.register_ask_oauth_start else R.string.register_ask_start
+                when {
+                    asking.enableOauth -> R.string.register_ask_oauth_start
+                    asking.target == RegisterTarget.DAI -> R.string.register_dai_ask_start
+                    else -> R.string.register_ask_start
+                }
             }
 
             ServerAction.RESTART -> {
@@ -170,11 +180,12 @@ object RegisterFlow {
     private fun serverAction(
         snapshot: RegisterSnapshot,
         enableOauth: Boolean,
+        oauthRequired: Boolean,
     ): ServerAction =
         when (val server = snapshot.serverStatus) {
             is ServerStatus.Running -> {
-                val withOauth = snapshot.config.copy(oauthEnabled = true)
-                val after = RegisterLinks.cardState(withOauth, snapshot.tunnelStatus, server)
+                val stateConfig = if (oauthRequired) snapshot.config.copy(oauthEnabled = true) else snapshot.config
+                val after = RegisterLinks.cardState(stateConfig, snapshot.tunnelStatus, server, oauthRequired)
                 if ((after as? RegisterCardState.TunnelEnabled)?.restartNeeded == true) {
                     ServerAction.RESTART
                 } else {

@@ -700,6 +700,11 @@
     <string name="privacy_card_title">個人データが心配ですか？</string>
     <string name="privacy_card_action">プライバシー モードを設定</string>
     <string name="privacy_card_dismiss">閉じる</string>
+    <string name="register_dai_card_title">dai とペアリング</string>
+    <string name="register_dai_card_no_tunnel">先にトンネルを有効にしてください。dai は公開 URL を介してこのデバイスに接続します。</string>
+    <string name="register_dai_steps">URL をコピーしました。dai で Base URL として貼り付け、サーバー画面に表示されているペアリングコードを入力してください。</string>
+    <string name="register_dai_button_description">%1$s とペアリング</string>
+    <string name="register_dai_ask_start">ペアリングするにはサーバーが実行中である必要があります。起動しますか？</string>
     <string name="register_card_title">登録先</string>
     <string name="register_card_dismiss">閉じる</string>
     <string name="register_card_no_tunnel">まずトンネルを有効にしてください。Claude、ChatGPT、Gemini は公開 URL を通じてこのデバイスに接続します。</string>

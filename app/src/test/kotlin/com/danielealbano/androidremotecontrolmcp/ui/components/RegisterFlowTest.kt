@@ -59,6 +59,23 @@ class RegisterFlowTest {
     }
 
     @Test
+    @DisplayName("dai pairs without OAuth, asking only to start a stopped server")
+    fun daiIgnoresOauth() {
+        val noOauth = tunnelOn.copy(oauthEnabled = false)
+        val stoppedSnapshot = RegisterSnapshot(noOauth, connected, stopped.first())
+        val runningSnapshot = RegisterSnapshot(noOauth, connected, running)
+
+        assertEquals(
+            RegisterFlowState.Asking(RegisterTarget.DAI, false, ServerAction.START),
+            RegisterFlow.tap(RegisterTarget.DAI, stoppedSnapshot, accessibilityEnabled = true),
+        )
+        assertEquals(
+            RegisterFlowState.Ready(RegisterTarget.DAI, "$url/mcp"),
+            RegisterFlow.tap(RegisterTarget.DAI, runningSnapshot, accessibilityEnabled = true),
+        )
+    }
+
+    @Test
     @DisplayName("a server not running (stopped, stopping or failed) is to start, with OAuth turned on when off")
     fun stoppedServerAsksToStart() {
         stopped.forEach {

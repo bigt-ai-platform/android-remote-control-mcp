@@ -720,6 +720,11 @@
     <string name="privacy_card_title">Khawatir tentang data pribadi?</string>
     <string name="privacy_card_action">Siapkan Mode Privasi</string>
     <string name="privacy_card_dismiss">Tutup</string>
+    <string name="register_dai_card_title">Pasangkan dengan dai</string>
+    <string name="register_dai_card_no_tunnel">Aktifkan tunnel terlebih dahulu. dai mencapai perangkat ini melalui URL publiknya.</string>
+    <string name="register_dai_steps">URL disalin. Tempelkan sebagai URL basis di dai, lalu masukkan kode pemasangan yang ditampilkan di layar Server.</string>
+    <string name="register_dai_button_description">Pasangkan dengan %1$s</string>
+    <string name="register_dai_ask_start">Server harus berjalan untuk memasangkan. Mulai sekarang?</string>
     <string name="register_card_title">Daftar dengan</string>
     <string name="register_card_dismiss">Membubarkan</string>
     <string name="register_card_no_tunnel">Aktifkan tunnel terlebih dahulu. Claude, ChatGPT dan Gemini menjangkau perangkat ini melalui URL publiknya.</string>

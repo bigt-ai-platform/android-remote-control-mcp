@@ -700,6 +700,11 @@
     <string name="privacy_card_title">擔心個人資料外洩？</string>
     <string name="privacy_card_action">設定隱私模式</string>
     <string name="privacy_card_dismiss">關閉</string>
+    <string name="register_dai_card_title">與 dai 配對</string>
+    <string name="register_dai_card_no_tunnel">請先啟用通道。dai 透過其公開 URL 存取此裝置。</string>
+    <string name="register_dai_steps">已複製 URL。請將其作為 Base URL 貼上到 dai 中，然後輸入伺服器畫面上顯示的配對碼。</string>
+    <string name="register_dai_button_description">與 %1$s 配對</string>
+    <string name="register_dai_ask_start">配對前伺服器必須正在執行。現在啟動嗎？</string>
     <string name="register_card_title">註冊至</string>
     <string name="register_card_dismiss">關閉</string>
     <string name="register_card_no_tunnel">請先啟用通道。Claude、ChatGPT 和 Gemini 會透過通道的公開網址連到這部裝置。</string>

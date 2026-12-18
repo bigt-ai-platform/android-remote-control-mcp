@@ -1506,6 +1506,12 @@
 
     <!-- Server tab: the "Register with" card, with one button per AI service (Claude, ChatGPT.com, Gemini) that adds this phone to that service, and the dialogs those buttons open -->
     <!-- Title of the card, followed by the buttons Claude, ChatGPT.com and Gemini -->
+    <string name="register_target_dai" translatable="false">dai</string>
+    <string name="register_dai_card_title">Pair with dai</string>
+    <string name="register_dai_card_no_tunnel">Enable a tunnel first. dai reaches this device through its public URL.</string>
+    <string name="register_dai_steps">URL copied. Paste it as Base URL in dai, then enter the pairing code shown on the Server screen.</string>
+    <string name="register_dai_button_description">Pair with %1$s</string>
+    <string name="register_dai_ask_start">The server must be running to pair. Start it?</string>
     <string name="register_card_title">Register with</string>
     <!-- Button: hides the card -->
     <string name="register_card_dismiss">Dismiss</string>

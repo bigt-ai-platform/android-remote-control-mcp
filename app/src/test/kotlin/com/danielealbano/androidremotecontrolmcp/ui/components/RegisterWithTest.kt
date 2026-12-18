@@ -99,6 +99,22 @@ class RegisterWithTest {
         }
 
     @Test
+    @DisplayName("dai: the base URL is copied, its Mobile page opens and the dai steps show")
+    fun daiCopiesBaseUrlAndOpensMobile() =
+        runTest {
+            registerWith(context, clipboard, RegisterTarget.DAI, "$MCP_URL/mcp") { error("dai needs no name") }
+
+            verify { ClipData.newPlainText("MCP server URL", MCP_URL) }
+            coVerifyOrder {
+                clipboard.setClipEntry(any())
+                context.startActivity(any())
+            }
+            verify { Uri.parse(RegisterLinks.DAI_MOBILE_URL) }
+            verify { Toast.makeText(context, R.string.register_dai_steps, Toast.LENGTH_LONG) }
+            verify { toast.show() }
+        }
+
+    @Test
     @DisplayName("Claude: the URL is copied too, then its filled-in link opens in the default browser and says so")
     fun claudeOpensFilledInLink() =
         runTest {

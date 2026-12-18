@@ -17,7 +17,15 @@ import java.net.URLEncoder
 enum class RegisterTarget(
     @StringRes val labelRes: Int,
     @StringRes val stepsRes: Int,
+    @StringRes val descriptionRes: Int = R.string.register_button_description,
+    val oauthRequired: Boolean = true,
 ) {
+    DAI(
+        R.string.register_target_dai,
+        R.string.register_dai_steps,
+        R.string.register_dai_button_description,
+        oauthRequired = false,
+    ),
     CLAUDE(R.string.register_target_claude, R.string.register_claude_steps),
     CHATGPT(R.string.register_target_chatgpt, R.string.register_chatgpt_steps),
     GEMINI(R.string.register_target_gemini, R.string.register_gemini_steps),
@@ -30,7 +38,7 @@ sealed interface RegisterCardState {
 
     /** No tunnel is enabled: only a message that one is needed first. */
     data object NoTunnel : RegisterCardState {
-        override val hintsRes: List<Int> get() = listOf(R.string.register_card_no_tunnel)
+        override val hintsRes: List<Int> get() = listOf(R.string.register_dai_card_no_tunnel)
     }
 
     /**
@@ -42,10 +50,12 @@ sealed interface RegisterCardState {
         val url: TunnelUrl,
         val oauthEnabled: Boolean,
         val restartNeeded: Boolean,
+        val oauthRequired: Boolean = true,
     ) : RegisterCardState {
         val mcpUrl: String? get() = (url as? TunnelUrl.Known)?.mcpUrl
 
-        val canRegister: Boolean get() = url is TunnelUrl.Known && oauthEnabled && !restartNeeded
+        val canRegister: Boolean
+            get() = url is TunnelUrl.Known && (!oauthRequired || oauthEnabled) && !restartNeeded
 
         /** Only a failed tunnel: a button explains the other states when tapped, and the tunnel is not its to fix. */
         override val hintsRes: List<Int>
@@ -79,6 +89,9 @@ sealed interface TunnelUrl {
 
 /** The links, names and state of the "Register with" card. */
 object RegisterLinks {
+    /** dai's Mobile page, which pairs with this app by spending the pairing code shown on the Server screen. */
+    const val DAI_MOBILE_URL = "https://bigt.ai/#mobile"
+
     /** ChatGPT's plugins page, where "+" then "Add custom MCP server" adds one (no link fills the form in). */
     const val CHATGPT_URL = "https://chatgpt.com/plugins"
 
@@ -100,10 +113,17 @@ object RegisterLinks {
         connectorName: () -> String,
     ): String =
         when (target) {
+            RegisterTarget.DAI -> DAI_MOBILE_URL
             RegisterTarget.CLAUDE -> claudeUrl(connectorName(), mcpUrl)
             RegisterTarget.CHATGPT -> CHATGPT_URL
             RegisterTarget.GEMINI -> GEMINI_URL
         }
+
+    /** The text copied before the page opens: dai wants the base URL, as it appends `/mcp` itself. */
+    fun clipValue(
+        target: RegisterTarget,
+        mcpUrl: String,
+    ): String = if (target == RegisterTarget.DAI) mcpUrl.removeSuffix("/mcp") else mcpUrl
 
     /** The message once [target]'s page is [opened]: the URL is copied (and where to paste it); else no app can. */
     fun messageAfterOpen(
@@ -142,17 +162,18 @@ object RegisterLinks {
         config: ServerConfig,
         tunnelStatus: TunnelStatus,
         serverStatus: ServerStatus,
+        oauthRequired: Boolean = true,
     ): RegisterCardState {
         if (!config.tunnelEnabled) return RegisterCardState.NoTunnel
         val running = serverStatus as? ServerStatus.Running
         val restartNeeded =
             running != null &&
                 (
-                    running.oauthEnabled != config.oauthEnabled ||
+                    (oauthRequired && running.oauthEnabled != config.oauthEnabled) ||
                         overrideBaseUrl(running.publicUrlOverride) != overrideBaseUrl(config.publicUrlOverride)
                 )
         val url = tunnelUrl(config, tunnelStatus, serverStatus)
-        return RegisterCardState.TunnelEnabled(url, config.oauthEnabled, restartNeeded)
+        return RegisterCardState.TunnelEnabled(url, config.oauthEnabled, restartNeeded, oauthRequired)
     }
 
     private fun tunnelUrl(

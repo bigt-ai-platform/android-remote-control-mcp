@@ -1,6 +1,6 @@
 # Set up the phone
 
-Once the app is installed, it needs the accessibility service before it can do anything, a few optional permissions for the tools that use them, the free tunnel so a client can reach it from anywhere, and a running server, and the Server tab shows a warning banner until the required permission is granted, with shortcuts to grant it there or in Settings, Permissions.
+Once the app is installed, it needs the accessibility service before it can do anything, a few optional permissions for the tools that use them, the free tunnel so a client can reach it from anywhere, and a running server, and the Server tab shows a warning card until the required permission is granted: its Enable button opens Android's accessibility settings directly, and the same switch is also in Settings, Permissions.
 
 ## The accessibility service
 

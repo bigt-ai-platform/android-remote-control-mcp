@@ -80,12 +80,12 @@ import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.PairingViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.PrivacyViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.RegisterViewModel
 import com.danielealbano.androidremotecontrolmcp.utils.NetworkUtils
+import com.danielealbano.androidremotecontrolmcp.utils.PermissionUtils
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ServerScreen(
-    onNavigateToPermissions: () -> Unit,
     onShowAllLogs: () -> Unit,
     onNavigateToNetworkSettings: () -> Unit,
     onNavigateToTunnelSettings: () -> Unit,
@@ -152,7 +152,7 @@ fun ServerScreen(
             )
 
             if (!isAccessibilityEnabled) {
-                PermissionWarningCard(onClick = onNavigateToPermissions)
+                PermissionWarningCard(onClick = { PermissionUtils.openAccessibilitySettings(context) })
                 Spacer(Modifier.height(16.dp))
             }
 
@@ -409,9 +409,10 @@ private fun PermissionWarningCard(onClick: () -> Unit) {
     CalloutCard(
         icon = Icons.Default.Warning,
         title = stringResource(R.string.permission_warning_title),
+        body = stringResource(R.string.permission_accessibility_rationale),
     ) {
         TextButton(onClick = onClick) {
-            Text(stringResource(R.string.permission_warning_action))
+            Text(stringResource(R.string.permission_enable))
         }
     }
 }

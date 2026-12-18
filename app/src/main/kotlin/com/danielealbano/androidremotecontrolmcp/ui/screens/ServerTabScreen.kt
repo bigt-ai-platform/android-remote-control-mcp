@@ -15,7 +15,6 @@ import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.RegisterViewModel
 
 @Composable
 fun ServerTabScreen(
-    onNavigateToPermissions: () -> Unit,
     onNavigateToNetworkSettings: () -> Unit,
     onNavigateToTunnelSettings: () -> Unit,
     onOpenPrivacySettings: () -> Unit,
@@ -34,7 +33,6 @@ fun ServerTabScreen(
     ) {
         composable(ServerRoute.Index.route) {
             ServerScreen(
-                onNavigateToPermissions = onNavigateToPermissions,
                 onShowAllLogs = { navController.navigate(ServerRoute.Logs.route) },
                 onNavigateToNetworkSettings = onNavigateToNetworkSettings,
                 onNavigateToTunnelSettings = onNavigateToTunnelSettings,

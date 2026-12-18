@@ -18,6 +18,9 @@
     <string name="permission_action_description">%1$s: %2$s</string>
     <string name="settings_general_title">일반</string>
     <string name="settings_general_subtitle">포트, 주소, 기기, 자동 시작</string>
+    <string name="settings_language_title">언어</string>
+    <string name="settings_language_subtitle">앱 언어</string>
+    <string name="settings_language_system_default">시스템 기본값</string>
     <string name="settings_access_title">액세스</string>
     <string name="settings_access_subtitle">OAuth, Bearer 토큰, 연결된 클라이언트</string>
     <string name="settings_security_title">보안</string>

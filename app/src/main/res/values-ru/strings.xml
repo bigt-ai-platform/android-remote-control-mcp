@@ -18,6 +18,9 @@
     <string name="permission_action_description">%1$s: %2$s</string>
     <string name="settings_general_title">Общие</string>
     <string name="settings_general_subtitle">Порт, адрес, устройство, автозапуск</string>
+    <string name="settings_language_title">Язык</string>
+    <string name="settings_language_subtitle">Язык приложения</string>
+    <string name="settings_language_system_default">Системное значение по умолчанию</string>
     <string name="settings_access_title">Доступ</string>
     <string name="settings_access_subtitle">OAuth, bearer-токен, подключенные клиенты</string>
     <string name="settings_security_title">Безопасность</string>

@@ -18,6 +18,9 @@
     <string name="permission_action_description">%1$s: %2$s</string>
     <string name="settings_general_title">عام</string>
     <string name="settings_general_subtitle">المنفذ، العنوان، الجهاز، التشغيل التلقائي</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_subtitle">لغة التطبيق</string>
+    <string name="settings_language_system_default">افتراضي النظام</string>
     <string name="settings_access_title">الوصول</string>
     <string name="settings_access_subtitle">OAuth، رمز الحامل، العملاء المتصلون</string>
     <string name="settings_security_title">الأمان</string>

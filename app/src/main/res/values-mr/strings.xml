@@ -18,6 +18,9 @@
     <string name="permission_action_description">%1$s: %2$s</string>
     <string name="settings_general_title">सामान्य</string>
     <string name="settings_general_subtitle">पोर्ट, पत्ता, डिव्हाइस, ऑटो-स्टार्ट</string>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_subtitle">अ‌ॅपची भाषा</string>
+    <string name="settings_language_system_default">सिस्टम डीफॉल्ट</string>
     <string name="settings_access_title">अ‍ॅक्सेस</string>
     <string name="settings_access_subtitle">OAuth, बेअरर टोकन, कनेक्ट केलेले क्लायंट</string>
     <string name="settings_security_title">सुरक्षा</string>

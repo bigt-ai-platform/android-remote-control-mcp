@@ -46,6 +46,35 @@
     <string name="settings_general_title">General</string>
     <!-- Settings tab: subtitle of the General entry, listing what that page holds -->
     <string name="settings_general_subtitle">Port, address, device, auto-start</string>
+    <!-- Settings tab: title of the Language entry, and the title of that page -->
+    <string name="settings_language_title">Language</string>
+    <!-- Settings tab: subtitle of the Language entry, listing what that page holds -->
+    <string name="settings_language_subtitle">App language</string>
+    <!-- Settings, Language: the option that follows the system language; shown in the app's current language -->
+    <string name="settings_language_system_default">System default</string>
+    <!-- Settings, Language: names of the languages the app can be set to, each in its own language; not translated -->
+    <string name="language_name_ar" translatable="false">العربية</string>
+    <string name="language_name_bn" translatable="false">বাংলা</string>
+    <string name="language_name_de" translatable="false">Deutsch</string>
+    <string name="language_name_es" translatable="false">Español</string>
+    <string name="language_name_es_419" translatable="false">Español (Latinoamérica)</string>
+    <string name="language_name_fr" translatable="false">Français</string>
+    <string name="language_name_fr_CA" translatable="false">Français (Canada)</string>
+    <string name="language_name_hi" translatable="false">हिन्दी</string>
+    <string name="language_name_id" translatable="false">Bahasa Indonesia</string>
+    <string name="language_name_it" translatable="false">Italiano</string>
+    <string name="language_name_ja" translatable="false">日本語</string>
+    <string name="language_name_ko" translatable="false">한국어</string>
+    <string name="language_name_mr" translatable="false">मराठी</string>
+    <string name="language_name_ms" translatable="false">Bahasa Melayu</string>
+    <string name="language_name_pt" translatable="false">Português</string>
+    <string name="language_name_pt_BR" translatable="false">Português (Brasil)</string>
+    <string name="language_name_ru" translatable="false">Русский</string>
+    <string name="language_name_ta" translatable="false">தமிழ்</string>
+    <string name="language_name_te" translatable="false">తెలుగు</string>
+    <string name="language_name_zh_CN" translatable="false">简体中文</string>
+    <string name="language_name_zh_TW" translatable="false">繁體中文</string>
+    <string name="language_name_zh_HK" translatable="false">繁體中文（香港）</string>
     <!-- Settings tab: title of the Access entry, the page about how AI clients authenticate -->
     <string name="settings_access_title">Access</string>
     <!-- Settings tab: subtitle of the Access entry, listing what that page holds -->

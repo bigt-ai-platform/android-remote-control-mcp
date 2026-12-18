@@ -18,6 +18,9 @@
     <string name="permission_action_description">%1$s: %2$s</string>
     <string name="settings_general_title">সাধারণ</string>
     <string name="settings_general_subtitle">পোর্ট, ঠিকানা, ডিভাইস, অটো-স্টার্ট</string>
+    <string name="settings_language_title">ভাষা</string>
+    <string name="settings_language_subtitle">অ্যাপের ভাষা</string>
+    <string name="settings_language_system_default">সিস্টেম ডিফল্ট</string>
     <string name="settings_access_title">অ্যাক্সেস</string>
     <string name="settings_access_subtitle">OAuth, বেয়ারার টোকেন, কানেক্ট করা ক্লায়েন্ট</string>
     <string name="settings_security_title">নিরাপত্তা</string>

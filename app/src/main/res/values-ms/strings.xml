@@ -18,6 +18,9 @@
     <string name="permission_action_description">%1$s: %2$s</string>
     <string name="settings_general_title">Umum</string>
     <string name="settings_general_subtitle">Port, alamat, peranti, automula</string>
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_subtitle">Bahasa apl</string>
+    <string name="settings_language_system_default">Lalai sistem</string>
     <string name="settings_access_title">Akses</string>
     <string name="settings_access_subtitle">OAuth, token pembawa, klien yang disambungkan</string>
     <string name="settings_security_title">Keselamatan</string>

@@ -18,6 +18,9 @@
     <string name="permission_action_description">%1$s：%2$s</string>
     <string name="settings_general_title">常规</string>
     <string name="settings_general_subtitle">端口、地址、设备、自动启动</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_subtitle">应用语言</string>
+    <string name="settings_language_system_default">系统默认</string>
     <string name="settings_access_title">访问</string>
     <string name="settings_access_subtitle">OAuth、不记名令牌、已连接的客户端</string>
     <string name="settings_security_title">安全</string>

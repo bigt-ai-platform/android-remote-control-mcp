@@ -18,6 +18,9 @@
     <string name="permission_action_description">%1$s：%2$s</string>
     <string name="settings_general_title">一般</string>
     <string name="settings_general_subtitle">連接埠、位址、裝置、自動啟動</string>
+    <string name="settings_language_title">語言</string>
+    <string name="settings_language_subtitle">應用程式語言</string>
+    <string name="settings_language_system_default">系統預設</string>
     <string name="settings_access_title">存取權</string>
     <string name="settings_access_subtitle">OAuth、不記名權杖、已連結的用戶端</string>
     <string name="settings_security_title">安全性</string>

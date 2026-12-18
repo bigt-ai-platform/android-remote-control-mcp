@@ -18,6 +18,9 @@
     <string name="permission_action_description">%1$s: %2$s</string>
     <string name="settings_general_title">Allgemein</string>
     <string name="settings_general_subtitle">Port, Adresse, Gerät, Autostart</string>
+    <string name="settings_language_title">Sprache</string>
+    <string name="settings_language_subtitle">Sprache der App</string>
+    <string name="settings_language_system_default">Systemstandard</string>
     <string name="settings_access_title">Zugriff</string>
     <string name="settings_access_subtitle">OAuth, Bearer-Token, verbundene Clients</string>
     <string name="settings_security_title">Sicherheit</string>

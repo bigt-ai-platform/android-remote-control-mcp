@@ -18,6 +18,9 @@
     <string name="permission_action_description">%1$s: %2$s</string>
     <string name="settings_general_title">பொது</string>
     <string name="settings_general_subtitle">போர்ட், முகவரி, சாதனம், தானியங்கு தொடக்கம்</string>
+    <string name="settings_language_title">மொழி</string>
+    <string name="settings_language_subtitle">ஆப்ஸ் மொழி</string>
+    <string name="settings_language_system_default">சிஸ்டம் இயல்புநிலை</string>
     <string name="settings_access_title">அணுகல்</string>
     <string name="settings_access_subtitle">OAuth, பியரர் டோக்கன், இணைக்கப்பட்ட கிளையன்ட்கள்</string>
     <string name="settings_security_title">பாதுகாப்பு</string>

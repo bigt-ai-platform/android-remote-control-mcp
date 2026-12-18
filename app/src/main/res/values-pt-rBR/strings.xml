@@ -18,6 +18,9 @@
     <string name="permission_action_description">%1$s: %2$s</string>
     <string name="settings_general_title">Geral</string>
     <string name="settings_general_subtitle">Porta, endereço, dispositivo, início automático</string>
+    <string name="settings_language_title">Idioma</string>
+    <string name="settings_language_subtitle">Idioma do aplicativo</string>
+    <string name="settings_language_system_default">Padrão do sistema</string>
     <string name="settings_access_title">Acesso</string>
     <string name="settings_access_subtitle">OAuth, token do portador, clientes conectados</string>
     <string name="settings_security_title">Segurança</string>

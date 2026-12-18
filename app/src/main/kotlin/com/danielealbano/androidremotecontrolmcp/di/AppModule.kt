@@ -74,6 +74,8 @@ import com.danielealbano.androidremotecontrolmcp.services.contacts.ContactsManag
 import com.danielealbano.androidremotecontrolmcp.services.contacts.ContactsPlatform
 import com.danielealbano.androidremotecontrolmcp.services.intents.IntentDispatcher
 import com.danielealbano.androidremotecontrolmcp.services.intents.IntentDispatcherImpl
+import com.danielealbano.androidremotecontrolmcp.services.language.AppLanguageManager
+import com.danielealbano.androidremotecontrolmcp.services.language.AppLanguageManagerImpl
 import com.danielealbano.androidremotecontrolmcp.services.mcp.McpServerStarter
 import com.danielealbano.androidremotecontrolmcp.services.mcp.McpServerStarterImpl
 import com.danielealbano.androidremotecontrolmcp.services.notifications.NotificationProvider
@@ -394,6 +396,10 @@ abstract class ServiceModule {
     @Binds
     @Singleton
     abstract fun bindPermissionChecker(impl: PermissionCheckerImpl): PermissionChecker
+
+    @Binds
+    @Singleton
+    abstract fun bindAppLanguageManager(impl: AppLanguageManagerImpl): AppLanguageManager
 
     // LocationProvider is bound per-flavor (Fused in gms / LocationManager in foss) — see
     // GmsLocationModule / FossLocationModule.

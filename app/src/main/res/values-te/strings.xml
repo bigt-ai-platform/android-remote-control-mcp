@@ -18,6 +18,9 @@
     <string name="permission_action_description">%1$s: %2$s</string>
     <string name="settings_general_title">సాధారణం</string>
     <string name="settings_general_subtitle">పోర్ట్, అడ్రస్, పరికరం, ఆటో-స్టార్ట్</string>
+    <string name="settings_language_title">భాష</string>
+    <string name="settings_language_subtitle">యాప్ భాష</string>
+    <string name="settings_language_system_default">సిస్టమ్ డిఫాల్ట్</string>
     <string name="settings_access_title">యాక్సెస్</string>
     <string name="settings_access_subtitle">OAuth, బేరర్ టోకెన్, కనెక్ట్ అయిన క్లయింట్‌లు</string>
     <string name="settings_security_title">సెక్యూరిటీ</string>

@@ -155,7 +155,7 @@
     <string name="about_author_section">Автор</string>
     <string name="about_author_x_description">Профиль в X</string>
     <string name="about_author_linkedin_description">Профиль в LinkedIn</string>
-    <string name="about_support_body">Android Remote Control MCP и его туннель со сквозным шифрованием бесплатны, а за серверы туннеля я плачу сам, поэтому звезда или спонсорская поддержка помогают сохранить и то и другое.</string>
+    <string name="about_support_body">MobileMCP и его туннель со сквозным шифрованием бесплатны, а за серверы туннеля я плачу сам, поэтому звезда или спонсорская поддержка помогают сохранить и то и другое.</string>
     <string name="about_support_star">Поставить звезду</string>
     <string name="about_support_sponsor">Поддержать проект</string>
     <string name="about_support_star_description">Поставить звезду проекту на GitHub</string>
@@ -172,7 +172,7 @@
     <string name="about_attribution_privacy_model">Модель распознавания PII для Режима конфиденциальности создана Ai4Privacy (лицензия MIT). Built with Llama.</string>
     <string name="about_attribution_android_robot">Робот Android воспроизведен или изменен на основе работы, созданной и опубликованной Google, и используется в соответствии с условиями лицензии Creative Commons 3.0 Attribution.</string>
     <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. Распространяется по лицензии GPLv3 или новее, без гарантий.</string>
-    <string name="star_card_title">Нравится Android Remote Control MCP?</string>
+    <string name="star_card_title">Нравится MobileMCP?</string>
     <string name="star_card_body">Звезда на GitHub поможет другим людям найти этот проект.</string>
     <string name="star_card_sure">Конечно</string>
     <string name="star_card_decline">Не беспокоить</string>
@@ -593,7 +593,7 @@
     <string name="access_no_auth_warning_title">На сервере НЕТ аутентификации</string>
     <string name="access_no_auth_warning_body">Любой, кто может подключиться к серверу, получает полный контроль над этим устройством.</string>
     <string name="access_internet_exposure_warning_title">Доступен из интернета</string>
-    <string name="access_internet_exposure_warning_body">Туннель активен, а аутентификация отключена, поэтому к Android Remote Control MCP можно получить доступ через интернет без каких-либо проверок — любой, у кого есть URL, получает полный контроль над этим устройством. Включите OAuth или bearer-токен.</string>
+    <string name="access_internet_exposure_warning_body">Туннель активен, а аутентификация отключена, поэтому к MobileMCP можно получить доступ через интернет без каких-либо проверок — любой, у кого есть URL, получает полный контроль над этим устройством. Включите OAuth или bearer-токен.</string>
     <string name="access_disable_auth_dialog_title">Отключить всю аутентификацию?</string>
     <string name="access_disable_auth_dialog_body">На сервере НЕ останется аутентификации. Любой, кто может подключиться к нему, получит полный контроль. Продолжить?</string>
     <string name="access_disable_auth_confirm">Все равно отключить</string>

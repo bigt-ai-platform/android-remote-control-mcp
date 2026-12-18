@@ -155,7 +155,7 @@
     <string name="about_author_section">రచయిత</string>
     <string name="about_author_x_description">Xలో ప్రొఫైల్</string>
     <string name="about_author_linkedin_description">LinkedInలో ప్రొఫైల్</string>
-    <string name="about_support_body">Android Remote Control MCP, దాని ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేసిన టన్నెల్ ఉచితం, టన్నెల్ సర్వర్‌లకు నేనే స్వయంగా డబ్బు చెల్లిస్తాను, కాబట్టి మీరు ఇచ్చే స్టార్ లేదా స్పాన్సర్‌షిప్ ఈ రెండింటినీ కొనసాగించడానికి సహాయపడుతుంది.</string>
+    <string name="about_support_body">MobileMCP, దాని ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేసిన టన్నెల్ ఉచితం, టన్నెల్ సర్వర్‌లకు నేనే స్వయంగా డబ్బు చెల్లిస్తాను, కాబట్టి మీరు ఇచ్చే స్టార్ లేదా స్పాన్సర్‌షిప్ ఈ రెండింటినీ కొనసాగించడానికి సహాయపడుతుంది.</string>
     <string name="about_support_star">స్టార్ ఇవ్వండి</string>
     <string name="about_support_sponsor">ప్రాజెక్ట్‌కు మద్దతివ్వండి</string>
     <string name="about_support_star_description">GitHubలో ప్రాజెక్ట్‌కు స్టార్ ఇవ్వండి</string>
@@ -172,7 +172,7 @@
     <string name="about_attribution_privacy_model">గోప్యతా మోడ్ PII గుర్తింపు మోడల్‌ను Ai4Privacy అందించింది (MIT లైసెన్స్). Built with Llama.</string>
     <string name="about_attribution_android_robot">Android రోబోట్, Google సృష్టించి, షేర్ చేసిన వర్క్ నుండి పునరుత్పత్తి చేయబడింది లేదా సవరించబడింది, అలాగే Creative Commons 3.0 Attribution లైసెన్స్‌లో వివరించిన నిబంధనల ప్రకారం ఉపయోగించబడింది.</string>
     <string name="about_footer">కాపీరైట్ 2026–2027 Daniele Salvatore Albano. GPLv3 లేదా తర్వాతి వెర్షన్ కింద, ఎటువంటి వారంటీ లేకుండా లైసెన్స్ చేయబడింది.</string>
-    <string name="star_card_title">Android Remote Control MCP నచ్చిందా?</string>
+    <string name="star_card_title">MobileMCP నచ్చిందా?</string>
     <string name="star_card_body">GitHubలో మీరు ఇచ్చే స్టార్, ఇతరులు దీన్ని కనుగొనడానికి సహాయపడుతుంది.</string>
     <string name="star_card_sure">సరే</string>
     <string name="star_card_decline">ఇబ్బంది పెట్టవద్దు</string>
@@ -589,7 +589,7 @@
     <string name="access_no_auth_warning_title">సర్వర్‌కు ప్రామాణీకరణ లేదు (NO)</string>
     <string name="access_no_auth_warning_body">సర్వర్‌ను చేరుకోగల ఎవరికైనా ఈ పరికరంపై పూర్తి నియంత్రణ ఉంటుంది.</string>
     <string name="access_internet_exposure_warning_title">ఇంటర్నెట్ ద్వారా చేరుకోవచ్చు</string>
-    <string name="access_internet_exposure_warning_body">టన్నెల్ యాక్టివ్‌గా ఉంది, ప్రామాణీకరణ ఆఫ్‌లో ఉంది, కాబట్టి ఎటువంటి తనిఖీలు లేకుండా ఇంటర్నెట్ ద్వారా Android Remote Control MCPని యాక్సెస్ చేయవచ్చు — URL ఉన్న ఎవరికైనా ఈ పరికరంపై పూర్తి నియంత్రణ ఉంటుంది. OAuth లేదా బేరర్ టోకెన్‌ను ఎనేబుల్ చేయండి.</string>
+    <string name="access_internet_exposure_warning_body">టన్నెల్ యాక్టివ్‌గా ఉంది, ప్రామాణీకరణ ఆఫ్‌లో ఉంది, కాబట్టి ఎటువంటి తనిఖీలు లేకుండా ఇంటర్నెట్ ద్వారా MobileMCPని యాక్సెస్ చేయవచ్చు — URL ఉన్న ఎవరికైనా ఈ పరికరంపై పూర్తి నియంత్రణ ఉంటుంది. OAuth లేదా బేరర్ టోకెన్‌ను ఎనేబుల్ చేయండి.</string>
     <string name="access_disable_auth_dialog_title">ప్రామాణీకరణ మొత్తం నిలిపివేయాలా?</string>
     <string name="access_disable_auth_dialog_body">దీని వల్ల సర్వర్‌కు ఎటువంటి ప్రామాణీకరణ ఉండదు (NO). దాన్ని చేరుకోగల ఎవరికైనా పూర్తి నియంత్రణ ఉంటుంది. కొనసాగించాలా?</string>
     <string name="access_disable_auth_confirm">అయినా నిలిపివేయి</string>

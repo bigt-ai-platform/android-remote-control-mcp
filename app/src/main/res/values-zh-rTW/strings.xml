@@ -155,7 +155,7 @@
     <string name="about_author_section">作者</string>
     <string name="about_author_x_description">X 個人檔案</string>
     <string name="about_author_linkedin_description">LinkedIn 個人檔案</string>
-    <string name="about_support_body">Android Remote Control MCP 及其端對端加密通道都是免費的，而通道伺服器的費用由我自掏腰包，因此你的一顆星號或贊助能幫助兩者持續運作。</string>
+    <string name="about_support_body">MobileMCP 及其端對端加密通道都是免費的，而通道伺服器的費用由我自掏腰包，因此你的一顆星號或贊助能幫助兩者持續運作。</string>
     <string name="about_support_star">為專案加星號</string>
     <string name="about_support_sponsor">支持專案</string>
     <string name="about_support_star_description">在 GitHub 上為專案加星號</string>
@@ -172,7 +172,7 @@
     <string name="about_attribution_privacy_model">隱私模式的 PII 偵測模型由 Ai4Privacy 提供（MIT 授權）。Built with Llama.</string>
     <string name="about_attribution_android_robot">Android 機器人是根據 Google 創作並分享的作品加以複製或修改，並依據《創用 CC 姓名標示 3.0 授權》所述條款使用。</string>
     <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano。採用 GPLv3 或更新版本授權，不提供任何擔保。</string>
-    <string name="star_card_title">喜歡 Android Remote Control MCP 嗎？</string>
+    <string name="star_card_title">喜歡 MobileMCP 嗎？</string>
     <string name="star_card_body">在 GitHub 上給一顆星號，能幫助其他人發現它。</string>
     <string name="star_card_sure">好啊</string>
     <string name="star_card_decline">別打擾我</string>
@@ -587,7 +587,7 @@
     <string name="access_no_auth_warning_title">伺服器沒有任何驗證機制</string>
     <string name="access_no_auth_warning_body">任何能連上伺服器的人都能完全控制這部裝置。</string>
     <string name="access_internet_exposure_warning_title">可透過網際網路連線</string>
-    <string name="access_internet_exposure_warning_body">通道已啟用且驗證功能已關閉，因此任何人都能透過網際網路存取 Android Remote Control MCP，不必經過任何檢查——只要知道網址，就能完全控制這部裝置。請啟用 OAuth 或不記名權杖。</string>
+    <string name="access_internet_exposure_warning_body">通道已啟用且驗證功能已關閉，因此任何人都能透過網際網路存取 MobileMCP，不必經過任何檢查——只要知道網址，就能完全控制這部裝置。請啟用 OAuth 或不記名權杖。</string>
     <string name="access_disable_auth_dialog_title">要停用所有驗證嗎？</string>
     <string name="access_disable_auth_dialog_body">這會讓伺服器沒有任何驗證機制。任何能連上伺服器的人都能完全控制它。要繼續嗎？</string>
     <string name="access_disable_auth_confirm">仍要停用</string>

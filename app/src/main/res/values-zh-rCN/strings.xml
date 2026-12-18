@@ -155,7 +155,7 @@
     <string name="about_author_section">作者</string>
     <string name="about_author_x_description">X 上的个人资料</string>
     <string name="about_author_linkedin_description">LinkedIn 上的个人资料</string>
-    <string name="about_support_body">Android Remote Control MCP 及其端到端加密隧道都是免费的，隧道服务器的费用由我自掏腰包，因此您的一个星标或一份赞助都能帮助两者持续运营下去。</string>
+    <string name="about_support_body">MobileMCP 及其端到端加密隧道都是免费的，隧道服务器的费用由我自掏腰包，因此您的一个星标或一份赞助都能帮助两者持续运营下去。</string>
     <string name="about_support_star">为项目加星标</string>
     <string name="about_support_sponsor">支持该项目</string>
     <string name="about_support_star_description">在 GitHub 上为项目加星标</string>
@@ -172,7 +172,7 @@
     <string name="about_attribution_privacy_model">隐私模式的 PII 检测模型由 Ai4Privacy 提供（MIT 许可）。Built with Llama.</string>
     <string name="about_attribution_android_robot">Android 机器人根据 Google 创作并分享的作品复制或修改而成，其使用遵循知识共享 (Creative Commons) 3.0 署名许可中所述的条款。</string>
     <string name="about_footer">版权所有 2026–2027 Daniele Salvatore Albano。依据 GPLv3 或更高版本授权，不提供任何担保。</string>
-    <string name="star_card_title">喜欢 Android Remote Control MCP 吗？</string>
+    <string name="star_card_title">喜欢 MobileMCP 吗？</string>
     <string name="star_card_body">在 GitHub 上加个星标，能帮助其他人发现它。</string>
     <string name="star_card_sure">好的</string>
     <string name="star_card_decline">别打扰我</string>
@@ -587,7 +587,7 @@
     <string name="access_no_auth_warning_title">服务器没有任何身份验证</string>
     <string name="access_no_auth_warning_body">任何能访问该服务器的人都可以完全控制此设备。</string>
     <string name="access_internet_exposure_warning_title">可通过互联网访问</string>
-    <string name="access_internet_exposure_warning_body">隧道处于活动状态且身份验证已关闭，因此无需任何验证即可通过互联网访问 Android Remote Control MCP——任何知道该 URL 的人都可以完全控制此设备。请启用 OAuth 或不记名令牌。</string>
+    <string name="access_internet_exposure_warning_body">隧道处于活动状态且身份验证已关闭，因此无需任何验证即可通过互联网访问 MobileMCP——任何知道该 URL 的人都可以完全控制此设备。请启用 OAuth 或不记名令牌。</string>
     <string name="access_disable_auth_dialog_title">要停用所有身份验证吗？</string>
     <string name="access_disable_auth_dialog_body">这会使服务器没有任何身份验证。任何能访问它的人都可以完全控制。要继续吗？</string>
     <string name="access_disable_auth_confirm">仍然停用</string>

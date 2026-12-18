@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for your interest in contributing to Android Remote Control MCP!
+Thank you for your interest in contributing to MobileMCP!
 
 ## Licensing of contributions
 

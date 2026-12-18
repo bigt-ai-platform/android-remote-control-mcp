@@ -33,9 +33,9 @@ class RegisterLinksTest {
     fun claudeUrl() {
         assertEquals(
             "https://claude.ai/customize/connectors?modal=add-custom-connector" +
-                "&connectorName=realme%20Note%2070T%20-%20Android%20Remote%20Control" +
+                "&connectorName=realme%20Note%2070T%20-%20MobileMCP" +
                 "&connectorUrl=https%3A%2F%2Fabc.d.arc-tunnel.io%2Fmcp",
-            RegisterLinks.claudeUrl("realme Note 70T - Android Remote Control", "https://abc.d.arc-tunnel.io/mcp"),
+            RegisterLinks.claudeUrl("realme Note 70T - MobileMCP", "https://abc.d.arc-tunnel.io/mcp"),
         )
     }
 
@@ -50,7 +50,7 @@ class RegisterLinksTest {
     @DisplayName("each button opens its own page: Claude's filled-in dialog, ChatGPT's plugins, Gemini's connectors")
     fun linkPerTarget() {
         val mcpUrl = "https://abc.d.arc-tunnel.io/mcp"
-        val name = "work - Android Remote Control"
+        val name = "work - MobileMCP"
         assertEquals(RegisterLinks.claudeUrl(name, mcpUrl), RegisterLinks.link(RegisterTarget.CLAUDE, mcpUrl) { name })
         assertEquals("https://chatgpt.com/plugins", RegisterLinks.link(RegisterTarget.CHATGPT, mcpUrl) { name })
         assertEquals(
@@ -65,7 +65,7 @@ class RegisterLinksTest {
         var asked = 0
         val name = {
             asked++
-            "work - Android Remote Control"
+            "work - MobileMCP"
         }
         RegisterLinks.link(RegisterTarget.CHATGPT, "https://a/mcp", name)
         RegisterLinks.link(RegisterTarget.GEMINI, "https://a/mcp", name)
@@ -107,8 +107,8 @@ class RegisterLinksTest {
     @Test
     @DisplayName("the connector name is the device slug when set, else the phone name, then the app name")
     fun connectorName() {
-        assertEquals("work - Android Remote Control", RegisterLinks.connectorName("work", "realme Note 70T"))
-        assertEquals("realme Note 70T - Android Remote Control", RegisterLinks.connectorName(" ", "realme Note 70T"))
+        assertEquals("work - MobileMCP", RegisterLinks.connectorName("work", "realme Note 70T"))
+        assertEquals("realme Note 70T - MobileMCP", RegisterLinks.connectorName(" ", "realme Note 70T"))
     }
 
     @Test

@@ -244,8 +244,8 @@ publish_fdroid() {
   cp -f "$ROOT"/fdroid/metadata/*.yml "$fd_dir/metadata/"
   cat > "$fd_dir/config.yml" <<EOF
 repo_url: $repo_url
-repo_name: ${FDROID_REPO_NAME:-Android Remote Control MCP}
-repo_description: ${FDROID_REPO_DESCRIPTION:-FOSS builds of Android Remote Control MCP, published by bigt.ai}
+repo_name: ${FDROID_REPO_NAME:-MobileMCP}
+repo_description: ${FDROID_REPO_DESCRIPTION:-FOSS builds of MobileMCP, published by bigt.ai}
 keystore: $keystore
 repo_keyalias: $keyalias
 keystorepass: $kspass

@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="docs/assets/arc-mcp-logo.png" alt="Android Remote Control MCP, ARC MCP in short" width="640">
+  <img src="docs/assets/arc-mcp-logo.png" alt="MobileMCP" width="640">
 </p>
 
 <p align="center"><b>English</b> | <a href="README.zh-CN.md">简体中文</a></p>
 
-# Android Remote Control MCP
+# MobileMCP
 
 [![CI](https://github.com/danielealbano/android-remote-control-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/danielealbano/android-remote-control-mcp/actions/workflows/ci.yml)
 [![License: GPL v3 or later](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](LICENSE.md)
 [![Tunnel status](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fstatus.arc-tunnel.io%2Findex.json&query=%24.data.attributes.aggregate_state&label=tunnel&color=blue)](https://status.arc-tunnel.io/)
 [![Docs](https://img.shields.io/badge/docs-arc.danielealbano.me-blue)](https://arc.danielealbano.me)
 
-Android Remote Control MCP, ARC MCP in short, is an Android app that runs an MCP server on the phone itself, so Claude, ChatGPT, Gemini or any other MCP client can read the screen and use any app on the phone through the accessibility service, with no computer next to the phone, no cable and no root. A free end-to-end encrypted tunnel gives the phone a public HTTPS address with no account, so you can add it to Claude.ai or ChatGPT by approving a code, and the optional Privacy Mode detects personal data on the phone and hides it before anything reaches the AI provider.
+MobileMCP is an Android app that runs an MCP server on the phone itself, so Claude, ChatGPT, Gemini or any other MCP client can read the screen and use any app on the phone through the accessibility service, with no computer next to the phone, no cable and no root. A free end-to-end encrypted tunnel gives the phone a public HTTPS address with no account, so you can add it to Claude.ai or ChatGPT by approving a code, and the optional Privacy Mode detects personal data on the phone and hides it before anything reaches the AI provider.
 
 > [!WARNING]
 > This software is provided as is, without warranty of any kind, for research and educational purposes only, and its authors do not condone using it for illegal, unauthorized or unethical activities, so you alone are responsible for making sure your use complies with the applicable laws and regulations, and by using it you agree to use it responsibly and at your own risk.
@@ -19,7 +19,7 @@ Android Remote Control MCP, ARC MCP in short, is an Android app that runs an MCP
 > [!WARNING]
 > The free end-to-end encrypted HTTPS tunnel works only with the signed builds published on the [Releases](https://github.com/danielealbano/android-remote-control-mcp/releases) page of this repository, and it refuses every other build, a build of your own included, for security reasons, while such a build can still reach the phone through Cloudflare, ngrok or the local network.
 
-If Android Remote Control MCP is useful to you, a ⭐ on the repo helps others find it, since stars are how most people come across projects like this one on GitHub.
+If MobileMCP is useful to you, a ⭐ on the repo helps others find it, since stars are how most people come across projects like this one on GitHub.
 
 <table>
   <tr>

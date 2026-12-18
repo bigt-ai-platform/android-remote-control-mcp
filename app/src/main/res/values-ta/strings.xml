@@ -155,7 +155,7 @@
     <string name="about_author_section">ஆசிரியர்</string>
     <string name="about_author_x_description">X இல் உள்ள சுயவிவரம்</string>
     <string name="about_author_linkedin_description">LinkedIn இல் உள்ள சுயவிவரம்</string>
-    <string name="about_support_body">Android Remote Control MCP மற்றும் அதன் முழுமையான என்க்ரிப்ஷன் கொண்ட டன்னல் இலவசமானவை, டன்னல் சேவையகங்களுக்கு நானே பணம் செலுத்துகிறேன். எனவே ஒரு ஸ்டார் அல்லது ஸ்பான்சர்ஷிப் இவை இரண்டும் தொடர்ந்து இயங்க உதவும்.</string>
+    <string name="about_support_body">MobileMCP மற்றும் அதன் முழுமையான என்க்ரிப்ஷன் கொண்ட டன்னல் இலவசமானவை, டன்னல் சேவையகங்களுக்கு நானே பணம் செலுத்துகிறேன். எனவே ஒரு ஸ்டார் அல்லது ஸ்பான்சர்ஷிப் இவை இரண்டும் தொடர்ந்து இயங்க உதவும்.</string>
     <string name="about_support_star">ஸ்டார் வழங்கு</string>
     <string name="about_support_sponsor">திட்டத்தை ஆதரி</string>
     <string name="about_support_star_description">GitHub இல் திட்டத்திற்கு ஸ்டார் வழங்கு</string>
@@ -172,7 +172,7 @@
     <string name="about_attribution_privacy_model">தனியுரிமைப் பயன்முறையின் PII கண்டறிதல் மாடலை வழங்குவது Ai4Privacy (MIT உரிமம்). Built with Llama.</string>
     <string name="about_attribution_android_robot">Android ரோபோவானது Google உருவாக்கிப் பகிர்ந்த படைப்பிலிருந்து மீளுருவாக்கப்பட்டது அல்லது மாற்றியமைக்கப்பட்டது, மேலும் Creative Commons 3.0 Attribution License இல் விவரிக்கப்பட்டுள்ள விதிமுறைகளின்படி பயன்படுத்தப்படுகிறது.</string>
     <string name="about_footer">பதிப்புரிமை 2026–2027 Daniele Salvatore Albano. GPLv3 அல்லது அதற்குப் பிந்தைய பதிப்பின் கீழ் உரிமம் அளிக்கப்பட்டது, எந்த உத்தரவாதமும் இல்லை.</string>
-    <string name="star_card_title">Android Remote Control MCP பிடித்திருக்கிறதா?</string>
+    <string name="star_card_title">MobileMCP பிடித்திருக்கிறதா?</string>
     <string name="star_card_body">GitHub இல் ஒரு ஸ்டார் வழங்கினால், மற்றவர்கள் இதைக் கண்டறிய உதவும்.</string>
     <string name="star_card_sure">சரி</string>
     <string name="star_card_decline">தொந்தரவு வேண்டாம்</string>
@@ -589,7 +589,7 @@
     <string name="access_no_auth_warning_title">சேவையகத்தில் அங்கீகாரம் இல்லவே இல்லை</string>
     <string name="access_no_auth_warning_body">சேவையகத்தை அணுக முடிகிற எவருக்கும் இந்தச் சாதனத்தின் முழுக் கட்டுப்பாடும் கிடைக்கும்.</string>
     <string name="access_internet_exposure_warning_title">இணையம் வழியாக அணுகக்கூடியது</string>
-    <string name="access_internet_exposure_warning_body">டன்னல் செயலில் உள்ளது, அங்கீகாரம் முடக்கப்பட்டுள்ளது. எனவே Android Remote Control MCP ஐ எந்தச் சரிபார்ப்பும் இல்லாமல் இணையம் வழியாக அணுக முடியும் — URL வைத்திருக்கும் எவருக்கும் இந்தச் சாதனத்தின் முழுக் கட்டுப்பாடும் கிடைக்கும். OAuth அல்லது பியரர் டோக்கனை இயக்கவும்.</string>
+    <string name="access_internet_exposure_warning_body">டன்னல் செயலில் உள்ளது, அங்கீகாரம் முடக்கப்பட்டுள்ளது. எனவே MobileMCP ஐ எந்தச் சரிபார்ப்பும் இல்லாமல் இணையம் வழியாக அணுக முடியும் — URL வைத்திருக்கும் எவருக்கும் இந்தச் சாதனத்தின் முழுக் கட்டுப்பாடும் கிடைக்கும். OAuth அல்லது பியரர் டோக்கனை இயக்கவும்.</string>
     <string name="access_disable_auth_dialog_title">எல்லா அங்கீகாரத்தையும் முடக்கவா?</string>
     <string name="access_disable_auth_dialog_body">இதனால் சேவையகத்தில் எந்த அங்கீகாரமும் இருக்காது. அதை அணுக முடிகிற எவருக்கும் முழுக் கட்டுப்பாடு கிடைக்கும். தொடரவா?</string>
     <string name="access_disable_auth_confirm">இருந்தாலும் முடக்கு</string>

@@ -1,7 +1,7 @@
 <resources>
     <!-- App name, shown by Android in the launcher and in the share menu: not translated -->
-    <string name="app_name" translatable="false">Android Remote Control MCP</string>
-    <string name="share_target_label" translatable="false">Android Remote Control MCP</string>
+    <string name="app_name" translatable="false">MobileMCP</string>
+    <string name="share_target_label" translatable="false">MobileMCP</string>
 
     <!-- Android Settings, Accessibility: the description of this app's accessibility service -->
     <string name="accessibility_service_description">Provides remote control capabilities via MCP. Allows introspecting UI elements and performing actions on the device.</string>
@@ -332,8 +332,8 @@
     <string name="about_author_linkedin" translatable="false">LinkedIn</string>
     <!-- About tab: spoken by screen readers for the link to the author's profile on LinkedIn; keep LinkedIn as is -->
     <string name="about_author_linkedin_description">Profile on LinkedIn</string>
-    <!-- Android Remote Control MCP is the app's name: keep it as is -->
-    <string name="about_support_body">Android Remote Control MCP and its end-to-end encrypted tunnel are free, and I pay for the tunnel servers myself, so a star or a sponsorship helps keep both going.</string>
+    <!-- MobileMCP is the app's name: keep it as is -->
+    <string name="about_support_body">MobileMCP and its end-to-end encrypted tunnel are free, and I pay for the tunnel servers myself, so a star or a sponsorship helps keep both going.</string>
     <!-- Button: gives the project a star on GitHub (to star is GitHub's verb for it) -->
     <string name="about_support_star">Star the project</string>
     <!-- About tab: button that opens the page to sponsor the project on GitHub -->
@@ -368,8 +368,8 @@
     <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. Licensed under GPLv3 or later, without warranty.</string>
 
     <!-- Server tab: a card asking the user to star the project on GitHub -->
-    <!-- Title of the card; Android Remote Control MCP is the app's name: keep it as is -->
-    <string name="star_card_title">Enjoying Android Remote Control MCP?</string>
+    <!-- Title of the card; MobileMCP is the app's name: keep it as is -->
+    <string name="star_card_title">Enjoying MobileMCP?</string>
     <!-- Server tab: text of the card asking to star the project on GitHub; it means the project -->
     <string name="star_card_body">A star on GitHub helps other people find it.</string>
     <!-- Button: agrees to star the project -->
@@ -1225,8 +1225,8 @@
     <string name="access_no_auth_warning_body">Anyone who can reach the server has full control of this device.</string>
     <!-- Settings, Access: title of the warning shown when a tunnel is on and authentication is off -->
     <string name="access_internet_exposure_warning_title">Reachable over the internet</string>
-    <!-- Warning in Settings, Access; Android Remote Control MCP is the app's name: keep it as is -->
-    <string name="access_internet_exposure_warning_body">A tunnel is active and authentication is off, so Android Remote Control MCP can be accessed over the internet without any checks — anyone with the URL has full control of this device. Enable OAuth or the bearer token.</string>
+    <!-- Warning in Settings, Access; MobileMCP is the app's name: keep it as is -->
+    <string name="access_internet_exposure_warning_body">A tunnel is active and authentication is off, so MobileMCP can be accessed over the internet without any checks — anyone with the URL has full control of this device. Enable OAuth or the bearer token.</string>
     <!-- Settings, Access: title of the dialog that asks to confirm leaving the server with no authentication -->
     <string name="access_disable_auth_dialog_title">Disable all authentication?</string>
     <!-- Settings, Access: text of the dialog that asks to confirm turning off every authentication; NO is in capitals for emphasis -->

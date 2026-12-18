@@ -155,7 +155,7 @@
     <string name="about_author_section">Autor</string>
     <string name="about_author_x_description">Perfil en X</string>
     <string name="about_author_linkedin_description">Perfil en LinkedIn</string>
-    <string name="about_support_body">Android Remote Control MCP y su túnel con cifrado de extremo a extremo son gratuitos, y los servidores del túnel los pago yo, así que una estrella o un patrocinio ayudan a mantener ambos en marcha.</string>
+    <string name="about_support_body">MobileMCP y su túnel con cifrado de extremo a extremo son gratuitos, y los servidores del túnel los pago yo, así que una estrella o un patrocinio ayudan a mantener ambos en marcha.</string>
     <string name="about_support_star">Dar una estrella</string>
     <string name="about_support_sponsor">Apoyar el proyecto</string>
     <string name="about_support_star_description">Dar una estrella al proyecto en GitHub</string>
@@ -172,7 +172,7 @@
     <string name="about_attribution_privacy_model">Modelo de detección de PII del Modo de privacidad creado por Ai4Privacy (licencia MIT). Built with Llama.</string>
     <string name="about_attribution_android_robot">El robot de Android se ha reproducido o modificado a partir del trabajo creado y compartido por Google, y se usa de acuerdo con los términos descritos en la licencia Creative Commons Atribución 3.0.</string>
     <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. Con licencia GPLv3 o posterior, sin garantía.</string>
-    <string name="star_card_title">¿Te gusta Android Remote Control MCP?</string>
+    <string name="star_card_title">¿Te gusta MobileMCP?</string>
     <string name="star_card_body">Una estrella en GitHub ayuda a que otras personas lo encuentren.</string>
     <string name="star_card_sure">Claro</string>
     <string name="star_card_decline">No molestar</string>
@@ -591,7 +591,7 @@
     <string name="access_no_auth_warning_title">El servidor NO tiene autenticación</string>
     <string name="access_no_auth_warning_body">Cualquiera que pueda acceder al servidor tiene el control total de este dispositivo.</string>
     <string name="access_internet_exposure_warning_title">Accesible desde Internet</string>
-    <string name="access_internet_exposure_warning_body">Hay un túnel activo y la autenticación está desactivada, así que se puede acceder a Android Remote Control MCP desde Internet sin ninguna comprobación: cualquiera que tenga la URL tiene el control total de este dispositivo. Activa OAuth o el token de portador.</string>
+    <string name="access_internet_exposure_warning_body">Hay un túnel activo y la autenticación está desactivada, así que se puede acceder a MobileMCP desde Internet sin ninguna comprobación: cualquiera que tenga la URL tiene el control total de este dispositivo. Activa OAuth o el token de portador.</string>
     <string name="access_disable_auth_dialog_title">¿Desactivar toda la autenticación?</string>
     <string name="access_disable_auth_dialog_body">Esto deja el servidor SIN autenticación. Cualquiera que pueda acceder a él tiene el control total. ¿Continuar?</string>
     <string name="access_disable_auth_confirm">Desactivar igualmente</string>

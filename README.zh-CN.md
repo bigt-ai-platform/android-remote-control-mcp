@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="docs/assets/arc-mcp-logo.png" alt="Android Remote Control MCP，简称 ARC MCP" width="640">
+  <img src="docs/assets/arc-mcp-logo.png" alt="MobileMCP" width="640">
 </p>
 
 <p align="center"><a href="README.md">English</a> | <b>简体中文</b></p>
 
-# Android Remote Control MCP
+# MobileMCP
 
 [![CI](https://github.com/danielealbano/android-remote-control-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/danielealbano/android-remote-control-mcp/actions/workflows/ci.yml)
 [![License: GPL v3 or later](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](LICENSE.md)
 [![Tunnel status](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fstatus.arc-tunnel.io%2Findex.json&query=%24.data.attributes.aggregate_state&label=tunnel&color=blue)](https://status.arc-tunnel.io/)
 [![Docs](https://img.shields.io/badge/docs-arc.danielealbano.me-blue)](https://arc.danielealbano.me)
 
-Android Remote Control MCP（简称 ARC MCP）是一款直接在手机上运行 MCP 服务器的 Android 应用，因此 Claude、ChatGPT、Gemini 或其他任何 MCP 客户端都可以借助无障碍服务读取屏幕并使用手机上的任何应用，无需在手机旁放一台电脑，无需数据线，也无需 root。免费的端到端加密隧道无需账号即可为手机提供一个公开的 HTTPS 地址，因此只需批准一个配对码，就能将手机添加到 Claude.ai 或 ChatGPT；可选的隐私模式会检测手机上的个人数据，并在任何内容到达 AI 提供商之前将其隐藏。
+MobileMCP 是一款直接在手机上运行 MCP 服务器的 Android 应用，因此 Claude、ChatGPT、Gemini 或其他任何 MCP 客户端都可以借助无障碍服务读取屏幕并使用手机上的任何应用，无需在手机旁放一台电脑，无需数据线，也无需 root。免费的端到端加密隧道无需账号即可为手机提供一个公开的 HTTPS 地址，因此只需批准一个配对码，就能将手机添加到 Claude.ai 或 ChatGPT；可选的隐私模式会检测手机上的个人数据，并在任何内容到达 AI 提供商之前将其隐藏。
 
 > [!WARNING]
 > 本软件按“原样”提供，不附带任何形式的担保，仅供研究和教育用途。本软件的作者不支持将其用于非法、未经授权或不道德的活动，因此您需自行负责确保您的使用符合适用的法律法规。使用本软件即表示您同意以负责任的方式使用它，并自行承担风险。
@@ -19,7 +19,7 @@ Android Remote Control MCP（简称 ARC MCP）是一款直接在手机上运行 
 > [!WARNING]
 > 免费的端到端加密 HTTPS 隧道仅适用于本仓库 [Releases](https://github.com/danielealbano/android-remote-control-mcp/releases) 页面上发布的已签名版本。出于安全原因，它会拒绝其他所有版本，包括您自己构建的版本。不过，使用这类版本时，仍可通过 Cloudflare、ngrok 或局域网访问手机。
 
-如果 Android Remote Control MCP 对您有用，欢迎给仓库点一个 ⭐。这能帮助更多人发现它，因为大多数人正是通过 Star 在 GitHub 上找到此类项目的。
+如果 MobileMCP 对您有用，欢迎给仓库点一个 ⭐。这能帮助更多人发现它，因为大多数人正是通过 Star 在 GitHub 上找到此类项目的。
 
 <table>
   <tr>

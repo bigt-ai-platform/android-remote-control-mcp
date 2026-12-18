@@ -1,9 +1,9 @@
 ---
 name: configure
-description: Configure the Android Remote Control channel plugin
+description: Configure the MobileMCP channel plugin
 ---
 
-Configure the Android Remote Control channel plugin.
+Configure the MobileMCP channel plugin.
 
 Usage: /android-remote-control:configure <auth_token> [listen_port] [prompt_template]
 

@@ -6,7 +6,7 @@ import android.provider.CalendarContract.Events
 import android.provider.CalendarContract.Reminders
 
 /** The account name of the calendars `create_calendar` makes, also their owner account (plan 73 Task 1.3). */
-internal const val APP_CALENDAR_ACCOUNT = "Android Remote Control MCP"
+internal const val APP_CALENDAR_ACCOUNT = "MobileMCP"
 
 /** The color of a created calendar when none is given (`#039BE5`, opaque). */
 internal const val DEFAULT_CALENDAR_COLOR = 0xFF039BE5.toInt()

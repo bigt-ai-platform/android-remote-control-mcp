@@ -155,7 +155,7 @@
     <string name="about_author_section">लेखक</string>
     <string name="about_author_x_description">X पर प्रोफ़ाइल</string>
     <string name="about_author_linkedin_description">LinkedIn पर प्रोफ़ाइल</string>
-    <string name="about_support_body">Android Remote Control MCP और इसका एंड-टू-एंड एन्क्रिप्ट (सुरक्षित) किया गया टनल मुफ़्त हैं और टनल सर्वर का खर्च मैं खुद उठाता हूं. इसलिए, आपका एक स्टार या स्पॉन्सरशिप इन दोनों को चालू रखने में मदद करता है.</string>
+    <string name="about_support_body">MobileMCP और इसका एंड-टू-एंड एन्क्रिप्ट (सुरक्षित) किया गया टनल मुफ़्त हैं और टनल सर्वर का खर्च मैं खुद उठाता हूं. इसलिए, आपका एक स्टार या स्पॉन्सरशिप इन दोनों को चालू रखने में मदद करता है.</string>
     <string name="about_support_star">प्रोजेक्ट को स्टार दें</string>
     <string name="about_support_sponsor">प्रोजेक्ट की मदद करें</string>
     <string name="about_support_star_description">GitHub पर प्रोजेक्ट को स्टार दें</string>
@@ -172,7 +172,7 @@
     <string name="about_attribution_privacy_model">निजता मोड का PII पहचान करने वाला मॉडल Ai4Privacy का है (MIT लाइसेंस). Built with Llama.</string>
     <string name="about_attribution_android_robot">Android रोबोट को Google के बनाए और शेयर किए गए काम से दोबारा तैयार किया गया है या उसमें बदलाव किया गया है. इसका इस्तेमाल Creative Commons 3.0 एट्रिब्यूशन लाइसेंस में बताई गई शर्तों के मुताबिक किया गया है.</string>
     <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. GPLv3 या इसके बाद के वर्शन के तहत लाइसेंस किया गया, बिना किसी वारंटी के.</string>
-    <string name="star_card_title">Android Remote Control MCP पसंद आ रहा है?</string>
+    <string name="star_card_title">MobileMCP पसंद आ रहा है?</string>
     <string name="star_card_body">GitHub पर आपका एक स्टार, दूसरे लोगों को इसे ढूंढने में मदद करता है.</string>
     <string name="star_card_sure">ज़रूर</string>
     <string name="star_card_decline">परेशान न करें</string>
@@ -589,7 +589,7 @@
     <string name="access_no_auth_warning_title">सर्वर पर पुष्टि की कोई व्यवस्था NO है</string>
     <string name="access_no_auth_warning_body">सर्वर तक पहुंच सकने वाले किसी भी व्यक्ति के पास इस डिवाइस का पूरा कंट्रोल होगा.</string>
     <string name="access_internet_exposure_warning_title">इंटरनेट से पहुंच संभव है</string>
-    <string name="access_internet_exposure_warning_body">टनल चालू है और पुष्टि की सुविधा बंद है, इसलिए Android Remote Control MCP को बिना किसी जांच के इंटरनेट से ऐक्सेस किया जा सकता है — जिसके पास भी URL है उसके पास इस डिवाइस का पूरा कंट्रोल है. OAuth या बेयरर टोकन चालू करें.</string>
+    <string name="access_internet_exposure_warning_body">टनल चालू है और पुष्टि की सुविधा बंद है, इसलिए MobileMCP को बिना किसी जांच के इंटरनेट से ऐक्सेस किया जा सकता है — जिसके पास भी URL है उसके पास इस डिवाइस का पूरा कंट्रोल है. OAuth या बेयरर टोकन चालू करें.</string>
     <string name="access_disable_auth_dialog_title">पुष्टि के सभी तरीके बंद करें?</string>
     <string name="access_disable_auth_dialog_body">इससे सर्वर पर पुष्टि की कोई व्यवस्था NO रहेगी. उस तक पहुंच सकने वाले किसी भी व्यक्ति के पास पूरा कंट्रोल होगा. जारी रखें?</string>
     <string name="access_disable_auth_confirm">फिर भी बंद करें</string>

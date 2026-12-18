@@ -52,7 +52,7 @@
     <string name="storage_block_local_network_downloads_description">拒絕從這部裝置、區域網絡和 VPN 位址下載（例如 127.0.0.1、192.168.x.x、10.x.x.x、Tailscale）</string>
     <string name="access_oauth_supporting">需要啟用中的通道（HTTPS、可從公開網絡連線）</string>
     <string name="access_internet_exposure_warning_title">可透過互聯網連線</string>
-    <string name="access_internet_exposure_warning_body">通道已啟用且驗證功能已關閉，因此任何人都能透過互聯網存取 Android Remote Control MCP，不必經過任何檢查——只要知道網址，就能完全控制這部裝置。請啟用 OAuth 或不記名權杖。</string>
+    <string name="access_internet_exposure_warning_body">通道已啟用且驗證功能已關閉，因此任何人都能透過互聯網存取 MobileMCP，不必經過任何檢查——只要知道網址，就能完全控制這部裝置。請啟用 OAuth 或不記名權杖。</string>
     <string name="approval_approve">批准</string>
     <string name="approval_approve_named">批准 %1$s</string>
     <string name="approval_other_domain_warning">這個應用程式用來識別自身的網域是 %1$s，與原本的網域不同。只有在你預期會如此時才批准。</string>

@@ -13,7 +13,7 @@ class TranslationChecksTest {
         TranslationChecks.parse(
             """
             <resources>
-                <string name="app_name" translatable="false">Android Remote Control MCP</string>
+                <string name="app_name" translatable="false">MobileMCP</string>
                 <string name="server_start">Start</string>
                 <string name="storage_remove">Remove \"%1${'$'}s\"?</string>
                 <string name="download_progress">Downloading model… %1${'$'}d%%</string>

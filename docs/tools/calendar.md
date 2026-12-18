@@ -4,7 +4,7 @@ These ten tools read and change the calendars of the phone and their events thro
 
 ## Calendars
 
-A calendar is `local` when it lives only on the phone, with the account type `LOCAL`, like the ones `android_create_calendar` makes, whose account name and owner account are `Android Remote Control MCP`, and it is `writable` when events can be created and changed in it, which holds for a local calendar and for one whose account gives at least contributor access, so an event write on any other calendar is refused with `The calendar is read-only`, as is `android_respond_to_calendar_event` on a calendar with less than respond access. Only local calendars can be renamed, recolored or deleted, while `visible` can change on any calendar, deleting a calendar deletes its events too, and calendars and events marked as deleted are treated as if they did not exist.
+A calendar is `local` when it lives only on the phone, with the account type `LOCAL`, like the ones `android_create_calendar` makes, whose account name and owner account are `MobileMCP`, and it is `writable` when events can be created and changed in it, which holds for a local calendar and for one whose account gives at least contributor access, so an event write on any other calendar is refused with `The calendar is read-only`, as is `android_respond_to_calendar_event` on a calendar with less than respond access. Only local calendars can be renamed, recolored or deleted, while `visible` can change on any calendar, deleting a calendar deletes its events too, and calendars and events marked as deleted are treated as if they did not exist.
 
 ## Events, occurrences and scope
 

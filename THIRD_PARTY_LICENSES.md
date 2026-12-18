@@ -1,6 +1,6 @@
 # Third-Party Licenses
 
-Android Remote Control MCP is licensed under the GNU General Public License v3.0 or later (see
+MobileMCP is licensed under the GNU General Public License v3.0 or later (see
 [LICENSE.md](LICENSE.md)). It uses the third-party components listed below; each of them remains under its own
 license, available at the linked location. Components marked as downloaded at runtime are not part of the APK.
 Versions are intentionally not listed: the exact versions of a given release are recorded in

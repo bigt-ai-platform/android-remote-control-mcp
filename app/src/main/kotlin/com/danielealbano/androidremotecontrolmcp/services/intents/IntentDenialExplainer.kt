@@ -110,16 +110,16 @@ class IntentDenialExplainer
                 "Permission denied: Android lets only system apps send this broadcast"
 
             internal fun undeclaredText(permission: String) =
-                "Permission denied: the target requires $permission, which Android Remote Control MCP does not " +
+                "Permission denied: the target requires $permission, which MobileMCP does not " +
                     "declare. This is likely a bug in the app: please report it at ${AboutLinks.ISSUES_URL}"
 
             internal fun unrequestedText(permission: String) =
-                "Permission denied: the target requires $permission, which Android Remote Control MCP does not " +
+                "Permission denied: the target requires $permission, which MobileMCP does not " +
                     "request. If this intent is needed, ask for it at ${AboutLinks.ISSUES_URL}"
 
             internal fun notGrantedText(permission: String) =
-                "Permission denied: the target requires $permission, which the user has not granted to Android " +
-                    "Remote Control MCP. The user can grant it in the app's Settings, Permissions, or in Android's " +
+                "Permission denied: the target requires $permission, which the user has not granted to MobileMCP. " +
+                    "The user can grant it in the app's Settings, Permissions, or in Android's " +
                     "settings for the app"
 
             internal fun reservedText(permission: String) =

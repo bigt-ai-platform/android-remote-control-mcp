@@ -27,7 +27,7 @@ DEFAULT_PORT := 8080
 # ─────────────────────────────────────────────────────────────────────────────
 
 help: ## Show this help message
-	@echo "Android Remote Control MCP - Development Targets"
+	@echo "MobileMCP - Development Targets"
 	@echo ""
 	@echo "Usage: make <target>"
 	@echo ""

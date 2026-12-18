@@ -1,4 +1,4 @@
-Android Remote Control MCP
+MobileMCP
 Copyright 2026-2027 Daniele Salvatore Albano
 
 This program is free software: you can redistribute it and/or modify it under

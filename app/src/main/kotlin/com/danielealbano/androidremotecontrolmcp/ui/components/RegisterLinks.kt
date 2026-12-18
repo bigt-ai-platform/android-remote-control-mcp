@@ -88,7 +88,7 @@ object RegisterLinks {
     /** Claude's add-custom-connector dialog; `connectorName` and `connectorUrl` fill it in. */
     private const val CLAUDE_ADD_URL = "https://claude.ai/customize/connectors?modal=add-custom-connector"
 
-    private const val APP_NAME = "Android Remote Control"
+    private const val APP_NAME = "MobileMCP"
 
     /**
      * The page [target]'s button opens: Claude's dialog filled in with [mcpUrl] and the [connectorName] (asked for only
@@ -117,7 +117,7 @@ object RegisterLinks {
         mcpUrl: String,
     ): String = "$CLAUDE_ADD_URL&connectorName=${encode(name)}&connectorUrl=${encode(mcpUrl)}"
 
-    /** The connector name: "<slug> - Android Remote Control" when [deviceSlug] is set, else "<phone name> - ...". */
+    /** The connector name: "<slug> - MobileMCP" when [deviceSlug] is set, else "<phone name> - ...". */
     fun connectorName(
         deviceSlug: String,
         phoneName: String,

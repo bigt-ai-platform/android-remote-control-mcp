@@ -83,7 +83,7 @@ fun consentPageHtml(data: ConsentPageData): String {
           <h1>Approve <strong>$safeName</strong></h1>
           <div class="host">&#127760; $safeHost</div>
           $warningTag
-          <div class="prompt">Open Android Remote Control and approve the request showing this code:</div>
+          <div class="prompt">Open MobileMCP and approve the request showing this code:</div>
           <div class="code">$safeCode</div>
           <div class="timer" id="timer"></div>
           <div class="status" id="status">Waiting for approval on your device&#8230;</div>

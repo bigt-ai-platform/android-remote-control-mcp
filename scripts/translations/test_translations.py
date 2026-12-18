@@ -16,7 +16,7 @@ from translate import fixed_space, length_problems  # noqa: E402
 
 SOURCE = """<resources>
     <!-- App name: not translated -->
-    <string name="app_name" translatable="false">Android Remote Control MCP</string>
+    <string name="app_name" translatable="false">MobileMCP</string>
 
     <!-- Settings tab: the pages -->
     <string name="settings_title">Settings</string>

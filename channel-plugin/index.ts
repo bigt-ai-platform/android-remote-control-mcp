@@ -33,7 +33,7 @@ const LISTEN_HOST = process.env.LISTEN_HOST || "127.0.0.1";
 const AUTH_TOKEN = process.env.AUTH_TOKEN || "";
 const PROMPT_TEMPLATE =
   process.env.PROMPT_TEMPLATE ||
-  "This is an event from the Android Remote Control MCP server. Don't take actions unless the user has specified what to do.";
+  "This is an event from the MobileMCP server. Don't take actions unless the user has specified what to do.";
 
 if (!AUTH_TOKEN) {
   process.stderr.write(

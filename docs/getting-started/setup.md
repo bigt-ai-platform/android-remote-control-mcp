@@ -6,7 +6,7 @@ Once the app is installed, it needs the accessibility service before it can do a
 
 The app cannot work without its accessibility service, which reads the screen, performs the actions and takes the screenshots, so turn it on in Android's accessibility settings, where the app is listed among the installed services.
 
-If the switch is greyed out, which happens on Android 13 and later when the app was downloaded on the phone, tap it once, then open Android's Settings, Apps, Android Remote Control MCP, tap the menu at the top right, choose Allow restricted settings and confirm, and the switch works, the notification listener included.
+If the switch is greyed out, which happens on Android 13 and later when the app was downloaded on the phone, tap it once, then open Android's Settings, Apps, MobileMCP, tap the menu at the top right, choose Allow restricted settings and confirm, and the switch works, the notification listener included.
 
 ## Optional permissions
 

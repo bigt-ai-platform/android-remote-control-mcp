@@ -31,7 +31,7 @@ import java.util.UUID
 private const val CALENDARS_URI = "content://com.android.calendar/calendars"
 private const val READ_ONLY_TYPE = "com.example.e2e.readonly"
 private const val ACCESS_READ = 200
-private const val APP_OWNER = "Android Remote Control MCP"
+private const val APP_OWNER = "MobileMCP"
 private const val MARCH_1 = "2026-03-01T00:00:00Z"
 private const val MARCH_5 = "2026-03-05T10:00:00Z"
 private const val MARCH_8 = "2026-03-08T00:00:00Z"

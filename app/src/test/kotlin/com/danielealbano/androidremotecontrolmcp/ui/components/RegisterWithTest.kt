@@ -102,14 +102,14 @@ class RegisterWithTest {
     @DisplayName("Claude: the URL is copied too, then its filled-in link opens in the default browser and says so")
     fun claudeOpensFilledInLink() =
         runTest {
-            registerWith(context, clipboard, RegisterTarget.CLAUDE, MCP_URL) { "work - Android Remote Control" }
+            registerWith(context, clipboard, RegisterTarget.CLAUDE, MCP_URL) { "work - MobileMCP" }
 
             verify { ClipData.newPlainText("MCP server URL", MCP_URL) }
             coVerifyOrder {
                 clipboard.setClipEntry(any())
                 context.startActivity(any())
             }
-            verify { Uri.parse(RegisterLinks.claudeUrl("work - Android Remote Control", MCP_URL)) }
+            verify { Uri.parse(RegisterLinks.claudeUrl("work - MobileMCP", MCP_URL)) }
             verify { anyConstructed<Intent>().setPackage("com.android.chrome") }
             verify { Toast.makeText(context, R.string.register_claude_steps, Toast.LENGTH_LONG) }
             verify { toast.show() }
@@ -130,7 +130,7 @@ class RegisterWithTest {
 
             registerWith(context, clipboard, RegisterTarget.CLAUDE, MCP_URL) {
                 lookupThreads += Thread.currentThread()
-                "work - Android Remote Control"
+                "work - MobileMCP"
             }
 
             assertEquals(2, lookupThreads.size)

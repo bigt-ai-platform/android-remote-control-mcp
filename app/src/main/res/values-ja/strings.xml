@@ -155,7 +155,7 @@
     <string name="about_author_section">作者</string>
     <string name="about_author_x_description">X のプロフィール</string>
     <string name="about_author_linkedin_description">LinkedIn のプロフィール</string>
-    <string name="about_support_body">Android Remote Control MCP と、そのエンドツーエンドで暗号化されたトンネルは無料です。トンネル サーバーの費用は私が自分で負担しているため、スターやスポンサー支援が両方の継続に役立ちます。</string>
+    <string name="about_support_body">MobileMCP と、そのエンドツーエンドで暗号化されたトンネルは無料です。トンネル サーバーの費用は私が自分で負担しているため、スターやスポンサー支援が両方の継続に役立ちます。</string>
     <string name="about_support_star">スターを付ける</string>
     <string name="about_support_sponsor">支援する</string>
     <string name="about_support_star_description">GitHub でプロジェクトにスターを付ける</string>
@@ -172,7 +172,7 @@
     <string name="about_attribution_privacy_model">プライバシー モードの PII 検出モデルは Ai4Privacy が提供しています（MIT ライセンス）。Built with Llama.</string>
     <string name="about_attribution_android_robot">Android ロボットは、Google が作成および提供している作品から複製または変更したものであり、クリエイティブ・コモンズ表示 3.0 ライセンスに記載された条件に従って使用しています。</string>
     <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. GPLv3 以降に基づきライセンスされています。無保証です。</string>
-    <string name="star_card_title">Android Remote Control MCP を気に入りましたか？</string>
+    <string name="star_card_title">MobileMCP を気に入りましたか？</string>
     <string name="star_card_body">GitHub でスターを付けていただくと、他の人がこのアプリを見つけやすくなります。</string>
     <string name="star_card_sure">はい</string>
     <string name="star_card_decline">今後表示しない</string>
@@ -587,7 +587,7 @@
     <string name="access_no_auth_warning_title">サーバーに認証が一切ありません</string>
     <string name="access_no_auth_warning_body">サーバーにアクセスできる人は誰でも、このデバイスを完全に操作できます。</string>
     <string name="access_internet_exposure_warning_title">インターネットからアクセス可能</string>
-    <string name="access_internet_exposure_warning_body">トンネルが有効で認証がオフのため、Android Remote Control MCP にはインターネット経由で何の確認もなしにアクセスできます。URL を知っている人は誰でも、このデバイスを完全に操作できます。OAuth または署名なしトークンを有効にしてください。</string>
+    <string name="access_internet_exposure_warning_body">トンネルが有効で認証がオフのため、MobileMCP にはインターネット経由で何の確認もなしにアクセスできます。URL を知っている人は誰でも、このデバイスを完全に操作できます。OAuth または署名なしトークンを有効にしてください。</string>
     <string name="access_disable_auth_dialog_title">すべての認証を無効にしますか？</string>
     <string name="access_disable_auth_dialog_body">サーバーに認証が一切ない状態になります。サーバーにアクセスできる人は誰でも、完全に操作できます。続行しますか？</string>
     <string name="access_disable_auth_confirm">無効にする</string>

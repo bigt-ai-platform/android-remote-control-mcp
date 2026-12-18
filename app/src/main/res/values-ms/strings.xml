@@ -155,7 +155,7 @@
     <string name="about_author_section">Pengarang</string>
     <string name="about_author_x_description">Profil di X</string>
     <string name="about_author_linkedin_description">Profil di LinkedIn</string>
-    <string name="about_support_body">Android Remote Control MCP dan terowong disulitkan hujung ke hujungnya adalah percuma, dan saya membayar sendiri pelayan terowong tersebut, jadi bintang atau tajaan membantu memastikan kedua-duanya terus berjalan.</string>
+    <string name="about_support_body">MobileMCP dan terowong disulitkan hujung ke hujungnya adalah percuma, dan saya membayar sendiri pelayan terowong tersebut, jadi bintang atau tajaan membantu memastikan kedua-duanya terus berjalan.</string>
     <string name="about_support_star">Bintangkan projek</string>
     <string name="about_support_sponsor">Sokong projek</string>
     <string name="about_support_star_description">Bintangkan projek di GitHub</string>
@@ -172,7 +172,7 @@
     <string name="about_attribution_privacy_model">Model pengesanan PII Mod Privasi oleh Ai4Privacy (lesen MIT). Built with Llama.</string>
     <string name="about_attribution_android_robot">Robot Android diterbitkan semula atau diubah suai daripada karya yang dicipta dan dikongsi oleh Google dan digunakan mengikut terma yang diterangkan dalam Lesen Atribusi Creative Commons 3.0.</string>
     <string name="about_footer">Hak cipta 2026–2027 Daniele Salvatore Albano. Dilesenkan di bawah GPLv3 atau lebih baharu, tanpa waranti.</string>
-    <string name="star_card_title">Suka Android Remote Control MCP?</string>
+    <string name="star_card_title">Suka MobileMCP?</string>
     <string name="star_card_body">Bintang di GitHub membantu orang lain menemuinya.</string>
     <string name="star_card_sure">Boleh</string>
     <string name="star_card_decline">Jangan ganggu saya</string>
@@ -587,7 +587,7 @@
     <string name="access_no_auth_warning_title">Pelayan TIADA pengesahan</string>
     <string name="access_no_auth_warning_body">Sesiapa yang dapat mencapai pelayan ini mempunyai kawalan penuh ke atas peranti ini.</string>
     <string name="access_internet_exposure_warning_title">Boleh dicapai melalui Internet</string>
-    <string name="access_internet_exposure_warning_body">Terowong aktif dan pengesahan dimatikan, jadi Android Remote Control MCP boleh diakses melalui Internet tanpa sebarang semakan — sesiapa yang mempunyai URL itu mempunyai kawalan penuh ke atas peranti ini. Dayakan OAuth atau token pembawa.</string>
+    <string name="access_internet_exposure_warning_body">Terowong aktif dan pengesahan dimatikan, jadi MobileMCP boleh diakses melalui Internet tanpa sebarang semakan — sesiapa yang mempunyai URL itu mempunyai kawalan penuh ke atas peranti ini. Dayakan OAuth atau token pembawa.</string>
     <string name="access_disable_auth_dialog_title">Lumpuhkan semua pengesahan?</string>
     <string name="access_disable_auth_dialog_body">Tindakan ini menyebabkan pelayan TIADA pengesahan. Sesiapa yang dapat mencapainya mempunyai kawalan penuh. Teruskan?</string>
     <string name="access_disable_auth_confirm">Lumpuhkan juga</string>

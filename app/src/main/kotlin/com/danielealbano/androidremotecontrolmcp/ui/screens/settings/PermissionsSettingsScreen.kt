@@ -198,7 +198,8 @@ fun PermissionsSettingsScreen(
                 actionEnabled = !isLocationPermissionGranted,
             )
 
-            // Background Location is geofence-only and not shown in the FOSS build.
+            // Background Location is geofence-only; rendered via a flavor seam (gms only).
+            // The gms seam owns its own leading spacer so foss shows no dangling gap.
             BackgroundLocationPermissionRow()
 
             Spacer(modifier = Modifier.height(8.dp))

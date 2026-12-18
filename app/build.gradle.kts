@@ -224,10 +224,12 @@ android {
         versionName = versionNameProp
     }
 
-    // Distribution flavor: `foss` (no Google Play Services; framework LocationManager, geofencing excluded).
-    // Debug builds get a per-flavor suffix (set via the variant API in androidComponents below).
+    // Distribution flavors: `gms` (full app, GitHub/Play) and `foss` (F-Droid, no Google Play Services).
+    // Release applicationId is identical for both flavors; debug builds get a per-flavor suffix (set via the
+    // variant API in androidComponents below) so gms/foss debug builds can be installed side-by-side.
     flavorDimensions += "distribution"
     productFlavors {
+        create("gms") { dimension = "distribution" }
         create("foss") { dimension = "distribution" }
     }
 
@@ -364,6 +366,9 @@ dependencies {
     implementation(libs.camerax.camera2)
     implementation(libs.camerax.lifecycle)
     implementation(libs.camerax.video)
+
+    // Google Play Services (gms flavor only — excluded from the foss/F-Droid build)
+    "gmsImplementation"(libs.play.services.location)
 
     // OpenStreetMap
     implementation(libs.osmdroid)
@@ -507,8 +512,8 @@ val generateLocationDb =
     }
 
 androidComponents {
-    // Per-flavor debug applicationId (`…mcp.foss.debug`), keeping the release applicationId at
-    // `com.danielealbano.androidremotecontrolmcp`.
+    // Per-flavor debug applicationId (`…mcp.gms.debug` / `…mcp.foss.debug`) so both debug builds coexist, while
+    // the release applicationId stays identical across flavors (`com.danielealbano.androidremotecontrolmcp`).
     onVariants(selector().withBuildType("debug")) { variant ->
         variant.applicationId.set(
             "com.danielealbano.androidremotecontrolmcp.${variant.flavorName}.debug",
@@ -550,6 +555,7 @@ tasks.withType<Test> {
     inputs
         .files(
             fileTree("src/main/res") { include("values-*/strings.xml") },
+            fileTree("src/gms/res") { include("values*/strings.xml") },
             rootProject.fileTree("translations/glossary") { include("*.csv") },
         ).withPropertyName("translationFiles")
         .withPathSensitivity(PathSensitivity.RELATIVE)
@@ -622,7 +628,7 @@ val jacocoExcludes =
     )
 
 tasks.register<JacocoReport>("jacocoTestReport") {
-    dependsOn("testFossDebugUnitTest")
+    dependsOn("testGmsDebugUnitTest")
 
     reports {
         html.required.set(true)
@@ -632,19 +638,19 @@ tasks.register<JacocoReport>("jacocoTestReport") {
         csv.required.set(false)
     }
 
-    // The fossDebug classes exactly as the unit tests run them: after Hilt's bytecode transform, so @AndroidEntryPoint
-    // classes match the execution data (the old tmp/kotlin-classes/fossDebug path is no longer produced).
-    val debugClassesDir = "intermediates/classes/fossDebug/transformFossDebugClassesWithAsm/dirs"
+    // The gmsDebug classes exactly as the unit tests run them: after Hilt's bytecode transform, so @AndroidEntryPoint
+    // classes match the execution data (the old tmp/kotlin-classes/gmsDebug path is no longer produced).
+    val debugClassesDir = "intermediates/classes/gmsDebug/transformGmsDebugClassesWithAsm/dirs"
     val debugTree =
         fileTree(layout.buildDirectory.dir(debugClassesDir)) {
             exclude(jacocoExcludes)
         }
 
     classDirectories.setFrom(debugTree)
-    sourceDirectories.setFrom(files("src/main/java", "src/main/kotlin", "src/foss/kotlin", "src/debug/kotlin"))
+    sourceDirectories.setFrom(files("src/main/java", "src/main/kotlin", "src/gms/kotlin", "src/debug/kotlin"))
     executionData.setFrom(
         fileTree(layout.buildDirectory) {
-            include("jacoco/testFossDebugUnitTest.exec")
+            include("jacoco/testGmsDebugUnitTest.exec")
         },
     )
 }

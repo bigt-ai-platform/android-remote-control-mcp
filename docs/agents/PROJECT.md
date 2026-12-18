@@ -665,9 +665,9 @@ HomeScreen contains a TopAppBar, then a scrollable layout with: ServerStatusCard
 - A new string needs a comment right above it saying where it shows and what each placeholder holds, because translators and Weblate reviewers see only that comment; brand names and technical terms are `translatable="false"`; a number that changes at runtime is a `<plurals>`, never "(s)" (a fixed limit is named in the comment instead); a sentence is one string, never glued in code.
 - Settings validation that a screen shows returns `invalidSetting(...)`, an `InvalidSettingException` carrying a `SettingProblem` (its reason, its English message and the values its text names); view models turn it into a `UiText` with `toSettingErrorText()`. A plain `IllegalArgumentException` shows its English message untranslated. The listener checks (`McpListenerRules.check`: the Specific IP address and the tunnel port) return the `SettingProblem` itself in `ListenerSettingsCheck`, which screens show with `toUiText()`; the server throws `startProblem` as an `InvalidSettingException`, so its error status shows the same translated text. `SettingProblemText.kt` (in `data/model`) maps each reason to its text.
 - Dates, numbers, lists, country names and sorting follow the user's locale (`DateFormat.getBestDateTimePattern`, `NumberFormat`, `formatList`, `Locale.getDisplayCountry`, `Collator`), taken from the configuration of the screen's resources (`LocalConfiguration.current.locales[0]`, `resources.configuration.locales[0]`), never from `Locale.getDefault()`, which did not follow a language set for the app alone (`cmd locale set-app-locales`) on a test phone. Android keeps notification categories and posted notifications in the language they were made in: `McpNotificationChannels` registers every category again, and the MCP server and the Event Channel post their ongoing notification again, on a language change (`LanguageChangeCallback`); other notifications, which last until tapped or answered, and the free E2E tunnel's enrollment progress, which lasts seconds, keep the language they were posted in.
-- `TranslationsTest` checks that the app ships exactly the agreed languages and every translation in `values-*/strings.xml` (coverage, format specifiers, escapes) with `TranslationChecks`, whose checks `TranslationChecksTest` proves; any other test that needs a language uses Italian.
-- Canadian French (`values-fr-rCA`) and Hong Kong Chinese (`values-zh-rHK`) only override the strings whose words differ from French (`values-fr`) and from the Traditional Chinese of Taiwan (`values-zh-rTW`), which Android gives them for every other string. An override holds the whole string, so a change to the parent's translation of an overridden string goes into the override too (`TranslationsTest` checks it).
-- Files: `values-{ar,in,it,fr,de,es,b+es+419,pt,pt-rBR,zh-rCN,zh-rTW,ko,ru,ja,hi,ta,ms,bn,mr,te}/strings.xml` in `app/src/main/res`, plus the two regional overrides above. Indonesian uses the legacy `in` qualifier, which is the one Android matches; its language and glossary code stay `id`.
+- `TranslationsTest` checks that the app ships exactly the agreed languages and every translation in `values-*/strings.xml` (coverage, format specifiers, escapes, the gms strings) with `TranslationChecks`, whose checks `TranslationChecksTest` proves; any other test that needs a language uses Italian.
+- Canadian French (`values-fr-rCA`) and Hong Kong Chinese (`values-zh-rHK`) only override the strings whose words differ from French (`values-fr`) and from the Traditional Chinese of Taiwan (`values-zh-rTW`), which Android gives them for every other string. An override holds the whole string, so a change to the parent's translation of an overridden string goes into the override too, and overriding a main string that gms has its own text of needs the gms override as well (`TranslationsTest` checks it).
+- Files: `values-{ar,in,it,fr,de,es,b+es+419,pt,pt-rBR,zh-rCN,zh-rTW,ko,ru,ja,hi,ta,ms,bn,mr,te}/strings.xml` in `app/src/main/res` and `app/src/gms/res`, plus the two regional overrides above. Indonesian uses the legacy `in` qualifier, which is the one Android matches; its language and glossary code stay `id`.
 - Glossary: `translations/glossary/<code>.csv` (Weblate's CSV glossary format: `source`, `target`, `developer_comments`) gives each recurring term of the app (Event Channel, Privacy Mode, bearer token...) its one translation, the same terms in every language, with what each means; `fr-CA.csv` and `zh-HK.csv` list the regional words, each "instead of" the parent's word, and `TranslationsTest` fails when a regional string still shows a replaced word.
 - Updating: the scripts send the strings with their notes, the glossary and the rules of `scripts/translations/system_prompt.txt` (`regional_prompt.txt`) to `claude -p --bare` (Sonnet, no tools), with the Claude Code OAuth token file given as `--token-file`, and keep their work files in `build/translations/`:
   - new strings: `python3 -I scripts/translations/translate.py --token-file <file> --missing all`;
@@ -735,14 +735,16 @@ HomeScreen contains a TopAppBar, then a scrollable layout with: ServerStatusCard
 
 ### Build Variants
 
-One product flavor under the `distribution` dimension: **`foss`** — no Google Play Services; `get_location` uses
-the framework `LocationManager` and geofencing is excluded. The release applicationId is the package name; debug
-builds get a `.foss.debug` suffix.
+Two product flavors under the `distribution` dimension: **`gms`** (full app, GitHub/Play — includes Google
+Play Services location + geofencing) and **`foss`** (F-Droid — no Google Play Services; `get_location` uses the
+framework `LocationManager` and geofencing is excluded). The release applicationId is identical across flavors;
+debug builds get a per-flavor suffix so both can be installed side by side.
 
 | Variant | Application ID | Debuggable | Minify | Logging |
 |---------|---------------|-----------|--------|---------|
+| gmsDebug | `com.danielealbano.androidremotecontrolmcp.gms.debug` | true | false | Verbose |
 | fossDebug | `com.danielealbano.androidremotecontrolmcp.foss.debug` | true | false | Verbose |
-| fossRelease | `com.danielealbano.androidremotecontrolmcp` | false | false (open source) | Info+ |
+| gmsRelease / fossRelease | `com.danielealbano.androidremotecontrolmcp` | false | false (open source) | Info+ |
 
 ### Versioning
 
@@ -953,8 +955,8 @@ All common development tasks are accessible via `make <target>`. Run `make help`
 
 | Target | Description | Underlying Command |
 |--------|-------------|-------------------|
-| `build` | Build FOSS debug APK | `./gradlew assembleFossDebug` |
-| `build-release` | Build FOSS release APK | `./gradlew assembleFossRelease` |
+| `build` | Build gms debug APK | `./gradlew assembleGmsDebug` |
+| `build-release` | Build gms + foss release APKs | `./gradlew assembleGmsRelease assembleFossRelease` |
 | `clean` | Clean build artifacts | `./gradlew clean` |
 
 ### Testing

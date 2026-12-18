@@ -43,7 +43,8 @@ import javax.inject.Inject
  *   -n <app-id>/com.danielealbano.androidremotecontrolmcp.debug.OAuthApprovalTestReceiver
  * ```
  *
- * Where `<app-id>` is `com.danielealbano.androidremotecontrolmcp.foss.debug`: this receiver exists only in debug builds.
+ * Where `<app-id>` is `com.danielealbano.androidremotecontrolmcp.gms.debug` (gms flavor) or
+ * `com.danielealbano.androidremotecontrolmcp.foss.debug` (foss flavor): this receiver exists only in debug builds.
  * The actions keep the receiver's source package (`com.danielealbano.androidremotecontrolmcp.debug`).
  */
 @AndroidEntryPoint

@@ -40,13 +40,14 @@ jobs:
           fi
 
       # ── 3. Wait for CI to pass on this commit (gates on existing CI results) ──
-      # The CI build-release job is named "Build Release - FOSS".
+      # The CI build-release job is a per-flavor matrix, so the checks are named
+      # "Build Release - GMS" and "Build Release - FOSS"; the regexp waits for both.
       - name: Wait for CI to pass
         uses: lewagon/wait-on-check-action@v1.9.1
         with:
           ref: ${{ github.sha }}
           repo-token: ${{ secrets.GITHUB_TOKEN }}
-          check-regexp: '^Build Release - FOSS$'
+          check-regexp: '^Build Release - (GMS|FOSS)$'
           wait-interval: 30
           allowed-conclusions: success
           running-workflow-name: 'Create Draft Release'
@@ -202,16 +203,16 @@ jobs:
       - name: Build APKs
         env:
           VERSION_NAME: ${{ steps.parse-tag.outputs.version }}
-        run: ./gradlew assembleFossDebug assembleFossRelease -PVERSION_NAME="$VERSION_NAME"
+        run: ./gradlew assembleGmsDebug assembleFossDebug assembleGmsRelease assembleFossRelease -PVERSION_NAME="$VERSION_NAME"
 
-      # ── 8. Rename APKs with proper names ──
+      # ── 8. Rename APKs with proper names (per flavor: gms + foss) ──
       - name: Rename APKs
         env:
           TAG: ${{ steps.parse-tag.outputs.tag }}
         run: |
           mkdir -p release-assets
 
-          for flavor in foss; do
+          for flavor in gms foss; do
             # Debug APK
             debug_apk="app/build/outputs/apk/${flavor}/debug/app-${flavor}-debug.apk"
             if [ ! -f "$debug_apk" ]; then

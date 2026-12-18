@@ -4,7 +4,8 @@ import android.content.Intent
 import kotlinx.coroutines.CoroutineScope
 
 /**
- * Flavor seam for geofence event-channel integration. The FOSS build binds the inert no-op implementation.
+ * Flavor seam for geofence event-channel integration. Real implementation in `gms`
+ * (drives the geofence listener + config observation); no-op in `foss`.
  */
 interface GeofenceChannelController {
     /** Called when the event channel starts; begins observing geofence config and dispatching. */

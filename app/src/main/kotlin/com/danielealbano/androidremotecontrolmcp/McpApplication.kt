@@ -56,8 +56,8 @@ class McpApplication :
     override fun onCreate() {
         super.onCreate()
         if (ProcessPhoenix.isPhoenixProcess(this)) return
-        // Flavor-specific one-time migrations, launched eagerly on a background coroutine
-        // (non-blocking — must never stall onCreate). No-op in the FOSS build.
+        // Flavor-specific one-time migrations (gms: geofence config → dedicated key), launched eagerly
+        // on a background coroutine (non-blocking — must never stall onCreate). No-op in foss.
         runFlavorStartupMigrations(this)
         McpNotificationChannels.createAll(this)
         channelLanguages.register(this)

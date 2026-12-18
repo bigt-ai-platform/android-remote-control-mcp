@@ -2,9 +2,9 @@
 # deploy.apk.sh — build the Mobile Agent (android-remote-control-mcp) APK and
 # upload it to MinIO, mirroring ../httpsms/deploy.apk.sh and ../wallet/deploy.apk.sh.
 #
-#   ./deploy.apk.sh                 # release FOSS build (no Google Play Services)
-#   ./deploy.apk.sh --foss          # accepted for compatibility (FOSS is the only flavor)
-#   ./deploy.apk.sh --fdroid        # release + publish the self-hosted F-Droid repo
+#   ./deploy.apk.sh                 # release, gms flavor (full app)
+#   ./deploy.apk.sh --foss          # release, foss flavor (no Google Play Services)
+#   ./deploy.apk.sh --fdroid        # foss release + publish the self-hosted F-Droid repo
 #   ./deploy.apk.sh --debug         # debug build (auto-signed, sideloadable)
 #   ./deploy.apk.sh --gradle-only   # skip the cloudflared/ngrok native cross-compile
 #   ./deploy.apk.sh --skip-build    # upload the APK already in out/
@@ -31,12 +31,12 @@
 #   FDROID_VENV    fdroidserver venv (default ~/.cache/android-remote-control-mcp/fdroid-venv)
 #
 # Uploads out/MobileAgent-<flavor>-<type>-<sha>.apk plus the stable
-# MobileAgent-foss.apk alias the docs link to, and
+# MobileAgent.apk (gms) / MobileAgent-foss.apk alias the docs link to, and
 # writes mobile-agent-<flavor>-<type>-latest.json — the OTA manifest an in-app
 # updater reads. Releases must be signed (keystore.properties) to install over
 # an existing build.
 #
-# --fdroid additionally regenerates the self-hosted F-Droid
+# --fdroid (foss release only) additionally regenerates the self-hosted F-Droid
 # repo — fdroidserver in a venv (created on first use), listing metadata from
 # ./fdroid/metadata/ — and mirrors it under $FDROID_S3_PREFIX/repo. The repo
 # index is signed with the app's release key (keystore.properties), so users
@@ -46,12 +46,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 
-BUILD_TYPE="release"; FLAVOR="foss"; SKIP_BUILD=0; GRADLE_ONLY=0; FDROID=0
+BUILD_TYPE="release"; FLAVOR="gms"; SKIP_BUILD=0; GRADLE_ONLY=0; FDROID=0; FLAVOR_EXPLICIT=0
 for a in "$@"; do
   case "$a" in
     --release) BUILD_TYPE=release ;;
     --debug) BUILD_TYPE=debug ;;
-    --foss) ;;
+    --foss) FLAVOR=foss; FLAVOR_EXPLICIT=1 ;;
+    --gms) FLAVOR=gms; FLAVOR_EXPLICIT=1 ;;
     --fdroid) FDROID=1 ;;
     --gradle-only) GRADLE_ONLY=1 ;;
     --skip-build) SKIP_BUILD=1 ;;
@@ -61,6 +62,10 @@ for a in "$@"; do
 done
 if [ "$FDROID" -eq 1 ]; then
   [ "$BUILD_TYPE" = release ] || { echo "--fdroid publishes release builds only" >&2; exit 1; }
+  if [ "$FLAVOR_EXPLICIT" -eq 1 ] && [ "$FLAVOR" != foss ]; then
+    echo "--fdroid publishes the foss flavor (F-Droid must not link GMS) — drop --gms" >&2; exit 1
+  fi
+  FLAVOR=foss
 fi
 
 # EU serving host: s3.bigt.ai is a transparent proxy that preserves Host, so
@@ -130,6 +135,8 @@ if [ "$SKIP_BUILD" -eq 0 ]; then
   elif [ "$BUILD_TYPE" = release ]; then
     # Full release build — cross-compiles cloudflared (Go + NDK) and ngrok (Rust + NDK).
     make build-release
+  elif [ "$FLAVOR" = foss ]; then
+    make build-foss
   else
     make build
   fi

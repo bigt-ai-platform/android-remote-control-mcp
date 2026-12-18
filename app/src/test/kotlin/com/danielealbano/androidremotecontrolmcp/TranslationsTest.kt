@@ -17,23 +17,52 @@ import java.io.File
 class TranslationsTest {
     @Test
     fun `every translation covers its source, keeps its specifiers and escapes apostrophes and quotes`() {
-        val source = TranslationChecks.parse(File(resDir(), "values/strings.xml"))
         val problems =
-            localeDirs().flatMap { dir ->
-                TranslationChecks.problems(
-                    source = source,
-                    language = dir.name,
-                    translation = TranslationChecks.parse(File(dir, "strings.xml")),
-                    overrideOnly = dir.name in OVERRIDE_ONLY_LANGUAGES,
-                )
+            SourceSet.entries.flatMap { sourceSet ->
+                val source = TranslationChecks.parse(File(resDir(sourceSet), "values/strings.xml"))
+                localeDirs(sourceSet).flatMap { dir ->
+                    TranslationChecks.problems(
+                        source = source,
+                        language = "${sourceSet.name.lowercase()}/${dir.name}",
+                        translation = TranslationChecks.parse(File(dir, "strings.xml")),
+                        overrideOnly = dir.name in OVERRIDE_ONLY_LANGUAGES,
+                    )
+                }
             }
 
         assertEquals(emptyList<String>(), problems)
     }
 
     @Test
-    fun `the app ships exactly the agreed languages`() {
-        assertEquals(SHIPPED_LANGUAGES + OVERRIDE_ONLY_LANGUAGES, localeDirs().map { it.name }.toSet())
+    fun `the app ships exactly the agreed languages, in both source sets`() {
+        val main = localeDirs(SourceSet.MAIN).map { it.name }.toSet()
+        val gms = localeDirs(SourceSet.GMS).map { it.name }.toSet()
+
+        assertEquals(SHIPPED_LANGUAGES + OVERRIDE_ONLY_LANGUAGES, main)
+        // A language that only overrides some strings has a gms file only when it overrides gms strings
+        assertEquals(SHIPPED_LANGUAGES, gms - OVERRIDE_ONLY_LANGUAGES)
+    }
+
+    @Test
+    fun `every full translation of the main strings has its gms strings too`() {
+        val main = localeDirs(SourceSet.MAIN).map { it.name }.toSet()
+        val gms = localeDirs(SourceSet.GMS).map { it.name }.toSet()
+
+        assertEquals(emptySet<String>(), TranslationChecks.languagesMissingGms(main, gms, OVERRIDE_ONLY_LANGUAGES))
+    }
+
+    @Test
+    fun `a language that only overrides main strings overrides the gms ones too where gms has its own`() {
+        val gmsSource = TranslationChecks.parse(File(resDir(SourceSet.GMS), "values/strings.xml"))
+        val missing =
+            localeDirs(SourceSet.MAIN).filter { it.name in OVERRIDE_ONLY_LANGUAGES }.flatMap { dir ->
+                val gmsFile = File(resDir(SourceSet.GMS), "${dir.name}/strings.xml")
+                val gmsOverride = if (gmsFile.isFile) TranslationChecks.parse(gmsFile) else emptyMap()
+                val mainOverride = TranslationChecks.parse(File(dir, "strings.xml"))
+                TranslationChecks.gmsOverridesMissing(mainOverride, gmsSource, gmsOverride).map { "${dir.name}: $it" }
+            }
+
+        assertEquals(emptyList<String>(), missing)
     }
 
     @Test
@@ -41,12 +70,14 @@ class TranslationsTest {
         val left =
             REGIONAL_PARENTS.flatMap { (regional, parent) ->
                 val words = RegionalGlossary.replacedWords(glossaryFile(regional).readText())
-                val overrideFile = File(resDir(), "$regional/strings.xml")
-                val override = if (overrideFile.isFile) TranslationChecks.parse(overrideFile) else emptyMap()
-                val parentStrings = TranslationChecks.parse(File(resDir(), "$parent/strings.xml"))
-                RegionalGlossary
-                    .wordsLeft(parentStrings, override, words)
-                    .map { "$regional: $it" }
+                SourceSet.entries.flatMap { sourceSet ->
+                    val overrideFile = File(resDir(sourceSet), "$regional/strings.xml")
+                    val override = if (overrideFile.isFile) TranslationChecks.parse(overrideFile) else emptyMap()
+                    val parentStrings = TranslationChecks.parse(File(resDir(sourceSet), "$parent/strings.xml"))
+                    RegionalGlossary
+                        .wordsLeft(parentStrings, override, words)
+                        .map { "${sourceSet.name.lowercase()}/$regional: $it" }
+                }
             }
 
         assertEquals(emptyList<String>(), left)
@@ -65,8 +96,16 @@ class TranslationsTest {
         assertEquals(1, SHIPPED_LANGUAGES.map { terms.getValue(it) }.distinct().size)
     }
 
-    private fun localeDirs(): List<File> =
-        resDir()
+    /** A source set of the app with its own string resources. */
+    private enum class SourceSet(
+        val resDir: String,
+    ) {
+        MAIN("src/main/res"),
+        GMS("src/gms/res"),
+    }
+
+    private fun localeDirs(sourceSet: SourceSet): List<File> =
+        resDir(sourceSet)
             .listFiles { dir -> dir.isDirectory && dir.name.startsWith("values-") && File(dir, "strings.xml").isFile }
             .orEmpty()
             .sortedBy { it.name }
@@ -87,9 +126,9 @@ class TranslationsTest {
         return File(dir, "$code.csv")
     }
 
-    private fun resDir(): File =
-        listOf(File("src/main/res"), File("app/src/main/res")).firstOrNull { it.isDirectory }
-            ?: fail("src/main/res not found from ${File(".").absolutePath}")
+    private fun resDir(sourceSet: SourceSet): File =
+        listOf(File(sourceSet.resDir), File("app", sourceSet.resDir)).firstOrNull { it.isDirectory }
+            ?: fail("${sourceSet.resDir} not found from ${File(".").absolutePath}")
 
     private companion object {
         /**

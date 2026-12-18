@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="event_channel_subtitle">Penerusan peristiwa notifikasi, WiFi, dan geofence</string>
+    <string name="permission_location_rationale">Membaca posisi GPS dan memicu geofence.</string>
+    <string name="permission_background_location">Lokasi Latar Belakang</string>
+    <string name="permission_background_location_open_settings">Buka Pengaturan</string>
+    <string name="permission_background_location_open_settings_spoken">Tidak dikabulkan, buka pengaturan</string>
+    <string name="permission_background_location_rationale">Memicu peristiwa geofence saat berjalan di latar belakang.</string>
+    <string name="geofence_events">Peristiwa Geofence</string>
+    <string name="geofence_add_zone">Tambahkan Zona</string>
+    <string name="geofence_delete_zone">Hapus %1$s</string>
+    <string name="geofence_edit_action">sunting</string>
+    <string name="geofence_my_location">Lokasi saya</string>
+    <string name="geofence_search">Mencari</string>
+    <string name="geofence_list_title">Zona Geofence</string>
+    <string name="geofence_list_empty">Tidak ada zona pembatasan wilayah yang dikonfigurasi</string>
+    <string name="geofence_zone_summary">%1$.4f, %2$.4f — %3$s</string>
+    <string name="geofence_marker_coordinates">%1$.6f, %2$.6f</string>
+    <string name="geofence_delete_dialog_title">Hapus zona?</string>
+    <string name="geofence_delete_dialog_message">Hapus \"%1$s\"?</string>
+    <string name="geofence_delete_dialog_confirm">Menghapus</string>
+    <string name="geofence_delete_dialog_cancel">Batal</string>
+    <string name="geofence_edit_zone_title">Sunting Zona</string>
+    <string name="geofence_add_zone_title">Tambahkan Zona</string>
+    <string name="geofence_save">Menyimpan</string>
+    <string name="geofence_zone_name_placeholder">Nama zona</string>
+    <string name="geofence_notifications_label">Pemberitahuan</string>
+    <string name="geofence_notify_enter">Memasuki</string>
+    <string name="geofence_notify_exit">KELUAR</string>
+    <string name="geofence_radius">Jari-jari: %1$s</string>
+    <string name="geofence_search_placeholder">Alamat pencarian</string>
+    <string name="geofence_radius_miles">%1$.1f mil</string>
+    <string name="geofence_radius_feet">%1$d kaki</string>
+    <string name="geofence_radius_kilometers">%1$.1fkm</string>
+    <string name="geofence_radius_meters">%1$dm</string>
+</resources>

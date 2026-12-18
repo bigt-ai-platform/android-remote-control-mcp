@@ -67,7 +67,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           repo-token: ${{ secrets.GITHUB_TOKEN }}
-          check-regexp: '^(Build Release - FOSS|E2E Tests|Unit & Integration Tests|Lint)$'
+          check-regexp: '^(Build Release - (GMS|FOSS)|E2E Tests|Unit & Integration Tests|Lint)$'
           wait-interval: 30
           allowed-conclusions: success,failure,cancelled,timed_out,skipped,neutral,action_required,stale
           checks-discovery-timeout: 600
@@ -87,25 +87,26 @@ jobs:
           # slurped into a single external jq invocation instead.
           SUCCESS_COUNT=$(gh api "repos/${REPO}/commits/${GITHUB_SHA}/check-runs?per_page=100" --paginate |
             jq -s '[.[].check_runs[]
-                    | select(.name == "Build Release - FOSS"
+                    | select(.name == "Build Release - GMS"
+                          or .name == "Build Release - FOSS"
                           or .name == "E2E Tests"
                           or .name == "Unit & Integration Tests"
                           or .name == "Lint")
                     | select(.conclusion == "success")
                     | .name] | unique | length')
 
-          if [ "$SUCCESS_COUNT" -eq 4 ]; then
+          if [ "$SUCCESS_COUNT" -eq 5 ]; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
-            echo "All 4 gated CI checks succeeded for ${GITHUB_SHA}."
+            echo "All 5 gated CI checks succeeded for ${GITHUB_SHA}."
             exit 0
           fi
 
           MAIN_HEAD=$(gh api "repos/${REPO}/branches/main" --jq '.commit.sha')
           if [ "$MAIN_HEAD" != "$GITHUB_SHA" ]; then
             echo "publish=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::CI did not fully succeed for ${GITHUB_SHA} (${SUCCESS_COUNT}/4 checks green) and main has moved on; the newer run will publish. Skipping."
+            echo "::notice::CI did not fully succeed for ${GITHUB_SHA} (${SUCCESS_COUNT}/5 checks green) and main has moved on; the newer run will publish. Skipping."
           else
-            echo "::error::CI did not fully succeed for ${GITHUB_SHA} (${SUCCESS_COUNT}/4 checks green) and it is still main HEAD; not publishing a build that CI has not validated."
+            echo "::error::CI did not fully succeed for ${GITHUB_SHA} (${SUCCESS_COUNT}/5 checks green) and it is still main HEAD; not publishing a build that CI has not validated."
             exit 1
           fi
 
@@ -276,14 +277,14 @@ jobs:
 
       # ── 7. Build APKs (versionName/versionCode derived by Gradle from git) ──
       - name: Build APKs
-        run: ./gradlew assembleFossDebug assembleFossRelease
+        run: ./gradlew assembleGmsDebug assembleFossDebug assembleGmsRelease assembleFossRelease
 
       # ── 8. Collect APKs under stable edge filenames (download links never change) ──
       - name: Collect edge assets
         run: |
           mkdir -p release-assets
 
-          for flavor in foss; do
+          for flavor in gms foss; do
             debug_apk="app/build/outputs/apk/${flavor}/debug/app-${flavor}-debug.apk"
             if [ ! -f "$debug_apk" ]; then
               echo "::error::Debug APK not found at $debug_apk"
@@ -355,10 +356,11 @@ jobs:
 
           **This is not a stable release.** It may contain regressions, incomplete features, or bugs. For production use, install the [latest stable release](https://github.com/${REPO}/releases/latest). The in-app update checker only offers stable releases and will never prompt you to install an edge build.
 
-          ### Flavor
+          ### Flavors
+          - \`gms\` — standard build (Google Play services geofencing/location)
           - \`foss\` — no Google dependencies
 
-          Two APKs are published:
+          Each flavor ships two APKs:
           - \`…-release.apk\` — signed with the same key as stable releases, so it installs cleanly over a stable install.
           - \`…-debug.apk\` — debug-signed, with the separate \`.debug\` application id: it installs **alongside** the main app (never over it), for testing only.
           EOF

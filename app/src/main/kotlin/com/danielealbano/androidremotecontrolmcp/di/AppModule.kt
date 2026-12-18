@@ -395,14 +395,15 @@ abstract class ServiceModule {
     @Singleton
     abstract fun bindPermissionChecker(impl: PermissionCheckerImpl): PermissionChecker
 
-    // LocationProvider is bound to the framework LocationManager implementation — see FossLocationModule.
+    // LocationProvider is bound per-flavor (Fused in gms / LocationManager in foss) — see
+    // GmsLocationModule / FossLocationModule.
 
     @Binds
     @Singleton
     abstract fun bindEventDispatcher(impl: EventDispatcherImpl): EventDispatcher
 
-    // GeofenceChannelController is bound to the inert implementation — see FossGeofenceModule
-    // (geofencing is excluded from the FOSS build).
+    // GeofenceManager and GeofenceChannelController are bound per-flavor — see GmsGeofenceModule
+    // (gms) / FossGeofenceModule (foss). foss has no GeofenceManager (geofencing excluded).
 
     @Binds
     @Singleton

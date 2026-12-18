@@ -7,7 +7,8 @@
 #   ./deployall.sh --apk-only      # Android artifact only
 #   ./deployall.sh --hap-only      # HarmonyOS artifact only
 #   ./deployall.sh --skip-build    # upload the artifacts already built
-#   ./deployall.sh --foss          # accepted for compatibility (FOSS is the only flavor)
+#   ./deployall.sh --foss          # pass through to deploy.apk.sh
+#   ./deployall.sh --gms           # pass through to deploy.apk.sh
 #   ./deployall.sh --gradle-only   # skip native cross-compile for the APK
 #   ./deployall.sh --fdroid        # publish the F-Droid repo too
 #
@@ -34,7 +35,7 @@ for a in "$@"; do
     --release) APK_ARGS+=("$a"); HAP_ARGS+=("$a"); BUILD_TYPE_SET=1 ;;
     --debug) APK_ARGS+=("$a"); HAP_ARGS+=("$a"); BUILD_TYPE_SET=1 ;;
     --skip-build) APK_ARGS+=("$a"); HAP_ARGS+=("$a") ;;
-    --foss|--fdroid|--gradle-only) APK_ARGS+=("$a") ;;
+    --foss|--gms|--fdroid|--gradle-only) APK_ARGS+=("$a") ;;
     -h|--help) sed -n '2,/^set -euo pipefail$/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown arg: $a (see --help)" >&2; exit 1 ;;
   esac

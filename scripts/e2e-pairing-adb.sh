@@ -10,17 +10,17 @@
 #   5. stop the server
 #
 # Requires: adb, curl, python3, a connected device, and (unless --skip-build) a
-# working Android build toolchain. Defaults target the FOSS debug build.
+# working Android build toolchain. Defaults target the gms debug build.
 #
 # Usage:
 #   scripts/e2e-pairing-adb.sh                 # assume the APK is already installed
-#   scripts/e2e-pairing-adb.sh --build         # ./gradlew :app:installFossDebug first
+#   scripts/e2e-pairing-adb.sh --build         # ./gradlew :app:installGmsDebug first
 #   PKG=<appid> PORT=<device-port> scripts/e2e-pairing-adb.sh
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ADB="${ADB:-adb}"
-PKG="${PKG:-com.danielealbano.androidremotecontrolmcp.foss.debug}"
+PKG="${PKG:-com.danielealbano.androidremotecontrolmcp.gms.debug}"
 ACT_MAIN="${PKG}/com.danielealbano.androidremotecontrolmcp.ui.MainActivity"
 ACT_TRAMPOLINE="${PKG}/com.danielealbano.androidremotecontrolmcp.services.mcp.AdbServiceTrampolineActivity"
 DEVICE_PORT="${PORT:-8080}"
@@ -41,7 +41,7 @@ need python3
 
 if [ "$BUILD" = 1 ]; then
   info "build + install debug APK"
-  ( cd "$ROOT" && ./gradlew :app:installFossDebug )
+  ( cd "$ROOT" && ./gradlew :app:installGmsDebug )
 fi
 
 info "device"

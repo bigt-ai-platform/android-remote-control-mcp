@@ -1003,4 +1003,24 @@
     <string name="channel_error_unknown">অজানা সমস্যা</string>
     <string name="channel_error_unreachable">পৌঁছানো যাচ্ছে না</string>
     <string name="channel_error_health_check">হেলথ চেক ব্যর্থ হয়েছে: HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">পেয়ারিং ক্লেইম %1$s থেকে ব্যর্থ হয়েছে</string>
+    <string name="log_device_paired">ডিভাইস পেয়ার হয়েছে: %1$s</string>
+    <string name="log_paired_device_revoked">পেয়ার করা ডিভাইস প্রত্যাহার করা হয়েছে: %1$s</string>
+    <string name="log_all_paired_devices_revoked">সব পেয়ার করা ডিভাইস প্রত্যাহার করা হয়েছে</string>
+    <string name="pairing_code_title">কোড দিয়ে পেয়ার করুন</string>
+    <string name="pairing_code_desc">পেয়ার করতে ক্লায়েন্টে এই কোডটি লিখুন (wallet-এর Device স্ক্রিন, বা dai Mobile পেজ) — কপি করার কোনো টোকেন নেই।</string>
+    <string name="pairing_code_expires">মেয়াদ শেষ %1$s</string>
+    <string name="pairing_code_copy">কোড কপি করুন</string>
+    <string name="pairing_code_refresh">নতুন কোড</string>
+    <string name="paired_devices">পেয়ার করা ডিভাইস</string>
+    <string name="paired_devices_title">পেয়ার করা ডিভাইস</string>
+    <string name="paired_devices_empty">কোনও পেয়ার করা ডিভাইস নেই। পেয়ারিং কোড ব্যবহার করার পরে ক্লায়েন্ট এখানে দেখা যাবে।</string>
+    <string name="paired_devices_created">পেয়ার হয়েছে %1$s</string>
+    <string name="paired_devices_last_used">শেষ ব্যবহার %1$s</string>
+    <string name="paired_devices_revoke">প্রত্যাহার করুন</string>
+    <string name="paired_devices_revoke_dialog_title">ডিভাইস প্রত্যাহার করবেন?</string>
+    <string name="paired_devices_revoke_dialog_body">প্রত্যাহার করলে এই ডিভাইসের পেয়ারিং টোকেন সঙ্গে সঙ্গে অবৈধ হয়ে যাবে। একটি নতুন কোড দিয়ে আবার পেয়ার করতে হবে।</string>
+    <string name="paired_devices_revoke_confirm">প্রত্যাহার</string>
+    <string name="paired_devices_revoke_cancel">বাতিল করুন</string>
+    <string name="access_paired_devices_supporting">কোড দিয়ে পেয়ার করা ক্লায়েন্ট</string>
 </resources>

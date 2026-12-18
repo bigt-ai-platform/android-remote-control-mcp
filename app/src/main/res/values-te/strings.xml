@@ -1003,4 +1003,24 @@
     <string name="channel_error_unknown">తెలియని ఎర్రర్</string>
     <string name="channel_error_unreachable">చేరుకోలేకపోయింది</string>
     <string name="channel_error_health_check">హెల్త్ చెక్ విఫలమైంది: HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">పెయిరింగ్ క్లెయిమ్ %1$s నుండి విఫలమైంది</string>
+    <string name="log_device_paired">పరికరం పెయిర్ అయింది: %1$s</string>
+    <string name="log_paired_device_revoked">పెయిర్ చేసిన పరికరం ఉపసంహరించబడింది: %1$s</string>
+    <string name="log_all_paired_devices_revoked">పెయిర్ చేసిన అన్ని పరికరాలు ఉపసంహరించబడ్డాయి</string>
+    <string name="pairing_code_title">కోడ్‌తో పెయిర్ చేయండి</string>
+    <string name="pairing_code_desc">పెయిర్ చేయడానికి ఈ కోడ్‌ను క్లయింట్‌లో నమోదు చేయండి (wallet యొక్క Device స్క్రీన్, లేదా dai Mobile పేజీ) — కాపీ చేయడానికి టోకెన్ లేదు.</string>
+    <string name="pairing_code_expires">%1$sలో గడువు ముగుస్తుంది</string>
+    <string name="pairing_code_copy">కోడ్‌ను కాపీ చేయి</string>
+    <string name="pairing_code_refresh">కొత్త కోడ్</string>
+    <string name="paired_devices">పెయిర్ చేసిన పరికరాలు</string>
+    <string name="paired_devices_title">పెయిర్ చేసిన పరికరాలు</string>
+    <string name="paired_devices_empty">పెయిర్ చేసిన పరికరాలు లేవు. పెయిరింగ్ కోడ్‌ను ఉపయోగించిన తర్వాత క్లయింట్ ఇక్కడ కనిపిస్తుంది.</string>
+    <string name="paired_devices_created">పెయిర్ చేయబడింది %1$s</string>
+    <string name="paired_devices_last_used">చివరిగా ఉపయోగించినది %1$s</string>
+    <string name="paired_devices_revoke">ఉపసంహరించు</string>
+    <string name="paired_devices_revoke_dialog_title">పరికరాన్ని ఉపసంహరించాలా?</string>
+    <string name="paired_devices_revoke_dialog_body">ఉపసంహరిస్తే ఈ పరికరం యొక్క పెయిరింగ్ టోకెన్ వెంటనే చెల్లకుండా పోతుంది. కొత్త కోడ్‌తో మళ్లీ పెయిర్ చేయాలి.</string>
+    <string name="paired_devices_revoke_confirm">ఉపసంహరించు</string>
+    <string name="paired_devices_revoke_cancel">రద్దు చేయి</string>
+    <string name="access_paired_devices_supporting">కోడ్‌తో పెయిర్ చేసిన క్లయింట్‌లు</string>
 </resources>

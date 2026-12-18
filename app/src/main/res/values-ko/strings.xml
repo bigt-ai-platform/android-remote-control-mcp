@@ -991,4 +991,24 @@
     <string name="channel_error_unknown">알 수 없는 오류</string>
     <string name="channel_error_unreachable">연결할 수 없음</string>
     <string name="channel_error_health_check">상태 확인 실패: HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">%1$s의 페어링 요청에 실패했습니다</string>
+    <string name="log_device_paired">기기가 페어링됨: %1$s</string>
+    <string name="log_paired_device_revoked">페어링된 기기가 해지됨: %1$s</string>
+    <string name="log_all_paired_devices_revoked">모든 페어링된 기기가 해지됨</string>
+    <string name="pairing_code_title">코드로 페어링</string>
+    <string name="pairing_code_desc">클라이언트(wallet Device 화면 또는 dai Mobile 페이지)에 이 코드를 입력하여 페어링하세요 — 복사할 토큰이 없습니다.</string>
+    <string name="pairing_code_expires">만료 %1$s</string>
+    <string name="pairing_code_copy">코드 복사</string>
+    <string name="pairing_code_refresh">새 코드</string>
+    <string name="paired_devices">페어링된 기기</string>
+    <string name="paired_devices_title">페어링된 기기</string>
+    <string name="paired_devices_empty">페어링된 기기가 없습니다. 클라이언트는 페어링 코드를 사용한 후 여기에 표시됩니다.</string>
+    <string name="paired_devices_created">페어링됨 %1$s</string>
+    <string name="paired_devices_last_used">마지막 사용 %1$s</string>
+    <string name="paired_devices_revoke">해지</string>
+    <string name="paired_devices_revoke_dialog_title">기기를 해지하시겠습니까?</string>
+    <string name="paired_devices_revoke_dialog_body">해지하면 이 기기의 페어링 토큰이 즉시 무효화됩니다. 새 코드로 다시 페어링해야 합니다.</string>
+    <string name="paired_devices_revoke_confirm">해지</string>
+    <string name="paired_devices_revoke_cancel">취소</string>
+    <string name="access_paired_devices_supporting">코드로 페어링한 클라이언트</string>
 </resources>

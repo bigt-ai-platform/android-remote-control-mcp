@@ -991,4 +991,24 @@
     <string name="channel_error_unknown">不明なエラー</string>
     <string name="channel_error_unreachable">接続できません</string>
     <string name="channel_error_health_check">ヘルスチェックに失敗しました: HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">%1$s からのペアリング要求に失敗しました</string>
+    <string name="log_device_paired">デバイスをペアリングしました: %1$s</string>
+    <string name="log_paired_device_revoked">ペアリング済みデバイスを取り消しました: %1$s</string>
+    <string name="log_all_paired_devices_revoked">ペアリング済みデバイスをすべて取り消しました</string>
+    <string name="pairing_code_title">コードでペアリング</string>
+    <string name="pairing_code_desc">クライアント (wallet のデバイス画面、または dai Mobile ページ) でこのコードを入力してペアリングします — コピーするトークンはありません。</string>
+    <string name="pairing_code_expires">有効期限 %1$s</string>
+    <string name="pairing_code_copy">コードをコピー</string>
+    <string name="pairing_code_refresh">新しいコード</string>
+    <string name="paired_devices">ペアリング済みデバイス</string>
+    <string name="paired_devices_title">ペアリング済みデバイス</string>
+    <string name="paired_devices_empty">ペアリング済みデバイスはありません。クライアントはペアリングコードを使用するとここに表示されます。</string>
+    <string name="paired_devices_created">ペアリング日 %1$s</string>
+    <string name="paired_devices_last_used">最終使用 %1$s</string>
+    <string name="paired_devices_revoke">取り消す</string>
+    <string name="paired_devices_revoke_dialog_title">デバイスを取り消しますか？</string>
+    <string name="paired_devices_revoke_dialog_body">取り消すと、このデバイスのペアリングトークンが即座に無効になります。新しいコードで再度ペアリングする必要があります。</string>
+    <string name="paired_devices_revoke_confirm">取り消す</string>
+    <string name="paired_devices_revoke_cancel">キャンセル</string>
+    <string name="access_paired_devices_supporting">コードでペアリングしたクライアント</string>
 </resources>

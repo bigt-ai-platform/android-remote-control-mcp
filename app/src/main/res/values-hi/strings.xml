@@ -1003,4 +1003,24 @@
     <string name="channel_error_unknown">अज्ञात गड़बड़ी</string>
     <string name="channel_error_unreachable">पहुंच से बाहर</string>
     <string name="channel_error_health_check">हेल्थ चेक विफल रहा: HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">पेयरिंग क्लेम %1$s से विफल रहा</string>
+    <string name="log_device_paired">डिवाइस पेयर हो गया: %1$s</string>
+    <string name="log_paired_device_revoked">पेयर किया गया डिवाइस निरस्त किया गया: %1$s</string>
+    <string name="log_all_paired_devices_revoked">सभी पेयर किए गए डिवाइस निरस्त किए गए</string>
+    <string name="pairing_code_title">कोड से पेयर करें</string>
+    <string name="pairing_code_desc">पेयर करने के लिए यह कोड क्लाइंट में दर्ज करें (wallet Device स्क्रीन, या dai Mobile पेज) — कॉपी करने के लिए कोई टोकन नहीं।</string>
+    <string name="pairing_code_expires">समाप्त होगा %1$s</string>
+    <string name="pairing_code_copy">कोड कॉपी करें</string>
+    <string name="pairing_code_refresh">नया कोड</string>
+    <string name="paired_devices">पेयर किए गए डिवाइस</string>
+    <string name="paired_devices_title">पेयर किए गए डिवाइस</string>
+    <string name="paired_devices_empty">कोई पेयर किया गया डिवाइस नहीं। पेयरिंग कोड का उपयोग करने के बाद क्लाइंट यहाँ दिखाई देगा।</string>
+    <string name="paired_devices_created">पेयर किया गया %1$s</string>
+    <string name="paired_devices_last_used">अंतिम उपयोग %1$s</string>
+    <string name="paired_devices_revoke">निरस्त करें</string>
+    <string name="paired_devices_revoke_dialog_title">डिवाइस निरस्त करें?</string>
+    <string name="paired_devices_revoke_dialog_body">निरस्त करने पर इस डिवाइस का पेयरिंग टोकन तुरंत अमान्य हो जाता है। इसे नए कोड के साथ फिर से पेयर करना होगा।</string>
+    <string name="paired_devices_revoke_confirm">निरस्त करें</string>
+    <string name="paired_devices_revoke_cancel">रद्द करें</string>
+    <string name="access_paired_devices_supporting">कोड से पेयर किए गए क्लाइंट</string>
 </resources>

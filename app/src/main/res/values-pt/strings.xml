@@ -1015,4 +1015,24 @@
     <string name="channel_error_unknown">Erro desconhecido</string>
     <string name="channel_error_unreachable">Inacessível</string>
     <string name="channel_error_health_check">Falha na verificação de estado: HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">O pedido de emparelhamento de %1$s falhou</string>
+    <string name="log_device_paired">Dispositivo emparelhado: %1$s</string>
+    <string name="log_paired_device_revoked">Dispositivo emparelhado revogado: %1$s</string>
+    <string name="log_all_paired_devices_revoked">Todos os dispositivos emparelhados foram revogados</string>
+    <string name="pairing_code_title">Emparelhar com um código</string>
+    <string name="pairing_code_desc">Introduza este código no cliente (ecrã Dispositivo da wallet, ou página dai Mobile) para emparelhar — sem token para copiar.</string>
+    <string name="pairing_code_expires">Expira em %1$s</string>
+    <string name="pairing_code_copy">Copiar código</string>
+    <string name="pairing_code_refresh">Novo código</string>
+    <string name="paired_devices">Dispositivos emparelhados</string>
+    <string name="paired_devices_title">Dispositivos emparelhados</string>
+    <string name="paired_devices_empty">Nenhum dispositivo emparelhado. Um cliente aparece aqui depois de utilizar um código de emparelhamento.</string>
+    <string name="paired_devices_created">Emparelhado %1$s</string>
+    <string name="paired_devices_last_used">Última utilização %1$s</string>
+    <string name="paired_devices_revoke">Revogar</string>
+    <string name="paired_devices_revoke_dialog_title">Revogar dispositivo?</string>
+    <string name="paired_devices_revoke_dialog_body">A revogação invalida imediatamente o token de emparelhamento deste dispositivo. Terá de emparelhar novamente com um novo código.</string>
+    <string name="paired_devices_revoke_confirm">Revogar</string>
+    <string name="paired_devices_revoke_cancel">Cancelar</string>
+    <string name="access_paired_devices_supporting">Clientes que emparelharam com um código</string>
 </resources>

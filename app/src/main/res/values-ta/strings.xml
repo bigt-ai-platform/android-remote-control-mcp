@@ -1003,4 +1003,24 @@
     <string name="channel_error_unknown">அறியப்படாத பிழை</string>
     <string name="channel_error_unreachable">அணுக முடியவில்லை</string>
     <string name="channel_error_health_check">நிலைச் சரிபார்ப்பு தோல்வி: HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">இணைப்புக் கோரிக்கை %1$s இலிருந்து தோல்வியடைந்தது</string>
+    <string name="log_device_paired">சாதனம் இணைக்கப்பட்டது: %1$s</string>
+    <string name="log_paired_device_revoked">இணைக்கப்பட்ட சாதனம் ரத்துசெய்யப்பட்டது: %1$s</string>
+    <string name="log_all_paired_devices_revoked">இணைக்கப்பட்ட அனைத்து சாதனங்களும் ரத்துசெய்யப்பட்டன</string>
+    <string name="pairing_code_title">குறியீட்டுடன் இணை</string>
+    <string name="pairing_code_desc">இணைக்க, இந்தக் குறியீட்டை கிளையன்ட்டில் உள்ளிடவும் (wallet இன் Device திரை, அல்லது dai Mobile பக்கம்) — நகலெடுக்க டோக்கன் இல்லை.</string>
+    <string name="pairing_code_expires">%1$s இல் காலாவதியாகும்</string>
+    <string name="pairing_code_copy">குறியீட்டை நகலெடு</string>
+    <string name="pairing_code_refresh">புதிய குறியீடு</string>
+    <string name="paired_devices">இணைக்கப்பட்ட சாதனங்கள்</string>
+    <string name="paired_devices_title">இணைக்கப்பட்ட சாதனங்கள்</string>
+    <string name="paired_devices_empty">இணைக்கப்பட்ட சாதனங்கள் இல்லை. இணைப்புக் குறியீட்டைப் பயன்படுத்திய பிறகு கிளையன்ட் இங்கே தோன்றும்.</string>
+    <string name="paired_devices_created">இணைக்கப்பட்டது %1$s</string>
+    <string name="paired_devices_last_used">கடைசியாகப் பயன்படுத்தியது %1$s</string>
+    <string name="paired_devices_revoke">நீக்கு</string>
+    <string name="paired_devices_revoke_dialog_title">சாதனத்தை நீக்கவா?</string>
+    <string name="paired_devices_revoke_dialog_body">நீக்கினால் இந்தச் சாதனத்தின் இணைப்பு டோக்கன் உடனே செல்லாததாகிவிடும். புதிய குறியீட்டுடன் மீண்டும் இணைக்க வேண்டும்.</string>
+    <string name="paired_devices_revoke_confirm">நீக்கு</string>
+    <string name="paired_devices_revoke_cancel">ரத்துசெய்</string>
+    <string name="access_paired_devices_supporting">குறியீட்டுடன் இணைக்கப்பட்ட கிளையன்ட்கள்</string>
 </resources>

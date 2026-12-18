@@ -1027,4 +1027,24 @@
     <string name="channel_error_unknown">Неизвестная ошибка</string>
     <string name="channel_error_unreachable">Недоступен</string>
     <string name="channel_error_health_check">Проверка работоспособности не пройдена: HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">Сбой запроса на сопряжение от %1$s</string>
+    <string name="log_device_paired">Устройство сопряжено: %1$s</string>
+    <string name="log_paired_device_revoked">Сопряжённое устройство отозвано: %1$s</string>
+    <string name="log_all_paired_devices_revoked">Все сопряжённые устройства отозваны</string>
+    <string name="pairing_code_title">Сопряжение по коду</string>
+    <string name="pairing_code_desc">Введите этот код в клиенте (экран Device в кошельке или мобильная страница dai), чтобы выполнить сопряжение — токен копировать не нужно.</string>
+    <string name="pairing_code_expires">Истекает %1$s</string>
+    <string name="pairing_code_copy">Копировать код</string>
+    <string name="pairing_code_refresh">Новый код</string>
+    <string name="paired_devices">Сопряжённые устройства</string>
+    <string name="paired_devices_title">Сопряжённые устройства</string>
+    <string name="paired_devices_empty">Нет сопряжённых устройств. Клиент появится здесь после использования кода сопряжения.</string>
+    <string name="paired_devices_created">Сопряжено %1$s</string>
+    <string name="paired_devices_last_used">Последнее использование %1$s</string>
+    <string name="paired_devices_revoke">Отозвать</string>
+    <string name="paired_devices_revoke_dialog_title">Отозвать устройство?</string>
+    <string name="paired_devices_revoke_dialog_body">Отзыв немедленно делает токен сопряжения этого устройства недействительным. Ему придётся выполнить сопряжение заново с новым кодом.</string>
+    <string name="paired_devices_revoke_confirm">Отозвать</string>
+    <string name="paired_devices_revoke_cancel">Отмена</string>
+    <string name="access_paired_devices_supporting">Клиенты, сопряжённые по коду</string>
 </resources>

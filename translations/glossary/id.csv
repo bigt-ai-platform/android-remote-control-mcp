@@ -1,0 +1,52 @@
+source,target,developer_comments
+MCP Server,Server MCP,the server of the app that AI agents connect to (MCP stays in English)
+Event Channel,Saluran Acara,"a service of the app that sends phone events (notifications, Wi-Fi, calls) to a web address"
+Privacy Mode,Mode Privasi,a mode that hides personal data on screen from the AI provider
+free E2E tunnel,tunnel E2E gratis,the app's free end-to-end encrypted tunnel that makes the phone reachable from the internet
+tunnel,tunnel,a connection that makes the phone's server reachable from the internet
+tunnel provider,penyedia tunnel,"the service that provides the tunnel (free E2E tunnel, Cloudflare, ngrok)"
+Server tab,tab Server,"the first tab of the app, named Server"
+Settings,Pengaturan,the Settings tab of the app and its pages
+About,Tentang,the About tab of the app
+Access,Akses,the Settings page about how AI clients authenticate
+Security,Keamanan,the Settings page about HTTPS
+Storage,Penyimpanan,the Settings page about the folders the AI agent can use
+Permissions,Izin,the Settings page about Android permissions
+MCP Tools,Alat MCP,the Settings page listing the tools an AI agent can use
+Shell,Shell,the Settings page about running shell commands
+tool,alat,"an action an AI agent can perform on the phone, such as a tap or taking a photo"
+tool call,panggilan alat,one use of a tool by the AI agent
+AI agent,agen AI,the AI that controls the phone
+AI client,klien AI,"the app or service through which an AI agent connects, such as Claude or ChatGPT"
+bearer token,token bearer,a fixed secret token that AI clients send to connect
+auth token,token autentikasi,a secret the Event Channel sends to its web address
+endpoint,endpoint,the web address the Event Channel sends events to
+public URL,URL publik,the internet address of the server
+connected clients,klien terhubung,the AI clients that connected with OAuth
+connection request,permintaan koneksi,"an AI client asking to connect, which the user approves or denies"
+storage location,lokasi penyimpanan,a folder the AI agent can read or write
+built-in locations,lokasi bawaan,"the phone's standard folders, such as Downloads and Pictures"
+elevated command,perintah elevasi,a shell command run with higher privileges through Shizuku or su
+allowlist,daftar izin,the patterns of elevated commands that run without asking
+blocklist,daftar blokir,the patterns of commands that are always refused
+accessibility service,layanan aksesibilitas,"the accessibility service of this app, in Android Settings"
+notification listener,pendengar notifikasi,Android's notification access permission
+battery optimization,optimasi baterai,Android's battery optimization
+certificate,sertifikat,an HTTPS certificate
+device slug,slug perangkat,"a short name for this phone, used in links and connector names"
+geofence,geofence,an area on the map that sends an event when the phone enters or leaves it
+zone,zona,a geofence area
+server logs,log server,the log of what the server did
+redaction,penyamaran,hiding personal data
+pseudonymize,menyamarkan,to replace personal data with consistent placeholders
+placeholder,placeholder,a stand-in text that replaces a piece of personal data
+detection model,model deteksi,the on-device model that finds personal data
+Running,Berjalan,status of a service that is running
+Stopped,Berhenti,status of a service that is not running
+Start,Mulai,button that starts a service
+Stop,Hentikan,button that stops a service
+Grant,Berikan,button that grants a permission
+Dismiss,Tutup,button that hides a card or an alert
+Retry,Coba lagi,button that tries an action again
+Revoke,Cabut,button that removes an AI client's access
+Recents,Terbaru,Android's screen of the recently used apps and the button that opens it

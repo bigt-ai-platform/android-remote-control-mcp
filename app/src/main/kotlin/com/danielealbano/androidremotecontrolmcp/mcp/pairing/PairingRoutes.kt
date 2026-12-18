@@ -74,7 +74,11 @@ fun Route.installPairingRoutes(deps: PairingRouteDeps) {
             return@post
         }
         val claimed = deps.deviceRepository.claim(body?.name?.take(NAME_MAX), System.currentTimeMillis())
-        deps.serverLog.log(ServerLogEntry.Type.AUTH, R.string.log_device_paired, claimed.device.name ?: claimed.device.id)
+        deps.serverLog.log(
+            ServerLogEntry.Type.AUTH,
+            R.string.log_device_paired,
+            claimed.device.name ?: claimed.device.id,
+        )
         call.respondText(
             McpJson.encodeToString(
                 PairClaimResponse.serializer(),

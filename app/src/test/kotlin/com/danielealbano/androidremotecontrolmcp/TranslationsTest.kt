@@ -112,12 +112,14 @@ class TranslationsTest {
 
     // translations/glossary/<code>.csv, the code being the folder's language tag (values-b+es+419 is es-419)
     private fun glossaryFile(folder: String): File {
+        // Android's legacy "in" folder is Indonesian, whose language and glossary code is "id".
         val code =
             folder
                 .removePrefix("values-")
                 .removePrefix("b+")
                 .replace('+', '-')
                 .replace("-r", "-")
+                .let { if (it == "in") "id" else it }
         val dir =
             listOf(File("../translations/glossary"), File("translations/glossary")).firstOrNull { it.isDirectory }
                 ?: fail("translations/glossary not found from ${File(".").absolutePath}")
@@ -135,6 +137,7 @@ class TranslationsTest {
          */
         val SHIPPED_LANGUAGES =
             setOf(
+                "values-ar",
                 "values-it",
                 "values-fr",
                 "values-de",
@@ -148,6 +151,7 @@ class TranslationsTest {
                 "values-ru",
                 "values-ja",
                 "values-hi",
+                "values-in",
                 "values-ta",
                 "values-ms",
                 "values-bn",

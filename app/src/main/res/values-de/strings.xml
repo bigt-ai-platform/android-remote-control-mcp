@@ -1003,4 +1003,24 @@
     <string name="channel_error_unknown">Unbekannter Fehler</string>
     <string name="channel_error_unreachable">Nicht erreichbar</string>
     <string name="channel_error_health_check">Systemdiagnose fehlgeschlagen: HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">Kopplungsanfrage von %1$s fehlgeschlagen</string>
+    <string name="log_device_paired">Gerät gekoppelt: %1$s</string>
+    <string name="log_paired_device_revoked">Gekoppeltes Gerät widerrufen: %1$s</string>
+    <string name="log_all_paired_devices_revoked">Alle gekoppelten Geräte widerrufen</string>
+    <string name="pairing_code_title">Mit einem Code koppeln</string>
+    <string name="pairing_code_desc">Geben Sie diesen Code im Client ein (Wallet-Gerätebildschirm oder dai-Mobile-Seite), um zu koppeln — kein Token zum Kopieren.</string>
+    <string name="pairing_code_expires">Läuft ab %1$s</string>
+    <string name="pairing_code_copy">Code kopieren</string>
+    <string name="pairing_code_refresh">Neuer Code</string>
+    <string name="paired_devices">Gekoppelte Geräte</string>
+    <string name="paired_devices_title">Gekoppelte Geräte</string>
+    <string name="paired_devices_empty">Keine gekoppelten Geräte. Ein Client erscheint hier, nachdem er einen Kopplungscode verwendet hat.</string>
+    <string name="paired_devices_created">Gekoppelt %1$s</string>
+    <string name="paired_devices_last_used">Zuletzt verwendet %1$s</string>
+    <string name="paired_devices_revoke">Widerrufen</string>
+    <string name="paired_devices_revoke_dialog_title">Gerät widerrufen?</string>
+    <string name="paired_devices_revoke_dialog_body">Der Widerruf macht das Kopplungstoken dieses Geräts sofort ungültig. Es muss erneut mit einem neuen Code gekoppelt werden.</string>
+    <string name="paired_devices_revoke_confirm">Widerrufen</string>
+    <string name="paired_devices_revoke_cancel">Abbrechen</string>
+    <string name="access_paired_devices_supporting">Clients, die sich mit einem Code gekoppelt haben</string>
 </resources>

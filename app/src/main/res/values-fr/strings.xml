@@ -1015,4 +1015,24 @@
     <string name="channel_error_unknown">Erreur inconnue</string>
     <string name="channel_error_unreachable">Injoignable</string>
     <string name="channel_error_health_check">Échec de la vérification de l\'état : HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">La demande d\'appairage depuis %1$s a échoué</string>
+    <string name="log_device_paired">Appareil appairé : %1$s</string>
+    <string name="log_paired_device_revoked">Appareil appairé révoqué : %1$s</string>
+    <string name="log_all_paired_devices_revoked">Tous les appareils appairés révoqués</string>
+    <string name="pairing_code_title">Appairer avec un code</string>
+    <string name="pairing_code_desc">Saisissez ce code dans le client (écran Appareil de wallet, ou page dai Mobile) pour appairer — aucun jeton à copier.</string>
+    <string name="pairing_code_expires">Expire %1$s</string>
+    <string name="pairing_code_copy">Copier le code</string>
+    <string name="pairing_code_refresh">Nouveau code</string>
+    <string name="paired_devices">Appareils appairés</string>
+    <string name="paired_devices_title">Appareils appairés</string>
+    <string name="paired_devices_empty">Aucun appareil appairé. Un client apparaît ici après avoir utilisé un code d\'appairage.</string>
+    <string name="paired_devices_created">Appairé %1$s</string>
+    <string name="paired_devices_last_used">Dernière utilisation %1$s</string>
+    <string name="paired_devices_revoke">Révoquer</string>
+    <string name="paired_devices_revoke_dialog_title">Révoquer l\'appareil ?</string>
+    <string name="paired_devices_revoke_dialog_body">La révocation invalide immédiatement le jeton d\'appairage de cet appareil. Il devra s\'appairer à nouveau avec un nouveau code.</string>
+    <string name="paired_devices_revoke_confirm">Révoquer</string>
+    <string name="paired_devices_revoke_cancel">Annuler</string>
+    <string name="access_paired_devices_supporting">Clients appairés avec un code</string>
 </resources>

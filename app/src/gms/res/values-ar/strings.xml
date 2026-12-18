@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="event_channel_subtitle">إشعارات وتحويل أحداث WiFi والسياج الجغرافي</string>
+    <string name="permission_location_rationale">قراءة موقع GPS وتشغيل الأسوار الجغرافية.</string>
+    <string name="permission_background_location">الموقع في الخلفية</string>
+    <string name="permission_background_location_open_settings">فتح الإعدادات</string>
+    <string name="permission_background_location_open_settings_spoken">لم يتم الموافقة، افتح الإعدادات</string>
+    <string name="permission_background_location_rationale">إطلاق أحداث السياج الجغرافي أثناء العمل في الخلفية.</string>
+    <string name="geofence_events">أحداث السياج الجغرافي</string>
+    <string name="geofence_add_zone">أضف منطقة</string>
+    <string name="geofence_delete_zone">حذف %1$s</string>
+    <string name="geofence_edit_action">يحرر</string>
+    <string name="geofence_my_location">موقعي</string>
+    <string name="geofence_search">يبحث</string>
+    <string name="geofence_list_title">مناطق السياج الجغرافي</string>
+    <string name="geofence_list_empty">لم يتم تكوين مناطق سياج جغرافي</string>
+    <string name="geofence_zone_summary">%1$.4f, %2$.4f — %3$s</string>
+    <string name="geofence_marker_coordinates">%1$.6f, %2$.6f</string>
+    <string name="geofence_delete_dialog_title">هل تريد حذف المنطقة؟</string>
+    <string name="geofence_delete_dialog_message">هل تريد حذف \"%1$s\"؟</string>
+    <string name="geofence_delete_dialog_confirm">يمسح</string>
+    <string name="geofence_delete_dialog_cancel">إلغاء</string>
+    <string name="geofence_edit_zone_title">تحرير المنطقة</string>
+    <string name="geofence_add_zone_title">أضف منطقة</string>
+    <string name="geofence_save">يحفظ</string>
+    <string name="geofence_zone_name_placeholder">اسم المنطقة</string>
+    <string name="geofence_notifications_label">إشعارات</string>
+    <string name="geofence_notify_enter">يدخل</string>
+    <string name="geofence_notify_exit">مخرج</string>
+    <string name="geofence_radius">نصف القطر: %1$s</string>
+    <string name="geofence_search_placeholder">عنوان البحث</string>
+    <string name="geofence_radius_miles">%1$.1f ميل</string>
+    <string name="geofence_radius_feet">%1$d قدم</string>
+    <string name="geofence_radius_kilometers">%1$.1f كم</string>
+    <string name="geofence_radius_meters">%1$d م</string>
+</resources>

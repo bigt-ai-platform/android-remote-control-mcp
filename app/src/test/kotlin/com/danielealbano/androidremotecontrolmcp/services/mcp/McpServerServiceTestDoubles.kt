@@ -17,6 +17,8 @@ internal fun relaxedMcpServerService(): McpServerService =
         oauthClientRepository = mockk(relaxed = true)
         authorizationCodeStore = mockk(relaxed = true)
         approvalCoordinator = mockk(relaxed = true)
+        pairingCodeRegistry = mockk(relaxed = true)
+        pairedDeviceRepository = mockk(relaxed = true)
         geoIpResolver = mockk(relaxed = true)
         oauthHttpFetcher = mockk(relaxed = true)
         serverLogRepository = mockk(relaxed = true)

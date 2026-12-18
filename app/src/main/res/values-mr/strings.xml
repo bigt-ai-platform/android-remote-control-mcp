@@ -1003,4 +1003,24 @@
     <string name="channel_error_unknown">अज्ञात एरर</string>
     <string name="channel_error_unreachable">पोहोचता येत नाही</string>
     <string name="channel_error_health_check">हेल्थ तपासणी अयशस्वी: HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">%1$s वरून पेअरिंग क्लेम अयशस्वी झाला</string>
+    <string name="log_device_paired">डिव्हाइस पेअर झाले: %1$s</string>
+    <string name="log_paired_device_revoked">पेअर केलेले डिव्हाइस रद्द केले: %1$s</string>
+    <string name="log_all_paired_devices_revoked">सर्व पेअर केलेले डिव्हाइस रद्द केले</string>
+    <string name="pairing_code_title">कोडने पेअर करा</string>
+    <string name="pairing_code_desc">पेअर करण्यासाठी हा कोड क्लायंटमध्ये टाका (wallet ची Device स्क्रीन, किंवा dai Mobile पृष्ठ) — कॉपी करण्यासाठी कोणतेही टोकन नाही.</string>
+    <string name="pairing_code_expires">%1$s रोजी मुदत संपेल</string>
+    <string name="pairing_code_copy">कोड कॉपी करा</string>
+    <string name="pairing_code_refresh">नवीन कोड</string>
+    <string name="paired_devices">पेअर केलेली डिव्हाइस</string>
+    <string name="paired_devices_title">पेअर केलेली डिव्हाइस</string>
+    <string name="paired_devices_empty">पेअर केलेली डिव्हाइस नाहीत. पेअरिंग कोड वापरल्यानंतर क्लायंट येथे दिसेल.</string>
+    <string name="paired_devices_created">पेअर केले: %1$s</string>
+    <string name="paired_devices_last_used">शेवटचा वापर %1$s</string>
+    <string name="paired_devices_revoke">रद्द करा</string>
+    <string name="paired_devices_revoke_dialog_title">डिव्हाइस रद्द करायची?</string>
+    <string name="paired_devices_revoke_dialog_body">रद्द केल्यास या डिव्हाइसचा पेअरिंग टोकन तत्काळ अवैध होईल. त्याला नवीन कोडने पुन्हा पेअर करावे लागेल.</string>
+    <string name="paired_devices_revoke_confirm">रद्द करा</string>
+    <string name="paired_devices_revoke_cancel">रद्द करा</string>
+    <string name="access_paired_devices_supporting">कोडने पेअर केलेले क्लायंट</string>
 </resources>

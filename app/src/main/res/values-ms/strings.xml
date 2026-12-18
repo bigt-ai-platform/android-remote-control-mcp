@@ -991,4 +991,24 @@
     <string name="channel_error_unknown">Ralat tidak diketahui</string>
     <string name="channel_error_unreachable">Tidak dapat dicapai</string>
     <string name="channel_error_health_check">Pemeriksaan kesihatan gagal: HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">Klaim pemasangan gagal dari %1$s</string>
+    <string name="log_device_paired">Peranti dipasangkan: %1$s</string>
+    <string name="log_paired_device_revoked">Peranti berpasangan dibatalkan: %1$s</string>
+    <string name="log_all_paired_devices_revoked">Semua peranti berpasangan dibatalkan</string>
+    <string name="pairing_code_title">Pasangkan dengan kod</string>
+    <string name="pairing_code_desc">Masukkan kod ini dalam klien (skrin Peranti wallet, atau halaman dai Mobile) untuk memasangkan — tiada token untuk disalin.</string>
+    <string name="pairing_code_expires">Tamat tempoh %1$s</string>
+    <string name="pairing_code_copy">Salin kod</string>
+    <string name="pairing_code_refresh">Kod baharu</string>
+    <string name="paired_devices">Peranti berpasangan</string>
+    <string name="paired_devices_title">Peranti berpasangan</string>
+    <string name="paired_devices_empty">Tiada peranti berpasangan. Klien dipaparkan di sini selepas menggunakan kod pemasangan.</string>
+    <string name="paired_devices_created">Dipasangkan %1$s</string>
+    <string name="paired_devices_last_used">Kali terakhir digunakan %1$s</string>
+    <string name="paired_devices_revoke">Batalkan</string>
+    <string name="paired_devices_revoke_dialog_title">Batalkan peranti?</string>
+    <string name="paired_devices_revoke_dialog_body">Pembatalan akan membuat token pemasangan peranti ini tidak sah serta-merta. Peranti mesti dipasangkan semula dengan kod baharu.</string>
+    <string name="paired_devices_revoke_confirm">Batalkan</string>
+    <string name="paired_devices_revoke_cancel">Batal</string>
+    <string name="access_paired_devices_supporting">Klien yang dipasangkan dengan kod</string>
 </resources>

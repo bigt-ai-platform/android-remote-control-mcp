@@ -24,6 +24,11 @@ ROMANCE = "one, many, other"
 
 # code: (folder, language, where it is used, plural forms, extra style rule)
 LANGUAGES = {
+    "ar": ("values-ar", "Arabic", "modern standard Arabic", "zero, one, two, few, many, other",
+           "Write Modern Standard Arabic as used in Android apps, with Arabic punctuation."),
+    # Android matches Indonesian through the legacy Java "in" language code, not "id".
+    "id": ("values-in", "Indonesian", "Indonesia", "other",
+           "Write Indonesian (Bahasa Indonesia) as used in Android apps."),
     "it": ("values-it", "Italian", "Italy", ROMANCE, "Write Italian as used in Italy."),
     "fr": ("values-fr", "French", "France", ROMANCE,
            "Write French as used in France, with French typography: a space before : ; ? ! and inside « »."),

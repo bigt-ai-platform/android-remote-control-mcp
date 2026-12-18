@@ -991,4 +991,24 @@
     <string name="channel_error_unknown">不明錯誤</string>
     <string name="channel_error_unreachable">無法連線</string>
     <string name="channel_error_health_check">健康狀態檢查失敗：HTTP %1$s</string>
+    <string name="log_pairing_claim_failed">%1$s 的配對請求失敗</string>
+    <string name="log_device_paired">已配對裝置：%1$s</string>
+    <string name="log_paired_device_revoked">已撤銷配對裝置：%1$s</string>
+    <string name="log_all_paired_devices_revoked">已撤銷所有配對裝置</string>
+    <string name="pairing_code_title">使用配對碼配對</string>
+    <string name="pairing_code_desc">在用戶端（wallet 的 Device 畫面，或 dai Mobile 頁面）中輸入此代碼以配對 — 無需複製權杖。</string>
+    <string name="pairing_code_expires">%1$s 後到期</string>
+    <string name="pairing_code_copy">複製代碼</string>
+    <string name="pairing_code_refresh">新代碼</string>
+    <string name="paired_devices">已配對裝置</string>
+    <string name="paired_devices_title">已配對裝置</string>
+    <string name="paired_devices_empty">沒有已配對的裝置。用戶端使用配對碼後會顯示在這裡。</string>
+    <string name="paired_devices_created">配對時間 %1$s</string>
+    <string name="paired_devices_last_used">上次使用 %1$s</string>
+    <string name="paired_devices_revoke">撤銷</string>
+    <string name="paired_devices_revoke_dialog_title">要撤銷裝置嗎？</string>
+    <string name="paired_devices_revoke_dialog_body">撤銷後，這部裝置的配對權杖會立即失效。必須使用新代碼重新配對。</string>
+    <string name="paired_devices_revoke_confirm">撤銷</string>
+    <string name="paired_devices_revoke_cancel">取消</string>
+    <string name="access_paired_devices_supporting">使用配對碼配對的用戶端</string>
 </resources>

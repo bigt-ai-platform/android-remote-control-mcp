@@ -640,9 +640,7 @@ object McpIntegrationTestHelper {
                 .createTempDirectory("oauth_helper")
                 .toFile()
         val clientsDataStore =
-            PreferenceDataStoreFactory.create(
-                produceFile = { java.io.File(tempDir, "oauth_clients.preferences_pb") },
-            )
+            PreferenceDataStoreFactory.create(produceFile = { java.io.File(tempDir, "oauth_clients.preferences_pb") })
         // spyk wraps the real impl transparently so tests can coVerify last-used touches.
         val clientRepository = io.mockk.spyk(OAuthClientRepositoryImpl(clientsDataStore, deps.serverLog))
         val codeStore = AuthorizationCodeStoreImpl()

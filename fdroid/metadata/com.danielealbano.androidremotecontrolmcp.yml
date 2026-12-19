@@ -4,9 +4,9 @@
 Categories:
   - Tools
 License: MIT
-WebSite: https://github.com/bigt-ai-platform/android-remote-control-mcp
-SourceCode: https://github.com/bigt-ai-platform/android-remote-control-mcp
-IssueTracker: https://github.com/bigt-ai-platform/android-remote-control-mcp/issues
+WebSite: https://github.com/bigt-ai-platform/mobile-mcp
+SourceCode: https://github.com/bigt-ai-platform/mobile-mcp
+IssueTracker: https://github.com/bigt-ai-platform/mobile-mcp/issues
 Summary: Drive your phone with AI agents over MCP (FOSS build)
 Description: |
   Runs a Model Context Protocol (MCP) server on the device so AI agents can

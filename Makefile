@@ -1,4 +1,4 @@
-.PHONY: help check-deps check-deps-updates update-deps build build-foss build-release clean \
+.PHONY: help check-deps check-deps-updates update-deps build build-foss build-release build-release-foss clean \
         test-unit test-integration test-e2e test coverage privacy-benchmark \
         lint lint-fix \
         install install-release uninstall grant-permissions start-server forward-port \
@@ -133,8 +133,11 @@ build: compile-cloudflared compile-ngrok-native ## Build gms debug APK
 build-foss: compile-cloudflared compile-ngrok-native ## Build foss (F-Droid) debug APK
 	$(GRADLE) assembleFossDebug
 
-build-release: compile-cloudflared compile-ngrok-native ## Build gms + foss release APKs
-	$(GRADLE) assembleGmsRelease assembleFossRelease
+build-release: compile-cloudflared compile-ngrok-native ## Build gms release APK (default)
+	$(GRADLE) assembleGmsRelease
+
+build-release-foss: compile-cloudflared compile-ngrok-native ## Build foss release APK
+	$(GRADLE) assembleFossRelease
 
 build-release-bundle: compile-cloudflared compile-ngrok-native ## Build signed gms release AAB for Google Play upload
 	@test -f keystore.properties || { \

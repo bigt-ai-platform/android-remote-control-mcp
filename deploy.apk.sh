@@ -134,7 +134,7 @@ if [ "$SKIP_BUILD" -eq 0 ]; then
     ./gradlew ":app:assemble${FLAVOR_CAP}${TYPE_CAP}"
   elif [ "$BUILD_TYPE" = release ]; then
     # Full release build — cross-compiles cloudflared (Go + NDK) and ngrok (Rust + NDK).
-    make build-release
+    if [ "$FLAVOR" = foss ]; then make build-release-foss; else make build-release; fi
   elif [ "$FLAVOR" = foss ]; then
     make build-foss
   else

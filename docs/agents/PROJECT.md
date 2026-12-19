@@ -956,7 +956,8 @@ All common development tasks are accessible via `make <target>`. Run `make help`
 | Target | Description | Underlying Command |
 |--------|-------------|-------------------|
 | `build` | Build gms debug APK | `./gradlew assembleGmsDebug` |
-| `build-release` | Build gms + foss release APKs | `./gradlew assembleGmsRelease assembleFossRelease` |
+| `build-release` | Build gms release APK (default) | `./gradlew assembleGmsRelease` |
+| `build-release-foss` | Build foss release APK | `./gradlew assembleFossRelease` |
 | `clean` | Clean build artifacts | `./gradlew clean` |
 
 ### Testing

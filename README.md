@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="docs/assets/arc-mcp-logo.png" alt="MobileMCP" width="640">
-</p>
-
 <p align="center"><b>English</b> | <a href="README.zh-CN.md">简体中文</a></p>
 
 # MobileMCP
@@ -11,7 +7,7 @@
 [![Tunnel status](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fstatus.arc-tunnel.io%2Findex.json&query=%24.data.attributes.aggregate_state&label=tunnel&color=blue)](https://status.arc-tunnel.io/)
 [![Docs](https://img.shields.io/badge/docs-arc.danielealbano.me-blue)](https://arc.danielealbano.me)
 
-MobileMCP is an Android app that runs an MCP server on the phone itself, so Claude, ChatGPT, Gemini or any other MCP client can read the screen and use any app on the phone through the accessibility service, with no computer next to the phone, no cable and no root. A free end-to-end encrypted tunnel gives the phone a public HTTPS address with no account, so you can add it to Claude.ai or ChatGPT by approving a code, and the optional Privacy Mode detects personal data on the phone and hides it before anything reaches the AI provider.
+MobileMCP is an Android and HarmonyOS app that runs an MCP server on the phone itself, so Claude, ChatGPT, Gemini or any other MCP client can read the screen and use any app on the phone through the accessibility service, with no computer next to the phone, no cable and no root. A free end-to-end encrypted tunnel gives the phone a public HTTPS address with no account, so you can add it to Claude.ai or ChatGPT by approving a code, and the optional Privacy Mode detects personal data on the phone and hides it before anything reaches the AI provider.
 
 > [!WARNING]
 > This software is provided as is, without warranty of any kind, for research and educational purposes only, and its authors do not condone using it for illegal, unauthorized or unethical activities, so you alone are responsible for making sure your use complies with the applicable laws and regulations, and by using it you agree to use it responsibly and at your own risk.
@@ -59,7 +55,7 @@ The table groups the tools by what they let a model do on the phone, and every t
 | [Contacts](https://arc.danielealbano.me/tools/contacts/) | Search, create, change and delete contacts and their groups |
 | [Calls](https://arc.danielealbano.me/tools/calls/) | Place, answer, reject and end SIM calls, and search the call log |
 | [Calendar](https://arc.danielealbano.me/tools/calendar/) | Search, create, change and delete events, repeating ones included, answer invitations and create calendars on the phone |
-| [Location](https://arc.danielealbano.me/tools/location/) | Tell where the phone is, with the street address when Android can look it up |
+| [Location](https://arc.danielealbano.me/tools/location/) | Tell where the phone is, with the street address when the platform can look it up |
 | [Shell](https://arc.danielealbano.me/tools/shell/) | Run shell commands, in the foreground or in the background, and elevated ones through Shizuku or `su` when you allow them |
 
 ## How it compares

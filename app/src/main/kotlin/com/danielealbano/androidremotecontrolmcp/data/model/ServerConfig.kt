@@ -21,7 +21,7 @@ package com.danielealbano.androidremotecontrolmcp.data.model
  * @property certificateSource The source of the HTTPS certificate.
  * @property certificateHostname The hostname for auto-generated certificates.
  * @property tunnelEnabled Whether remote access via tunnel is enabled (on by default).
- * @property tunnelProvider The tunnel provider type (free E2E tunnel, Cloudflare or ngrok; Cloudflare by default).
+ * @property tunnelProvider The tunnel provider type (free E2E tunnel, Cloudflare or ngrok; free E2E by default).
  * @property ngrokAuthtoken The ngrok authtoken (required when using ngrok).
  * @property ngrokDomain The ngrok domain (optional, empty means auto-assigned).
  * @property cloudflareTunnelMode The Cloudflare tunnel mode (Free quick tunnel vs token-based named tunnel).
@@ -63,7 +63,7 @@ data class ServerConfig(
     val certificateSource: CertificateSource = CertificateSource.AUTO_GENERATED,
     val certificateHostname: String = DEFAULT_CERTIFICATE_HOSTNAME,
     val tunnelEnabled: Boolean = true,
-    val tunnelProvider: TunnelProviderType = TunnelProviderType.CLOUDFLARE,
+    val tunnelProvider: TunnelProviderType = TunnelProviderType.ARC_TUNNEL,
     val ngrokAuthtoken: String = "",
     val ngrokDomain: String = "",
     val cloudflareTunnelMode: CloudflareTunnelMode = CloudflareTunnelMode.FREE,

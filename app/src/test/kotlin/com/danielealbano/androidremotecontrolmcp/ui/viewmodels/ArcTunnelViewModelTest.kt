@@ -45,7 +45,7 @@ import org.junit.jupiter.api.Test
 @DisplayName("ArcTunnelViewModel")
 class ArcTunnelViewModelTest {
     private val dispatcher: TestDispatcher = StandardTestDispatcher()
-    private val config = MutableStateFlow(ServerConfig())
+    private val config = MutableStateFlow(ServerConfig(tunnelProvider = TunnelProviderType.CLOUDFLARE))
     private val enrollmentState = MutableStateFlow<ArcTunnelEnrollmentState>(ArcTunnelEnrollmentState.Idle)
     private val alert = MutableStateFlow<ArcTunnelCtAlert?>(null)
     private val repository = mockk<SettingsRepository>(relaxed = true)
@@ -396,6 +396,74 @@ class ArcTunnelViewModelTest {
             viewModel.requestEnrollment()
             config.value = config.value.copy(tunnelProvider = TunnelProviderType.CLOUDFLARE)
             advanceUntilIdle()
+            assertFalse(viewModel.enrollmentRequested.value)
+        }
+
+    @Test
+    fun `an unenrolled free tunnel enabled by default asks for enrollment on its own`() =
+        runTest(dispatcher) {
+            config.value = ServerConfig(tunnelEnabled = true, tunnelProvider = TunnelProviderType.ARC_TUNNEL)
+            savedUrl = null
+            createViewModel()
+            advanceUntilIdle()
+
+            assertTrue(viewModel.enrollmentRequested.value)
+        }
+
+    @Test
+    fun `an enrolled free tunnel does not ask for enrollment`() =
+        runTest(dispatcher) {
+            config.value = ServerConfig(tunnelEnabled = true, tunnelProvider = TunnelProviderType.ARC_TUNNEL)
+            savedUrl = URL
+            createViewModel()
+            advanceUntilIdle()
+
+            assertFalse(viewModel.enrollmentRequested.value)
+        }
+
+    @Test
+    fun `another provider or the tunnel off does not ask for enrollment`() =
+        runTest(dispatcher) {
+            savedUrl = null
+            config.value = ServerConfig(tunnelEnabled = true, tunnelProvider = TunnelProviderType.CLOUDFLARE)
+            createViewModel()
+            advanceUntilIdle()
+            assertFalse(viewModel.enrollmentRequested.value)
+
+            config.value = ServerConfig(tunnelEnabled = false, tunnelProvider = TunnelProviderType.ARC_TUNNEL)
+            advanceUntilIdle()
+            assertFalse(viewModel.enrollmentRequested.value)
+        }
+
+    @Test
+    fun `selecting the free tunnel while remote access is on asks for enrollment`() =
+        runTest(dispatcher) {
+            savedUrl = null
+            config.value = ServerConfig(tunnelEnabled = true, tunnelProvider = TunnelProviderType.CLOUDFLARE)
+            createViewModel()
+            advanceUntilIdle()
+            assertFalse(viewModel.enrollmentRequested.value)
+
+            config.value = config.value.copy(tunnelProvider = TunnelProviderType.ARC_TUNNEL)
+            advanceUntilIdle()
+
+            assertTrue(viewModel.enrollmentRequested.value)
+        }
+
+    @Test
+    fun `a failed setup is not asked again on a later config emission`() =
+        runTest(dispatcher) {
+            config.value = ServerConfig(tunnelEnabled = true, tunnelProvider = TunnelProviderType.ARC_TUNNEL)
+            savedUrl = null
+            createViewModel()
+            advanceUntilIdle()
+            viewModel.enroll()
+            advanceUntilIdle()
+            enrollmentState.value = ArcTunnelEnrollmentState.Failed("acme_failed")
+
+            config.value = config.value.copy(arcTunnelCtCheckEnabled = false)
+            advanceUntilIdle()
+
             assertFalse(viewModel.enrollmentRequested.value)
         }
 

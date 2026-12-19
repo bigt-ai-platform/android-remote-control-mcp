@@ -77,6 +77,8 @@ private val CLOUDFLARE_TUNNEL_MODE_KEY = stringPreferencesKey("cloudflare_tunnel
 private val CLOUDFLARE_TUNNEL_TOKEN_KEY = stringPreferencesKey("cloudflare_tunnel_token")
 private val CLOUDFLARE_TUNNEL_EXTRA_ARGS_KEY = stringPreferencesKey("cloudflare_tunnel_extra_args")
 private val TUNNEL_PROVIDER_MIGRATED_KEY = booleanPreferencesKey("tunnel_provider_migrated")
+private val TUNNEL_PROVIDER_FREE_E2E_DEFAULT_MIGRATED_KEY =
+    booleanPreferencesKey("tunnel_provider_free_e2e_default_migrated")
 private val FILE_SIZE_LIMIT_KEY = intPreferencesKey("file_size_limit_mb")
 private val DOWNLOAD_TIMEOUT_KEY = intPreferencesKey("download_timeout_seconds")
 private val DEVICE_SLUG_KEY = stringPreferencesKey("device_slug")
@@ -117,7 +119,7 @@ private fun mapPreferencesToServerConfig(prefs: Preferences): ServerConfig {
     val bindingAddressName = prefs[BINDING_ADDRESS_KEY] ?: BindingAddress.LOCALHOST.name
     val certificateSourceName = prefs[CERTIFICATE_SOURCE_KEY] ?: CertificateSource.AUTO_GENERATED.name
 
-    val tunnelProviderName = prefs[TUNNEL_PROVIDER_KEY] ?: TunnelProviderType.CLOUDFLARE.name
+    val tunnelProviderName = prefs[TUNNEL_PROVIDER_KEY] ?: TunnelProviderType.ARC_TUNNEL.name
     val cloudflareTunnelModeName =
         prefs[CLOUDFLARE_TUNNEL_MODE_KEY] ?: CloudflareTunnelMode.FREE.name
 
@@ -144,7 +146,7 @@ private fun mapPreferencesToServerConfig(prefs: Preferences): ServerConfig {
         tunnelEnabled = prefs[TUNNEL_ENABLED_KEY] ?: true,
         tunnelProvider =
             TunnelProviderType.entries.firstOrNull { it.name == tunnelProviderName }
-                ?: TunnelProviderType.CLOUDFLARE,
+                ?: TunnelProviderType.ARC_TUNNEL,
         ngrokAuthtoken = prefs[NGROK_AUTHTOKEN_KEY] ?: "",
         ngrokDomain = prefs[NGROK_DOMAIN_KEY] ?: "",
         cloudflareTunnelMode =
@@ -181,16 +183,27 @@ private fun mapPreferencesToServerConfig(prefs: Preferences): ServerConfig {
 private fun generateTokenString(): String = UUID.randomUUID().toString()
 
 /**
- * One-time tunnel-provider migration for installs from before the provider choice: an install that
- * ever wrote a tunnel setting without choosing a provider was using the old default (Cloudflare)
- * and keeps it. Fresh installs default to Cloudflare too.
+ * One-time tunnel-provider migrations: an install from before the provider choice that ever wrote a
+ * tunnel setting was using the old default (Cloudflare) and keeps it, and an existing install from
+ * the Cloudflare-default build keeps Cloudflare when it never saved a provider. Fresh installs get
+ * the free E2E tunnel.
  */
-private fun migrateTunnelProvider(prefs: MutablePreferences) {
-    if (prefs[TUNNEL_PROVIDER_MIGRATED_KEY] == true) return
-    if (tunnelSettingKeys().any { prefs.contains(it) } && prefs[TUNNEL_PROVIDER_KEY] == null) {
-        prefs[TUNNEL_PROVIDER_KEY] = TunnelProviderType.CLOUDFLARE.name
+private fun migrateTunnelProvider(
+    prefs: MutablePreferences,
+    existingInstall: Boolean,
+) {
+    if (prefs[TUNNEL_PROVIDER_MIGRATED_KEY] != true) {
+        if (tunnelSettingKeys().any { prefs.contains(it) } && prefs[TUNNEL_PROVIDER_KEY] == null) {
+            prefs[TUNNEL_PROVIDER_KEY] = TunnelProviderType.CLOUDFLARE.name
+        }
+        prefs[TUNNEL_PROVIDER_MIGRATED_KEY] = true
     }
-    prefs[TUNNEL_PROVIDER_MIGRATED_KEY] = true
+    if (prefs[TUNNEL_PROVIDER_FREE_E2E_DEFAULT_MIGRATED_KEY] != true) {
+        if (existingInstall && prefs[TUNNEL_PROVIDER_KEY] == null) {
+            prefs[TUNNEL_PROVIDER_KEY] = TunnelProviderType.CLOUDFLARE.name
+        }
+        prefs[TUNNEL_PROVIDER_FREE_E2E_DEFAULT_MIGRATED_KEY] = true
+    }
 }
 
 /** The tunnel settings other than the provider. */
@@ -360,7 +373,7 @@ class SettingsRepositoryImpl
                     }
                     prefs[BEARER_TOKEN_INITIALIZED_KEY] = true
                 }
-                migrateTunnelProvider(prefs)
+                migrateTunnelProvider(prefs, existingInstall)
                 initTunnelLocalPort(prefs, existingInstall)
             }
         }
@@ -565,7 +578,7 @@ class SettingsRepositoryImpl
                 TUNNEL_PROVIDER_KEY,
                 "tunnel_provider",
                 provider.name,
-                TunnelProviderType.CLOUDFLARE.name,
+                TunnelProviderType.ARC_TUNNEL.name,
                 changed(R.string.log_tunnel_provider_changed),
             )
 

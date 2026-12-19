@@ -23,7 +23,7 @@ Every setting lives in the app, grouped by screen under Settings, and most of th
 | Setting | Default | Description |
 |---|---|---|
 | Remote Access Tunnel | On | Gives the server a public HTTPS address through the free end-to-end encrypted tunnel, Cloudflare or ngrok |
-| Tunnel Provider | Cloudflare (Free) | The tunnel service: Cloudflare Quick Tunnels need no account, a Cloudflare token gives a fixed hostname, the free end-to-end encrypted tunnel keeps the relay unable to read the traffic, and ngrok needs an account |
+| Tunnel Provider | Free E2E tunnel | The tunnel service: the free end-to-end encrypted tunnel needs no account and keeps the relay unable to read the traffic, Cloudflare Quick Tunnels need no account, a Cloudflare token gives a fixed hostname, and ngrok needs an account |
 | Tunnel Local Port | A random port from 61000 to 65535 | The port Cloudflare and ngrok forward to on the phone |
 
 Cloudflare and ngrok forward to `http://localhost:<port>`, so when the server already serves plain HTTP on `127.0.0.1` on that port, which happens with the binding set to localhost, to the network or to the specific address `127.0.0.1`, the tunnel uses it, while otherwise the server opens a plain HTTP listener of its own on `127.0.0.1` on that port, with the same authentication, so with HTTPS on and one of those bindings the port must differ from the server port. Installs from before this setting existed keep the server port instead of a random one, unless their HTTPS kept their Cloudflare or ngrok tunnel off.

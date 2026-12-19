@@ -123,7 +123,7 @@ class SettingsRepositoryImplTest {
                 assertEquals(CertificateSource.AUTO_GENERATED, config.certificateSource)
                 assertEquals(ServerConfig.DEFAULT_CERTIFICATE_HOSTNAME, config.certificateHostname)
                 assertTrue(config.tunnelEnabled)
-                assertEquals(TunnelProviderType.CLOUDFLARE, config.tunnelProvider)
+                assertEquals(TunnelProviderType.ARC_TUNNEL, config.tunnelProvider)
                 assertEquals("", config.ngrokAuthtoken)
                 assertEquals("", config.ngrokDomain)
                 assertEquals("", config.deviceSlug)
@@ -959,12 +959,22 @@ class SettingsRepositoryImplTest {
             }
 
         @Test
-        fun `migration leaves a fresh install on Cloudflare`() =
+        fun `migration leaves a fresh install on the free E2E tunnel`() =
             testScope.runTest {
                 repository.ensureAuthModelMigrated()
 
-                assertEquals(TunnelProviderType.CLOUDFLARE, repository.serverConfig.first().tunnelProvider)
+                assertEquals(TunnelProviderType.ARC_TUNNEL, repository.serverConfig.first().tunnelProvider)
                 assertEquals(null, dataStore.data.first()[stringPreferencesKey("tunnel_provider")])
+            }
+
+        @Test
+        fun `migration keeps an existing install from the Cloudflare-default build on Cloudflare`() =
+            testScope.runTest {
+                dataStore.edit { it[booleanPreferencesKey("bearer_token_initialized")] = true }
+
+                repository.ensureAuthModelMigrated()
+
+                assertEquals(TunnelProviderType.CLOUDFLARE, repository.serverConfig.first().tunnelProvider)
             }
 
         @Test

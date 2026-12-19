@@ -37,7 +37,7 @@ If MobileMCP is useful to you, a ⭐ on the repo helps others find it, since sta
 ## Quick start
 
 1. [Install the app](https://arc.danielealbano.me/getting-started/install/) by downloading it on the phone from the [Releases](https://github.com/danielealbano/android-remote-control-mcp/releases) page and opening the file, which takes a couple of minutes and needs no computer.
-2. [Set up the phone](https://arc.danielealbano.me/getting-started/setup/) by turning on the accessibility service of the app, granting the optional permissions you need and tapping Start on the Server tab; remote access is already on by default with a free Cloudflare Quick Tunnel.
+2. [Set up the phone](https://arc.danielealbano.me/getting-started/setup/) by turning on the accessibility service of the app, granting the optional permissions you need and tapping Start on the Server tab; remote access is already on by default with the free end-to-end encrypted tunnel.
 3. Connect an agent, either [an online one](https://arc.danielealbano.me/getting-started/connect-online-agents/) such as Claude.ai, ChatGPT, Gemini or Kimi, by adding the phone and approving the login on it, or [one on your computer](https://arc.danielealbano.me/getting-started/connect-desktop-and-coding-agents/) such as Claude Code, with the address and the token.
 
 The [documentation](https://arc.danielealbano.me) covers the guides, the configuration, the security model and the reference of all 95 tools, and its sources are in [docs/](docs/README.md), where GitHub shows the same pages.

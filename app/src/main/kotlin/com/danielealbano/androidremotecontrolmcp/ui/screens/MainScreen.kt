@@ -26,11 +26,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.danielealbano.androidremotecontrolmcp.R
+import com.danielealbano.androidremotecontrolmcp.data.model.ServerStatus
 import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelRenewalState
 import com.danielealbano.androidremotecontrolmcp.ui.components.ArcTunnelRenewalDialog
 import com.danielealbano.androidremotecontrolmcp.ui.components.UpdateAvailableBanner
 import com.danielealbano.androidremotecontrolmcp.ui.navigation.SettingsRoute
 import com.danielealbano.androidremotecontrolmcp.ui.navigation.TopLevelRoute
+import com.danielealbano.androidremotecontrolmcp.ui.screens.settings.ArcTunnelEnrollDialog
+import com.danielealbano.androidremotecontrolmcp.ui.screens.settings.arcTunnelEnrollDialogVisible
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.ArcTunnelRenewalViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.ArcTunnelViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.MainViewModel
@@ -56,7 +59,20 @@ fun MainScreen(
     val availableUpdate by updateViewModel.availableUpdate.collectAsStateWithLifecycle()
     val renewal by arcTunnelRenewalViewModel.renewal.collectAsStateWithLifecycle()
     val renewalModalVisible by arcTunnelRenewalViewModel.modalVisible.collectAsStateWithLifecycle()
+    val serverConfig by viewModel.serverConfig.collectAsStateWithLifecycle()
+    val serverStatus by viewModel.serverStatus.collectAsStateWithLifecycle()
+    val arcTunnelUrl by arcTunnelViewModel.url.collectAsStateWithLifecycle()
+    val arcTunnelEnrollmentState by arcTunnelViewModel.enrollmentState.collectAsStateWithLifecycle()
+    val arcTunnelEnrollmentRequested by arcTunnelViewModel.enrollmentRequested.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val enrollDialogVisible =
+        arcTunnelEnrollDialogVisible(
+            enrollmentRequested = arcTunnelEnrollmentRequested,
+            tunnelEnabled = serverConfig.tunnelEnabled,
+            url = arcTunnelUrl,
+            enrollmentState = arcTunnelEnrollmentState,
+            enabled = serverStatus !is ServerStatus.Running && serverStatus !is ServerStatus.Starting,
+        )
 
     // Back on the Settings/About tab returns to the Server tab instead of leaving the app. The
     // settings NavHost registers its own back callback AFTER this one, so it wins while its back
@@ -149,5 +165,10 @@ fun MainScreen(
         cancelEnabled = renewal != ArcTunnelRenewalState.Installing,
         onHide = arcTunnelRenewalViewModel::hideModal,
         onCancel = { viewModel.stopServer(context) },
+    )
+    ArcTunnelEnrollDialog(
+        visible = enrollDialogVisible,
+        onConfirm = arcTunnelViewModel::enroll,
+        onDismiss = arcTunnelViewModel::cancelEnrollment,
     )
 }

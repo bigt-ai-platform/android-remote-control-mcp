@@ -19,44 +19,58 @@ class ArcTunnelSettingsContentTest {
             baseAddressValid = true,
             url = ArcTunnelUrlState.NotEnrolled,
             enrollmentState = ArcTunnelEnrollmentState.Idle,
-            enrollmentRequested = true,
+        )
+
+    private fun dialogVisible(
+        enrollmentRequested: Boolean = true,
+        tunnelEnabled: Boolean = true,
+        url: ArcTunnelUrlState = ArcTunnelUrlState.NotEnrolled,
+        enrollmentState: ArcTunnelEnrollmentState = ArcTunnelEnrollmentState.Idle,
+        enabled: Boolean = true,
+    ): Boolean =
+        arcTunnelEnrollDialogVisible(
+            enrollmentRequested = enrollmentRequested,
+            tunnelEnabled = tunnelEnabled,
+            url = url,
+            enrollmentState = enrollmentState,
+            enabled = enabled,
         )
 
     @Test
     fun `dialog needs request tunnel on not enrolled idle and server stopped`() {
-        assertTrue(arcTunnelEnrollDialogVisible(ready))
-        assertFalse(arcTunnelEnrollDialogVisible(ready.copy(enrollmentRequested = false)))
-        assertFalse(arcTunnelEnrollDialogVisible(ready.copy(tunnelEnabled = false)))
+        assertTrue(dialogVisible())
+        assertFalse(dialogVisible(enrollmentRequested = false))
+        assertFalse(dialogVisible(tunnelEnabled = false))
     }
 
     @Test
     fun `no dialog while loading`() {
-        assertFalse(arcTunnelEnrollDialogVisible(ready.copy(url = ArcTunnelUrlState.Loading)))
+        assertFalse(dialogVisible(url = ArcTunnelUrlState.Loading))
     }
 
     @Test
     fun `no dialog when enrolled`() {
-        assertFalse(arcTunnelEnrollDialogVisible(ready.copy(url = ArcTunnelUrlState.Enrolled(URL))))
+        assertFalse(dialogVisible(url = ArcTunnelUrlState.Enrolled(URL)))
     }
 
     @Test
     fun `no dialog while enrolling`() {
-        assertFalse(arcTunnelEnrollDialogVisible(ready.copy(enrollmentState = ArcTunnelEnrollmentState.Enrolling)))
+        assertFalse(dialogVisible(enrollmentState = ArcTunnelEnrollmentState.Enrolling))
     }
 
     @Test
     fun `dialog allowed after a failure when still requested`() {
-        assertTrue(arcTunnelEnrollDialogVisible(ready.copy(enrollmentState = ArcTunnelEnrollmentState.Failed("x"))))
+        assertTrue(dialogVisible(enrollmentState = ArcTunnelEnrollmentState.Failed("x")))
     }
 
     @Test
     fun `no dialog while the server runs`() {
-        assertFalse(arcTunnelEnrollDialogVisible(ready.copy(enabled = false)))
+        assertFalse(dialogVisible(enabled = false))
     }
 
     @Test
     fun `set up button shows when enabled not enrolled and idle`() {
-        assertTrue(arcTunnelSetUpVisible(ready.copy(enrollmentRequested = false)))
+        assertTrue(arcTunnelSetUpVisible(ready))
     }
 
     @Test

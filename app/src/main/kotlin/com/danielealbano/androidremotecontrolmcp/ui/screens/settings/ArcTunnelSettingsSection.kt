@@ -60,7 +60,6 @@ data class ArcTunnelSettingsState(
     val baseAddressValid: Boolean,
     val url: ArcTunnelUrlState,
     val enrollmentState: ArcTunnelEnrollmentState,
-    val enrollmentRequested: Boolean,
     val renewal: ArcTunnelRenewalState = ArcTunnelRenewalState.Idle,
 )
 
@@ -70,7 +69,6 @@ data class ArcTunnelSettingsActions(
     val onCtCheckChange: (Boolean) -> Unit,
     val onStatusCheckChange: (Boolean) -> Unit,
     val onEnroll: () -> Unit,
-    val onCancelEnrollment: () -> Unit,
     val onRotateName: () -> Unit,
     val onCancelRenewal: () -> Unit,
     val onRetryRenewal: () -> Unit,
@@ -80,12 +78,34 @@ data class ArcTunnelSettingsActions(
  * The dialog shows only for a pending request, with Remote Access on, nothing enrolled, nothing running,
  * server stopped.
  */
-internal fun arcTunnelEnrollDialogVisible(state: ArcTunnelSettingsState): Boolean =
-    state.enrollmentRequested &&
-        state.tunnelEnabled &&
-        state.url is ArcTunnelUrlState.NotEnrolled &&
-        state.enrollmentState !is ArcTunnelEnrollmentState.Enrolling &&
-        state.enabled
+internal fun arcTunnelEnrollDialogVisible(
+    enrollmentRequested: Boolean,
+    tunnelEnabled: Boolean,
+    url: ArcTunnelUrlState,
+    enrollmentState: ArcTunnelEnrollmentState,
+    enabled: Boolean,
+): Boolean =
+    enrollmentRequested &&
+        tunnelEnabled &&
+        url is ArcTunnelUrlState.NotEnrolled &&
+        enrollmentState !is ArcTunnelEnrollmentState.Enrolling &&
+        enabled
+
+/** The free E2E tunnel setup confirmation dialog, shown from the app root so the default offers it at once. */
+@Composable
+internal fun ArcTunnelEnrollDialog(
+    visible: Boolean,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    if (!visible) return
+    ConfirmDialog(
+        title = R.string.remote_access_arc_tunnel_enroll_dialog_title,
+        body = R.string.remote_access_arc_tunnel_enroll_dialog_body,
+        onConfirm = onConfirm,
+        onDismiss = onDismiss,
+    )
+}
 
 /** "Set up tunnel" covers the enabled-but-not-enrolled idle state (a failure shows Retry instead). */
 internal fun arcTunnelSetUpVisible(state: ArcTunnelSettingsState): Boolean =
@@ -108,7 +128,6 @@ fun ArcTunnelSettingsSection(
     val baseAddressValid by viewModel.baseAddressValid.collectAsStateWithLifecycle()
     val url by viewModel.url.collectAsStateWithLifecycle()
     val enrollmentState by viewModel.enrollmentState.collectAsStateWithLifecycle()
-    val enrollmentRequested by viewModel.enrollmentRequested.collectAsStateWithLifecycle()
     val renewal by renewalViewModel.renewal.collectAsStateWithLifecycle()
     ArcTunnelSettingsContent(
         state =
@@ -121,7 +140,6 @@ fun ArcTunnelSettingsSection(
                 baseAddressValid = baseAddressValid,
                 url = url,
                 enrollmentState = enrollmentState,
-                enrollmentRequested = enrollmentRequested,
                 renewal = renewal,
             ),
         actions =
@@ -131,7 +149,6 @@ fun ArcTunnelSettingsSection(
                 onCtCheckChange = viewModel::updateCtCheckEnabled,
                 onStatusCheckChange = viewModel::updateStatusCheckEnabled,
                 onEnroll = viewModel::enroll,
-                onCancelEnrollment = viewModel::cancelEnrollment,
                 onRotateName = viewModel::rotateName,
                 onCancelRenewal = onStopServer,
                 onRetryRenewal = renewalViewModel::retry,
@@ -255,14 +272,6 @@ fun ArcTunnelSettingsContent(
         }
     }
 
-    if (arcTunnelEnrollDialogVisible(state)) {
-        ConfirmDialog(
-            title = R.string.remote_access_arc_tunnel_enroll_dialog_title,
-            body = R.string.remote_access_arc_tunnel_enroll_dialog_body,
-            onConfirm = actions.onEnroll,
-            onDismiss = actions.onCancelEnrollment,
-        )
-    }
     if (showRotateDialog) {
         ConfirmDialog(
             title = R.string.remote_access_arc_tunnel_rotate_dialog_title,

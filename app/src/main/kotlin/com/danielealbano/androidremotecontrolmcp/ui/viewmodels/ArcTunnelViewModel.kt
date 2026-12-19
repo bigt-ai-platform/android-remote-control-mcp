@@ -112,6 +112,9 @@ class ArcTunnelViewModel
         @Volatile
         private var persistedBaseAddress: String? = null
 
+        /** Set once per selection of the unenrolled free tunnel, so a failed setup is not asked over and over. */
+        private var autoEnrollmentRequested = false
+
         init {
             viewModelScope.launch(ioDispatcher) {
                 var previousSelected = false
@@ -131,6 +134,15 @@ class ArcTunnelViewModel
                     if (previousSelected && !selected) _enrollmentRequested.value = false
                     previousSelected = selected
                     refreshUrl()
+                    if (!selected) {
+                        autoEnrollmentRequested = false
+                    } else if (!autoEnrollmentRequested &&
+                        _url.value is ArcTunnelUrlState.NotEnrolled &&
+                        enrollmentState.value !is ArcTunnelEnrollmentState.Enrolling
+                    ) {
+                        _enrollmentRequested.value = true
+                        autoEnrollmentRequested = true
+                    }
                     if (!alertRestored) {
                         alertRestored = true
                         if (ctAlerts.alert.value == null) enrollment.savedCtAlert(env)?.let { ctAlerts.restore(it) }

@@ -1,6 +1,6 @@
 # Reach the server
 
-The simplest way for a client to reach the phone is a tunnel, which works from anywhere, and remote access is on by default with Cloudflare Quick Tunnels, which need no account, while the free end-to-end encrypted tunnel keeps the relay unable to read the traffic, ngrok needs an account, Tailscale or another VPN keeps the phone private to your own devices, and the local network fits a client on the same WiFi, and for local testing over a USB cable, [testing by hand](testing-by-hand.md) explains adb forwarding.
+The simplest way for a client to reach the phone is a tunnel, which works from anywhere, and remote access is on by default with the free end-to-end encrypted tunnel, which needs no account and keeps the relay unable to read the traffic, while Cloudflare Quick Tunnels need no account either and ngrok needs one, Tailscale or another VPN keeps the phone private to your own devices, and the local network fits a client on the same WiFi, and for local testing over a USB cable, [testing by hand](testing-by-hand.md) explains adb forwarding.
 
 ```mermaid
 flowchart LR
@@ -14,11 +14,11 @@ flowchart LR
 
 ## The free end-to-end encrypted tunnel
 
-To use it in place of the default Cloudflare Quick Tunnel, open Settings, Tunnel and choose Free E2E tunnel as the Tunnel Provider, tap Continue when the app asks whether to set up the free E2E tunnel, start the server, and the Server tab shows the public address of the phone, such as `https://<name>.d.arc-tunnel.io/mcp`, which needs no account, while the first setup takes about 10 to 30 seconds and the refresh icon next to the address gives the phone a new one. TLS ends on the phone itself, so the tunnel service relays bytes it cannot read, which sets it apart from Cloudflare and ngrok, and it works only with the signed builds of the Releases page, while [the article about the tunnel](https://danielealbano.me/blog/2026/11/a-tunnel-that-cant-read-the-traffic) explains how it works and the [status page](https://status.arc-tunnel.io/) shows whether the service is running.
+The free E2E tunnel is the default provider: tap Continue when the app asks on first launch whether to set it up, which takes about 10 to 30 seconds, or open Settings, Tunnel and tap Set up tunnel, then start the server, and the Server tab shows the public address of the phone, such as `https://<name>.d.arc-tunnel.io/mcp`, which needs no account, while the refresh icon next to the address gives the phone a new one. TLS ends on the phone itself, so the tunnel service relays bytes it cannot read, which sets it apart from Cloudflare and ngrok, and it works only with the signed builds of the Releases page, while [the article about the tunnel](https://danielealbano.me/blog/2026/11/a-tunnel-that-cant-read-the-traffic) explains how it works and the [status page](https://status.arc-tunnel.io/) shows whether the service is running.
 
 ## Cloudflare and ngrok
 
-Cloudflare is the default provider in Settings, Tunnel, in Free mode: Cloudflare Quick Tunnels need no account and give a random `*.trycloudflare.com` address that lasts as long as the tunnel, a Cloudflare tunnel token gives a fixed hostname, and ngrok needs an account and its authtoken, with a free tier, supports custom domains and runs only on arm64-v8a and x86_64 phones. Both read the traffic, since they end TLS on their own servers, and both forward to a local port of the phone, which the [configuration](configuration.md#tunnel) explains.
+Choose Cloudflare or ngrok as the provider in Settings, Tunnel, where Cloudflare Quick Tunnels need no account and give a random `*.trycloudflare.com` address that lasts as long as the tunnel, a Cloudflare tunnel token gives a fixed hostname, and ngrok needs an account and its authtoken, with a free tier, supports custom domains and runs only on arm64-v8a and x86_64 phones. Both read the traffic, since they end TLS on their own servers, and both forward to a local port of the phone, which the [configuration](configuration.md#tunnel) explains.
 
 ## Tailscale or another VPN
 

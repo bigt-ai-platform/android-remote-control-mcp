@@ -669,9 +669,10 @@ Local development requires the Android SDK and standard Android tools for `app/`
   - Debuggable: false.
   - Minify and resource shrinking: enabled with R8 (`proguard-rules.pro`); every release build must be smoke-tested on a device.
   - Signed with release keystore (if configured in `keystore.properties`).
+- **Release tagging**: `scripts/release-tag.sh` is shared by `deployall.sh`, `deploy.apk.sh` `--release`, and `deploy.happ.sh --release`. A release deploy refreshes origin tags, reuses an unpushed `vX.Y.Z` tag on HEAD or bumps the highest tag's patch, requires a clean tree (`--commit` commits first), creates an annotated tag on HEAD before building, and pushes it only after a successful upload. A new release tag is rejected when the version already exists on another commit or on origin. `./deployall.sh` owns the shared tag for both artifacts and pushes it after both uploads succeed. `--skip-build` never creates a new tag; release skip-build requires a tag on HEAD (or `VERSION` matching it), and `deploy.happ.sh --no-upload` leaves the tag local. Pass `VERSION=x.y.z` or a positional `vX.Y.Z` to choose an explicit version.
 
 ### HarmonyOS HAP
-- Build/sign/publish with `./deploy.happ.sh` (`--release` for release mode, `--skip-build`, `--no-upload`). It builds `ohos/` through `scripts/ohos/build_hap.sh`, signs with `hap-sign-tool.jar`, verifies `pack.info` and stages `out/MobileAgent-<type>-<sha>.hap` plus the manifest.
+- Build/sign/publish with `./deploy.happ.sh` (`--release` for release mode, `--skip-build`, `--no-upload`, `--commit`, optional `VERSION`/positional version). Release builds create and push the shared annotated `vX.Y.Z` tag like Android, unless `deployall.sh` owns the tag. It builds `ohos/` through `scripts/ohos/build_hap.sh`, signs with `hap-sign-tool.jar`, verifies `pack.info` and stages `out/MobileAgent-<type>-<sha>.hap` plus the manifest.
 - Local HAP build without signing: `scripts/ohos/build_hap.sh debug|release`; outputs under `ohos/entry/build/default/outputs/default/`.
 - Device helper: `scripts/ohos/dev.sh` (`hdc install/start/stop/logs/dump/shell`).
 

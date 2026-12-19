@@ -5,6 +5,16 @@
 #   ./deploy.happ.sh --release            # release-mode HAP
 #   ./deploy.happ.sh --skip-build         # reuse the existing signed HAP
 #   ./deploy.happ.sh --no-upload          # build/sign/stage + manifest only
+#   ./deploy.happ.sh --commit             # commit the working tree before the release tag
+#   ./deploy.happ.sh 1.2.3                # explicit release tag version (v1.2.3 also accepted)
+#
+# Release builds create an annotated vX.Y.Z git tag before building, mirroring
+# ../wallet/deploy/deploy.sh. Tags are refreshed from origin first; an unpushed
+# tag on HEAD is reused, otherwise the patch of the highest vX.Y.Z tag is bumped,
+# and an existing tag on another commit or on origin is not overwritten. The tag
+# is pushed after a successful upload, unless deployall.sh owns the release tag
+# and pushes it after both artifacts finish; --no-upload leaves the tag local.
+# Debug builds do not create a tag.
 #
 # Env:
 #   S3_ENDPOINT       MinIO endpoint (default https://s3.bigt.ai)
@@ -39,6 +49,8 @@ cd "$ROOT"
 BUILD_TYPE="debug"
 SKIP_BUILD=0
 UPLOAD=1
+COMMIT=0
+VERSION="${VERSION:-}"
 
 for a in "$@"; do
   case "$a" in
@@ -46,10 +58,17 @@ for a in "$@"; do
     --debug) BUILD_TYPE="debug" ;;
     --skip-build) SKIP_BUILD=1 ;;
     --no-upload) UPLOAD=0 ;;
+    --commit) COMMIT=1 ;;
+    v[0-9]*|[0-9]*) VERSION="${a#v}" ;;
     --help|-h) sed -n '2,/^set -euo pipefail$/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown arg: $a (see --help)" >&2; exit 1 ;;
   esac
 done
+
+if [ "$COMMIT" -eq 1 ] && [ "$SKIP_BUILD" -eq 1 ]; then
+  echo "--commit cannot be combined with --skip-build" >&2
+  exit 1
+fi
 
 S3_ENDPOINT="${S3_ENDPOINT:-https://s3.bigt.ai}"
 S3_BUCKET="${S3_BUCKET:-apps}"
@@ -110,6 +129,59 @@ fi
 
 UNSIGNED_HAP="$ROOT/ohos/entry/build/default/outputs/default/entry-default-unsigned.hap"
 SIGNED_HAP="$ROOT/ohos/entry/build/default/outputs/default/entry-default-signed.hap"
+
+[ -f "$ROOT/scripts/release-tag.sh" ] || { echo "missing scripts/release-tag.sh" >&2; exit 1; }
+# shellcheck disable=SC1091
+source "$ROOT/scripts/release-tag.sh"
+
+TAG_TO_PUSH=""
+if [ "$BUILD_TYPE" = release ]; then
+  if [ "$SKIP_BUILD" -eq 0 ]; then
+    if [ "${MCP_RELEASE_TAG_MANAGED:-0}" = "1" ]; then
+      [ -n "$VERSION" ] || { echo "VERSION is required when deployall manages the release tag" >&2; exit 1; }
+      VERSION="${VERSION#v}"
+      release_validate_version "$VERSION"
+      TAG="v$VERSION"
+      [ "$(git rev-list -n 1 "refs/tags/$TAG" 2>/dev/null || true)" = "$(git rev-parse HEAD)" ] \
+        || { echo "release tag $TAG is not on HEAD — deployall must create it before building" >&2; exit 1; }
+      echo "version tag: $TAG (managed by deployall)"
+    else
+      release_fetch_tags
+      VERSION="$(release_resolve_version "$VERSION")"
+      if [ "$COMMIT" -eq 1 ] && [ -n "$(git status --porcelain)" ]; then
+        echo "deploy.happ: committing working tree for release $VERSION"
+        git add -A && git commit -q -m "release $VERSION"
+      fi
+      TAG="$(release_prepare_tag "$VERSION")"
+      TAG_TO_PUSH="$TAG"
+      echo "version tag: $TAG_TO_PUSH"
+    fi
+  else
+    HEAD_VERSION="$(release_head_version)"
+    if [ -n "$VERSION" ]; then
+      VERSION="${VERSION#v}"
+      release_validate_version "$VERSION"
+      TAG="v$VERSION"
+      [ "$(git rev-list -n 1 "refs/tags/$TAG" 2>/dev/null || true)" = "$(git rev-parse HEAD)" ] \
+        || { echo "release tag $TAG is not on HEAD — build without --skip-build first" >&2; exit 1; }
+    elif [ -n "$HEAD_VERSION" ]; then
+      VERSION="$HEAD_VERSION"
+      TAG="v$VERSION"
+    else
+      echo "warning: no vX.Y.Z tag on HEAD; --skip-build release upload will not create or push a tag" >&2
+      TAG=""
+    fi
+    if [ -n "$TAG" ]; then
+      if [ "${MCP_RELEASE_TAG_MANAGED:-0}" != "1" ]; then
+        TAG_TO_PUSH="$TAG"
+      fi
+      echo "version tag: $TAG (existing at HEAD)"
+    fi
+  fi
+  if [ -n "${VERSION:-}" ]; then
+    export VERSION
+  fi
+fi
 
 if [ "$SKIP_BUILD" -eq 0 ]; then
   if [ ! -f "$ROOT/ohos/entry/libs/arm64-v8a/libtunnels.so" ]; then
@@ -235,4 +307,12 @@ if [ "$UPLOAD" -eq 1 ]; then
 else
   echo "staged: $OUT_HAP"
   echo "manifest: $OUT_DIR/$MANIFEST"
+fi
+
+if [ -n "$TAG_TO_PUSH" ]; then
+  if [ "$UPLOAD" -eq 1 ]; then
+    release_push_tag "$TAG_TO_PUSH"
+  else
+    echo "release tag: $TAG_TO_PUSH (local only; not pushed because --no-upload)"
+  fi
 fi

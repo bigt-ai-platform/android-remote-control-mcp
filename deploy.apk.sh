@@ -8,12 +8,17 @@
 #   ./deploy.apk.sh --debug         # debug build (auto-signed, sideloadable)
 #   ./deploy.apk.sh --gradle-only   # skip the cloudflared/ngrok native cross-compile
 #   ./deploy.apk.sh --skip-build    # upload the APK already in out/
+#   ./deploy.apk.sh --commit        # commit the working tree before the release tag
+#   ./deploy.apk.sh 1.2.3           # explicit release tag version (v1.2.3 also accepted)
 #
-# Release builds are version-tagged (like ../wallet): before the build, HEAD's
-# vX.Y.Z tag is reused if present, else the patch of the highest vX.Y.Z tag is
-# bumped and tagged. The tag is pushed after a successful upload. Tagging BEFORE
-# the build is what makes `git describe` return the tag, so the APK carries a real
-# release versionName instead of a `0.0.0-dev+<hash>` name the OTA updater skips.
+# Release builds are version-tagged (like ../wallet): tags are refreshed from
+# origin first; an unpushed vX.Y.Z tag on HEAD is reused, otherwise the patch of
+# the highest vX.Y.Z tag is bumped, and an existing tag on another commit or on
+# origin is rejected. The tree must be clean (or --commit must be passed). The
+# tag is pushed after a successful upload, unless deployall.sh owns the release
+# tag and pushes it after both artifacts upload. Tagging BEFORE the build is what
+# makes `git describe` return the tag, so the APK carries a real release
+# versionName instead of a `0.0.0-dev+<hash>` name the OTA updater skips.
 #
 # Env:
 #   S3_ENDPOINT    MinIO endpoint (default https://s3.bigt.ai)
@@ -46,7 +51,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 
-BUILD_TYPE="release"; FLAVOR="gms"; SKIP_BUILD=0; GRADLE_ONLY=0; FDROID=0; FLAVOR_EXPLICIT=0
+BUILD_TYPE="release"; FLAVOR="gms"; SKIP_BUILD=0; GRADLE_ONLY=0; FDROID=0; FLAVOR_EXPLICIT=0; COMMIT=0
+VERSION="${VERSION:-}"
 for a in "$@"; do
   case "$a" in
     --release) BUILD_TYPE=release ;;
@@ -56,10 +62,16 @@ for a in "$@"; do
     --fdroid) FDROID=1 ;;
     --gradle-only) GRADLE_ONLY=1 ;;
     --skip-build) SKIP_BUILD=1 ;;
+    --commit) COMMIT=1 ;;
+    v[0-9]*|[0-9]*) VERSION="${a#v}" ;;
     --help|-h) sed -n '2,/^set -euo pipefail$/p' "$0" | head -n -1; exit 0 ;;
     *) echo "unknown arg: $a" >&2; exit 1 ;;
   esac
 done
+if [ "$COMMIT" -eq 1 ] && [ "$SKIP_BUILD" -eq 1 ]; then
+  echo "--commit cannot be combined with --skip-build" >&2
+  exit 1
+fi
 if [ "$FDROID" -eq 1 ]; then
   [ "$BUILD_TYPE" = release ] || { echo "--fdroid publishes release builds only" >&2; exit 1; }
   if [ "$FLAVOR_EXPLICIT" -eq 1 ] && [ "$FLAVOR" != foss ]; then
@@ -98,36 +110,68 @@ PUBLIC_BASE_URL="${PUBLIC_BASE_URL:-$S3_ENDPOINT/$S3_BUCKET}"
 
 FLAVOR_CAP="$(echo "${FLAVOR:0:1}" | tr '[:lower:]' '[:upper:]')${FLAVOR:1}"
 TYPE_CAP="$(echo "${BUILD_TYPE:0:1}" | tr '[:lower:]' '[:upper:]')${BUILD_TYPE:1}"
-SHA="$(git rev-parse --short HEAD)"
-OUT_APK="$OUT_DIR/MobileAgent-$FLAVOR-$BUILD_TYPE-$SHA.apk"
+
+[ -f "$ROOT/scripts/release-tag.sh" ] || { echo "missing scripts/release-tag.sh" >&2; exit 1; }
+# shellcheck disable=SC1091
+source "$ROOT/scripts/release-tag.sh"
 
 # Version tag (release builds only) — mirrors ../wallet: the highest vX.Y.Z tag
 # drives the release version. Tagging BEFORE the build is what makes `git describe`
 # return the tag, so the APK's versionName is a real release version instead of a
 # `0.0.0-dev+<hash>` name that the in-app OTA updater skips as a dev build. The tag
-# is pushed only after a successful upload (see the end of this script).
+# is pushed only after a successful upload (see the end of this script), unless
+# deployall.sh created it and pushes it after both artifacts finish.
 TAG_TO_PUSH=""
-if [ "$SKIP_BUILD" -eq 0 ] && [ "$BUILD_TYPE" = release ]; then
-  if [ -z "${VERSION:-}" ]; then
-    HEAD_TAG="$(git tag --points-at HEAD --list 'v[0-9]*.[0-9]*.[0-9]*' | sort -V | tail -1 || true)"
-    if [ -n "$HEAD_TAG" ]; then
-      VERSION="${HEAD_TAG#v}"
+if [ "$BUILD_TYPE" = release ]; then
+  if [ "$SKIP_BUILD" -eq 0 ]; then
+    if [ "${MCP_RELEASE_TAG_MANAGED:-0}" = "1" ]; then
+      [ -n "$VERSION" ] || { echo "VERSION is required when deployall manages the release tag" >&2; exit 1; }
+      VERSION="${VERSION#v}"
+      release_validate_version "$VERSION"
+      TAG="v$VERSION"
+      [ "$(git rev-list -n 1 "refs/tags/$TAG" 2>/dev/null || true)" = "$(git rev-parse HEAD)" ] \
+        || { echo "release tag $TAG is not on HEAD — deployall must create it before building" >&2; exit 1; }
+      echo "version tag: $TAG (managed by deployall)"
     else
-      CUR="$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' | sed 's/^v//' | sort -V | tail -1 || true)"
-      [ -n "$CUR" ] || CUR="$(grep '^VERSION_NAME=' gradle.properties | cut -d= -f2)"
-      [ -n "$CUR" ] || CUR="0.0.0"
-      VERSION="$(echo "$CUR" | awk -F. '{printf "%d.%d.%d", $1, $2, $3+1}')"
+      release_fetch_tags
+      VERSION="$(release_resolve_version "$VERSION")"
+      if [ "$COMMIT" -eq 1 ] && [ -n "$(git status --porcelain)" ]; then
+        echo "deploy.apk: committing working tree for release $VERSION"
+        git add -A && git commit -q -m "release $VERSION"
+      fi
+      TAG="$(release_prepare_tag "$VERSION")"
+      TAG_TO_PUSH="$TAG"
+      echo "version tag: $TAG_TO_PUSH"
+    fi
+  else
+    HEAD_VERSION="$(release_head_version)"
+    if [ -n "$VERSION" ]; then
+      VERSION="${VERSION#v}"
+      release_validate_version "$VERSION"
+      TAG="v$VERSION"
+      [ "$(git rev-list -n 1 "refs/tags/$TAG" 2>/dev/null || true)" = "$(git rev-parse HEAD)" ] \
+        || { echo "release tag $TAG is not on HEAD — build without --skip-build first" >&2; exit 1; }
+    elif [ -n "$HEAD_VERSION" ]; then
+      VERSION="$HEAD_VERSION"
+      TAG="v$VERSION"
+    else
+      echo "warning: no vX.Y.Z tag on HEAD; --skip-build release upload will not create or push a tag" >&2
+      TAG=""
+    fi
+    if [ -n "$TAG" ]; then
+      if [ "${MCP_RELEASE_TAG_MANAGED:-0}" != "1" ]; then
+        TAG_TO_PUSH="$TAG"
+      fi
+      echo "version tag: $TAG (existing at HEAD)"
     fi
   fi
-  if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
-    [ "$(git rev-list -n 1 "v$VERSION")" = "$(git rev-parse HEAD)" ] \
-      || { echo "tag v$VERSION already exists on another commit — pass VERSION=<higher>" >&2; exit 1; }
-  else
-    git tag -a "v$VERSION" -m "android-remote-control-mcp $VERSION"
+  if [ -n "${VERSION:-}" ]; then
+    export VERSION
   fi
-  TAG_TO_PUSH="v$VERSION"
-  echo "version tag: $TAG_TO_PUSH"
 fi
+
+SHA="$(git rev-parse --short HEAD)"
+OUT_APK="$OUT_DIR/MobileAgent-$FLAVOR-$BUILD_TYPE-$SHA.apk"
 
 if [ "$SKIP_BUILD" -eq 0 ]; then
   if [ "$GRADLE_ONLY" -eq 1 ]; then
@@ -276,9 +320,7 @@ if [ "$FDROID" -eq 1 ]; then
 fi
 
 if [ -n "$TAG_TO_PUSH" ]; then
-  git push origin "$TAG_TO_PUSH" \
-    || { echo "release uploaded, but pushing $TAG_TO_PUSH failed — push the tag manually" >&2; exit 1; }
-  echo "pushed: $TAG_TO_PUSH"
+  release_push_tag "$TAG_TO_PUSH"
 fi
 
 echo "uploaded: $PUBLIC_BASE_URL/$S3_KEY_PREFIX$NAME"

@@ -56,6 +56,7 @@
     <string name="language_name_ar" translatable="false">العربية</string>
     <string name="language_name_bn" translatable="false">বাংলা</string>
     <string name="language_name_de" translatable="false">Deutsch</string>
+    <string name="language_name_en" translatable="false">English</string>
     <string name="language_name_es" translatable="false">Español</string>
     <string name="language_name_es_419" translatable="false">Español (Latinoamérica)</string>
     <string name="language_name_fr" translatable="false">Français</string>

@@ -15,6 +15,7 @@ enum class AppLanguageOption(
     ARABIC("ar", R.string.language_name_ar),
     BENGALI("bn", R.string.language_name_bn),
     GERMAN("de", R.string.language_name_de),
+    ENGLISH("en", R.string.language_name_en),
     SPANISH("es", R.string.language_name_es),
     SPANISH_LATIN_AMERICA("es-419", R.string.language_name_es_419),
     FRENCH("fr", R.string.language_name_fr),

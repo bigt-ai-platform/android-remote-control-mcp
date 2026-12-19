@@ -47,11 +47,26 @@ class RegisterLinksTest {
     }
 
     @Test
+    @DisplayName("bigt.ai's pairing link carries the base URL, code and phone name in the fragment, percent-encoded")
+    fun bigtAiPairUrl() {
+        val mcpUrl = "https://abc.d.arc-tunnel.io/mcp"
+        assertEquals(
+            "https://bigt.ai/#mobile?base=https%3A%2F%2Fabc.d.arc-tunnel.io&code=ABCD-EFGH" +
+                "&name=realme%20Note%2070T",
+            RegisterLinks.bigtAiPairUrl(mcpUrl, "ABCD-EFGH", "realme Note 70T"),
+        )
+        assertEquals(
+            "https://bigt.ai/#mobile?base=https%3A%2F%2Fabc.d.arc-tunnel.io",
+            RegisterLinks.bigtAiPairUrl(mcpUrl, null, " "),
+        )
+    }
+
+    @Test
     @DisplayName("each button opens its own page: Claude's filled-in dialog, ChatGPT's plugins, Gemini's connectors")
     fun linkPerTarget() {
         val mcpUrl = "https://abc.d.arc-tunnel.io/mcp"
         val name = "work - MobileMCP"
-        assertEquals(RegisterLinks.DAI_MOBILE_URL, RegisterLinks.link(RegisterTarget.DAI, mcpUrl) { name })
+        assertEquals(RegisterLinks.BIGT_MOBILE_URL, RegisterLinks.link(RegisterTarget.DAI, mcpUrl) { name })
         assertEquals("https://abc.d.arc-tunnel.io", RegisterLinks.clipValue(RegisterTarget.DAI, mcpUrl))
         assertEquals(mcpUrl, RegisterLinks.clipValue(RegisterTarget.CLAUDE, mcpUrl))
         assertEquals(RegisterLinks.claudeUrl(name, mcpUrl), RegisterLinks.link(RegisterTarget.CLAUDE, mcpUrl) { name })

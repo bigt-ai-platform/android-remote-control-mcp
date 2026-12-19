@@ -708,9 +708,9 @@
     <string name="privacy_card_title">¿Te preocupan tus datos personales?</string>
     <string name="privacy_card_action">Configurar Modo de privacidad</string>
     <string name="privacy_card_dismiss">Descartar</string>
-    <string name="register_dai_card_title">Emparejar con dai</string>
-    <string name="register_dai_card_no_tunnel">Activa primero un túnel. dai llega a este dispositivo a través de su URL pública.</string>
-    <string name="register_dai_steps">URL copiada. Pégala como URL base en dai y luego ingresa el código de emparejamiento que se muestra en la pantalla del servidor.</string>
+    <string name="register_dai_card_title">Emparejar con bigt.ai</string>
+    <string name="register_dai_card_no_tunnel">Activa primero un túnel. bigt.ai llega a este dispositivo a través de su URL pública.</string>
+    <string name="register_dai_steps">Se abrió bigt.ai: este teléfono se emparejará automáticamente.</string>
     <string name="register_dai_button_description">Emparejar con %1$s</string>
     <string name="register_dai_ask_start">El servidor debe estar en ejecución para emparejar. ¿Iniciarlo?</string>
     <string name="register_card_title">Registrar en</string>
@@ -1028,7 +1028,7 @@
     <string name="log_paired_device_revoked">Dispositivo emparejado revocado: %1$s</string>
     <string name="log_all_paired_devices_revoked">Se revocaron todos los dispositivos emparejados</string>
     <string name="pairing_code_title">Emparejar con un código</string>
-    <string name="pairing_code_desc">Ingresa este código en el cliente (pantalla Dispositivo de wallet, o página dai Mobile) para emparejar — no hay ningún token para copiar.</string>
+    <string name="pairing_code_desc">Ingresa este código en el cliente (pantalla Dispositivo de wallet, o página bigt.ai Mobile) para emparejar — no hay ningún token para copiar.</string>
     <string name="pairing_code_expires">Vence %1$s</string>
     <string name="pairing_code_copy">Copiar código</string>
     <string name="pairing_code_refresh">Nuevo código</string>

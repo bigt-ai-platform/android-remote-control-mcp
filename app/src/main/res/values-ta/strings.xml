@@ -704,9 +704,9 @@
     <string name="privacy_card_title">தனிப்பட்ட தரவு பற்றிய கவலையா?</string>
     <string name="privacy_card_action">தனியுரிமைப் பயன்முறையை அமை</string>
     <string name="privacy_card_dismiss">நிராகரி</string>
-    <string name="register_dai_card_title">dai உடன் இணை</string>
-    <string name="register_dai_card_no_tunnel">முதலில் ஒரு டன்னலை இயக்கவும். dai அதன் பொது URL மூலம் இந்தச் சாதனத்தை அடைகிறது.</string>
-    <string name="register_dai_steps">URL நகலெடுக்கப்பட்டது. அதை dai-இல் Base URL ஆக ஒட்டி, சர்வர் திரையில் காட்டப்படும் இணைப்புக் குறியீட்டை உள்ளிடவும்.</string>
+    <string name="register_dai_card_title">bigt.ai உடன் இணை</string>
+    <string name="register_dai_card_no_tunnel">முதலில் ஒரு டன்னலை இயக்கவும். bigt.ai அதன் பொது URL மூலம் இந்தச் சாதனத்தை அடைகிறது.</string>
+    <string name="register_dai_steps">bigt.ai திறக்கப்பட்டது — இந்த ஃபோன் தானாக இணைக்கப்படும்.</string>
     <string name="register_dai_button_description">%1$s உடன் இணை</string>
     <string name="register_dai_ask_start">இணைக்க சர்வர் இயங்கிக் கொண்டிருக்க வேண்டும். தொடங்கவா?</string>
     <string name="register_card_title">இதில் பதிவுசெய்க</string>
@@ -1016,7 +1016,7 @@
     <string name="log_paired_device_revoked">இணைக்கப்பட்ட சாதனம் ரத்துசெய்யப்பட்டது: %1$s</string>
     <string name="log_all_paired_devices_revoked">இணைக்கப்பட்ட அனைத்து சாதனங்களும் ரத்துசெய்யப்பட்டன</string>
     <string name="pairing_code_title">குறியீட்டுடன் இணை</string>
-    <string name="pairing_code_desc">இணைக்க, இந்தக் குறியீட்டை கிளையன்ட்டில் உள்ளிடவும் (wallet இன் Device திரை, அல்லது dai Mobile பக்கம்) — நகலெடுக்க டோக்கன் இல்லை.</string>
+    <string name="pairing_code_desc">இணைக்க, இந்தக் குறியீட்டை கிளையன்ட்டில் உள்ளிடவும் (wallet இன் Device திரை, அல்லது bigt.ai Mobile பக்கம்) — நகலெடுக்க டோக்கன் இல்லை.</string>
     <string name="pairing_code_expires">%1$s இல் காலாவதியாகும்</string>
     <string name="pairing_code_copy">குறியீட்டை நகலெடு</string>
     <string name="pairing_code_refresh">புதிய குறியீடு</string>

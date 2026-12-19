@@ -712,9 +712,9 @@
     <string name="privacy_card_title">Беспокоитесь о личных данных?</string>
     <string name="privacy_card_action">Режим конфиденциальности</string>
     <string name="privacy_card_dismiss">Скрыть</string>
-    <string name="register_dai_card_title">Сопряжение с dai</string>
-    <string name="register_dai_card_no_tunnel">Сначала включите туннель. dai подключается к этому устройству по публичному URL.</string>
-    <string name="register_dai_steps">URL скопирован. Вставьте его как Base URL в dai, затем введите код сопряжения, показанный на экране «Сервер».</string>
+    <string name="register_dai_card_title">Сопряжение с bigt.ai</string>
+    <string name="register_dai_card_no_tunnel">Сначала включите туннель. bigt.ai подключается к этому устройству по публичному URL.</string>
+    <string name="register_dai_steps">bigt.ai открыт — этот телефон будет сопряжён автоматически.</string>
     <string name="register_dai_button_description">Сопряжение с %1$s</string>
     <string name="register_dai_ask_start">Для сопряжения сервер должен быть запущен. Запустить?</string>
     <string name="register_card_title">Зарегистрировать в</string>
@@ -1040,7 +1040,7 @@
     <string name="log_paired_device_revoked">Сопряжённое устройство отозвано: %1$s</string>
     <string name="log_all_paired_devices_revoked">Все сопряжённые устройства отозваны</string>
     <string name="pairing_code_title">Сопряжение по коду</string>
-    <string name="pairing_code_desc">Введите этот код в клиенте (экран Device в кошельке или мобильная страница dai), чтобы выполнить сопряжение — токен копировать не нужно.</string>
+    <string name="pairing_code_desc">Введите этот код в клиенте (экран Device в кошельке или мобильная страница bigt.ai), чтобы выполнить сопряжение — токен копировать не нужно.</string>
     <string name="pairing_code_expires">Истекает %1$s</string>
     <string name="pairing_code_copy">Копировать код</string>
     <string name="pairing_code_refresh">Новый код</string>

@@ -708,9 +708,9 @@
     <string name="privacy_card_title">Inquiet pour vos données personnelles ?</string>
     <string name="privacy_card_action">Mode Confidentialité</string>
     <string name="privacy_card_dismiss">Ignorer</string>
-    <string name="register_dai_card_title">Associer à dai</string>
-    <string name="register_dai_card_no_tunnel">Activez d\'abord un tunnel. dai atteint cet appareil via son URL publique.</string>
-    <string name="register_dai_steps">URL copiée. Collez-la comme URL de base dans dai, puis saisissez le code d\'appairage affiché sur l\'écran Serveur.</string>
+    <string name="register_dai_card_title">Associer à bigt.ai</string>
+    <string name="register_dai_card_no_tunnel">Activez d\'abord un tunnel. bigt.ai atteint cet appareil via son URL publique.</string>
+    <string name="register_dai_steps">bigt.ai est ouvert — ce téléphone sera associé automatiquement.</string>
     <string name="register_dai_button_description">Associer à %1$s</string>
     <string name="register_dai_ask_start">Le serveur doit être en cours d\'exécution pour associer. Le démarrer ?</string>
     <string name="register_card_title">S\'inscrire avec</string>
@@ -1028,7 +1028,7 @@
     <string name="log_paired_device_revoked">Appareil appairé révoqué : %1$s</string>
     <string name="log_all_paired_devices_revoked">Tous les appareils appairés révoqués</string>
     <string name="pairing_code_title">Appairer avec un code</string>
-    <string name="pairing_code_desc">Saisissez ce code dans le client (écran Appareil de wallet, ou page dai Mobile) pour appairer — aucun jeton à copier.</string>
+    <string name="pairing_code_desc">Saisissez ce code dans le client (écran Appareil de wallet, ou page bigt.ai Mobile) pour appairer — aucun jeton à copier.</string>
     <string name="pairing_code_expires">Expire %1$s</string>
     <string name="pairing_code_copy">Copier le code</string>
     <string name="pairing_code_refresh">Nouveau code</string>

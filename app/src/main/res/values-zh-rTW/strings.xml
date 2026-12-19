@@ -700,9 +700,9 @@
     <string name="privacy_card_title">擔心個人資料外洩？</string>
     <string name="privacy_card_action">設定隱私模式</string>
     <string name="privacy_card_dismiss">關閉</string>
-    <string name="register_dai_card_title">與 dai 配對</string>
-    <string name="register_dai_card_no_tunnel">請先啟用通道。dai 透過其公開 URL 存取此裝置。</string>
-    <string name="register_dai_steps">已複製 URL。請將其作為 Base URL 貼上到 dai 中，然後輸入伺服器畫面上顯示的配對碼。</string>
+    <string name="register_dai_card_title">與 bigt.ai 配對</string>
+    <string name="register_dai_card_no_tunnel">請先啟用通道。bigt.ai 透過其公開 URL 存取此裝置。</string>
+    <string name="register_dai_steps">已開啟 bigt.ai——將自動配對此手機。</string>
     <string name="register_dai_button_description">與 %1$s 配對</string>
     <string name="register_dai_ask_start">配對前伺服器必須正在執行。現在啟動嗎？</string>
     <string name="register_card_title">註冊至</string>
@@ -1004,7 +1004,7 @@
     <string name="log_paired_device_revoked">已撤銷配對裝置：%1$s</string>
     <string name="log_all_paired_devices_revoked">已撤銷所有配對裝置</string>
     <string name="pairing_code_title">使用配對碼配對</string>
-    <string name="pairing_code_desc">在用戶端（wallet 的 Device 畫面，或 dai Mobile 頁面）中輸入此代碼以配對 — 無需複製權杖。</string>
+    <string name="pairing_code_desc">在用戶端（wallet 的 Device 畫面，或 bigt.ai Mobile 頁面）中輸入此代碼以配對 — 無需複製權杖。</string>
     <string name="pairing_code_expires">%1$s 後到期</string>
     <string name="pairing_code_copy">複製代碼</string>
     <string name="pairing_code_refresh">新代碼</string>

@@ -700,9 +700,9 @@
     <string name="privacy_card_title">개인 정보가 걱정되시나요?</string>
     <string name="privacy_card_action">개인 정보 보호 모드 설정</string>
     <string name="privacy_card_dismiss">닫기</string>
-    <string name="register_dai_card_title">dai와 페어링</string>
-    <string name="register_dai_card_no_tunnel">먼저 터널을 활성화하세요. dai는 공개 URL을 통해 이 기기에 연결합니다.</string>
-    <string name="register_dai_steps">URL이 복사되었습니다. dai에 Base URL로 붙여넣고 서버 화면에 표시된 페어링 코드를 입력하세요.</string>
+    <string name="register_dai_card_title">bigt.ai와 페어링</string>
+    <string name="register_dai_card_no_tunnel">먼저 터널을 활성화하세요. bigt.ai는 공개 URL을 통해 이 기기에 연결합니다.</string>
+    <string name="register_dai_steps">bigt.ai를 열었습니다 — 이 휴대폰이 자동으로 페어링됩니다.</string>
     <string name="register_dai_button_description">%1$s와 페어링</string>
     <string name="register_dai_ask_start">페어링하려면 서버가 실행 중이어야 합니다. 시작할까요?</string>
     <string name="register_card_title">등록할 서비스</string>
@@ -1004,7 +1004,7 @@
     <string name="log_paired_device_revoked">페어링된 기기가 해지됨: %1$s</string>
     <string name="log_all_paired_devices_revoked">모든 페어링된 기기가 해지됨</string>
     <string name="pairing_code_title">코드로 페어링</string>
-    <string name="pairing_code_desc">클라이언트(wallet Device 화면 또는 dai Mobile 페이지)에 이 코드를 입력하여 페어링하세요 — 복사할 토큰이 없습니다.</string>
+    <string name="pairing_code_desc">클라이언트(wallet Device 화면 또는 bigt.ai Mobile 페이지)에 이 코드를 입력하여 페어링하세요 — 복사할 토큰이 없습니다.</string>
     <string name="pairing_code_expires">만료 %1$s</string>
     <string name="pairing_code_copy">코드 복사</string>
     <string name="pairing_code_refresh">새 코드</string>

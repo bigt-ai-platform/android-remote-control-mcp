@@ -37,9 +37,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * The home-screen "Pair with dai" card for [serverConfig], [tunnelStatus] and [serverStatus], followed by its spacing,
- * or nothing once [dismissed]; with the dialog of the [flow] a tap started ([onRegister], [onConfirm], [onClose]).
- * Once the flow is [RegisterFlowState.Ready], dai's Mobile page opens with the base URL copied.
+ * The home-screen "Pair with bigt.ai" card for [serverConfig], [tunnelStatus] and [serverStatus], followed by its
+ * spacing, or nothing once [dismissed]; with the dialog of the [flow] a tap started ([onRegister], [onConfirm],
+ * [onClose]). Once the flow is [RegisterFlowState.Ready], bigt.ai's Mobile page opens and pairs the phone
+ * automatically with the active [pairingCode] (issued by [ensurePairingCode] when none is active).
  */
 @Composable
 fun RegisterWithSection(
@@ -48,6 +49,8 @@ fun RegisterWithSection(
     serverStatus: ServerStatus,
     dismissed: Boolean,
     flow: RegisterFlowState?,
+    pairingCode: String?,
+    ensurePairingCode: () -> String?,
     onDismiss: () -> Unit,
     onRegister: (RegisterTarget) -> Unit,
     onConfirm: () -> Unit,
@@ -66,7 +69,15 @@ fun RegisterWithSection(
         LaunchedEffect(flow) {
             // Closed only once the page opened: an effect cancelled before (a configuration change) runs again, and
             // nothing suspends after the page opens, so it never opens twice
-            registerWith(context, clipboard, flow.target, flow.mcpUrl) {
+            val code = if (flow.target == RegisterTarget.DAI) ensurePairingCode() ?: pairingCode else pairingCode
+            registerWith(
+                context,
+                clipboard,
+                flow.target,
+                flow.mcpUrl,
+                pairingCode = code,
+                deviceName = { phoneName(context) },
+            ) {
                 RegisterLinks.connectorName(serverConfig.deviceSlug, phoneName(context))
             }
             onClose()
@@ -76,9 +87,9 @@ fun RegisterWithSection(
 }
 
 /**
- * The home-screen "Pair with dai" card: without a tunnel only a message that one is needed, else the dai button, and
- * a hint when the tunnel has no working URL. A button tapped before the URL can be registered asks to get there
- * ([RegisterFlow]).
+ * The home-screen "Pair with bigt.ai" card: without a tunnel only a message that one is needed, else the bigt.ai
+ * button, and a hint when the tunnel has no working URL. A button tapped before the URL can be registered asks to get
+ * there ([RegisterFlow]).
  */
 @Composable
 fun RegisterWithCard(
@@ -96,7 +107,7 @@ fun RegisterWithCard(
         if (state is RegisterCardState.TunnelEnabled) {
             listOf(RegisterTarget.DAI).forEach { target ->
                 val label = stringResource(target.labelRes)
-                // Spoken with its context ("Pair with dai"), not only the service name.
+                // Spoken with its context ("Pair with bigt.ai"), not only the service name.
                 val description = stringResource(target.descriptionRes, label)
                 TextButton(
                     onClick = { onRegister(target) },
@@ -122,20 +133,31 @@ private fun registerCardBody(state: RegisterCardState): String? =
 
 /**
  * Sends the user to [target]'s add-connector form for [mcpUrl] ([RegisterLinks.link]); Claude's opens filled in, named
- * [connectorName]. [mcpUrl] is copied first, ready to paste, and a message says so, and where to paste it in ChatGPT's
+ * [connectorName], and bigt.ai's opens with the base URL, [deviceName] and [pairingCode] so the phone pairs
+ * automatically. [mcpUrl] is copied first, ready to paste, and a message says so, and where to paste it in ChatGPT's
  * and Gemini's forms, which cannot be filled in. The link opens in the default browser, because the services' own apps
- * cannot add a connector; with no default browser set, Android picks the app. The system lookups, [connectorName]
- * included, run off the main thread.
+ * cannot add a connector; with no default browser set, Android picks the app. The system lookups, [connectorName] and
+ * [deviceName] included, run off the main thread.
  */
 internal suspend fun registerWith(
     context: Context,
     clipboard: Clipboard,
     target: RegisterTarget,
     mcpUrl: String,
+    pairingCode: String? = null,
+    deviceName: () -> String = { "" },
     connectorName: () -> String,
 ) {
     val (link, browser) =
-        withContext(Dispatchers.IO) { RegisterLinks.link(target, mcpUrl, connectorName) to defaultBrowser(context) }
+        withContext(Dispatchers.IO) {
+            val targetUrl =
+                if (target == RegisterTarget.DAI) {
+                    RegisterLinks.bigtAiPairUrl(mcpUrl, pairingCode, deviceName())
+                } else {
+                    RegisterLinks.link(target, mcpUrl, connectorName)
+                }
+            targetUrl to defaultBrowser(context)
+        }
     val label = context.getString(R.string.register_clip_label)
     clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(label, RegisterLinks.clipValue(target, mcpUrl))))
     val opened =

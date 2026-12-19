@@ -704,9 +704,9 @@
     <string name="privacy_card_title">వ్యక్తిగత డేటాపై ఆందోళనా?</string>
     <string name="privacy_card_action">గోప్యతా మోడ్ సెటప్ చేయి</string>
     <string name="privacy_card_dismiss">విస్మరించు</string>
-    <string name="register_dai_card_title">daiతో పెయిర్ చేయండి</string>
-    <string name="register_dai_card_no_tunnel">ముందుగా టన్నెల్ ప్రారంభించండి. dai దాని పబ్లిక్ URL ద్వారా ఈ పరికరానికి చేరుకుంటుంది.</string>
-    <string name="register_dai_steps">URL కాపీ అయింది. దాన్ని daiలో Base URLగా పేస్ట్ చేసి, సర్వర్ స్క్రీన్‌లో చూపబడిన పెయిరింగ్ కోడ్‌ను నమోదు చేయండి.</string>
+    <string name="register_dai_card_title">bigt.aiతో పెయిర్ చేయండి</string>
+    <string name="register_dai_card_no_tunnel">ముందుగా టన్నెల్ ప్రారంభించండి. bigt.ai దాని పబ్లిక్ URL ద్వారా ఈ పరికరానికి చేరుకుంటుంది.</string>
+    <string name="register_dai_steps">bigt.ai తెరవబడింది — ఈ ఫోన్ స్వయంచాలకంగా పేర్ అవుతుంది.</string>
     <string name="register_dai_button_description">%1$sతో పెయిర్ చేయండి</string>
     <string name="register_dai_ask_start">పెయిర్ చేయడానికి సర్వర్ నడుస్తుండాలి. ప్రారంభించాలా?</string>
     <string name="register_card_title">ఇందులో నమోదు</string>
@@ -1016,7 +1016,7 @@
     <string name="log_paired_device_revoked">పెయిర్ చేసిన పరికరం ఉపసంహరించబడింది: %1$s</string>
     <string name="log_all_paired_devices_revoked">పెయిర్ చేసిన అన్ని పరికరాలు ఉపసంహరించబడ్డాయి</string>
     <string name="pairing_code_title">కోడ్‌తో పెయిర్ చేయండి</string>
-    <string name="pairing_code_desc">పెయిర్ చేయడానికి ఈ కోడ్‌ను క్లయింట్‌లో నమోదు చేయండి (wallet యొక్క Device స్క్రీన్, లేదా dai Mobile పేజీ) — కాపీ చేయడానికి టోకెన్ లేదు.</string>
+    <string name="pairing_code_desc">పెయిర్ చేయడానికి ఈ కోడ్‌ను క్లయింట్‌లో నమోదు చేయండి (wallet యొక్క Device స్క్రీన్, లేదా bigt.ai Mobile పేజీ) — కాపీ చేయడానికి టోకెన్ లేదు.</string>
     <string name="pairing_code_expires">%1$sలో గడువు ముగుస్తుంది</string>
     <string name="pairing_code_copy">కోడ్‌ను కాపీ చేయి</string>
     <string name="pairing_code_refresh">కొత్త కోడ్</string>

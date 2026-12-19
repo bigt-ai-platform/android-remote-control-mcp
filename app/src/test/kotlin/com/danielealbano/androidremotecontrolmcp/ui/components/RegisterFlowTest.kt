@@ -59,7 +59,7 @@ class RegisterFlowTest {
     }
 
     @Test
-    @DisplayName("dai pairs without OAuth, asking only to start a stopped server")
+    @DisplayName("bigt.ai pairs without OAuth, asking only to start a stopped server")
     fun daiIgnoresOauth() {
         val noOauth = tunnelOn.copy(oauthEnabled = false)
         val stoppedSnapshot = RegisterSnapshot(noOauth, connected, stopped.first())

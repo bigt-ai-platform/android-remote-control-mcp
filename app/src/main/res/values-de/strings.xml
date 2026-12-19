@@ -704,9 +704,9 @@
     <string name="privacy_card_title">Sorge um persönliche Daten?</string>
     <string name="privacy_card_action">Datenschutzmodus einrichten</string>
     <string name="privacy_card_dismiss">Schließen</string>
-    <string name="register_dai_card_title">Mit dai koppeln</string>
-    <string name="register_dai_card_no_tunnel">Aktiviere zuerst einen Tunnel. dai erreicht dieses Gerät über seine öffentliche URL.</string>
-    <string name="register_dai_steps">URL kopiert. Füge sie in dai als Basis-URL ein und gib dann den auf dem Server-Bildschirm angezeigten Kopplungscode ein.</string>
+    <string name="register_dai_card_title">Mit bigt.ai koppeln</string>
+    <string name="register_dai_card_no_tunnel">Aktiviere zuerst einen Tunnel. bigt.ai erreicht dieses Gerät über seine öffentliche URL.</string>
+    <string name="register_dai_steps">bigt.ai geöffnet – dieses Telefon wird automatisch gekoppelt.</string>
     <string name="register_dai_button_description">Mit %1$s koppeln</string>
     <string name="register_dai_ask_start">Der Server muss zum Koppeln laufen. Jetzt starten?</string>
     <string name="register_card_title">Registrieren bei</string>
@@ -1016,7 +1016,7 @@
     <string name="log_paired_device_revoked">Gekoppeltes Gerät widerrufen: %1$s</string>
     <string name="log_all_paired_devices_revoked">Alle gekoppelten Geräte widerrufen</string>
     <string name="pairing_code_title">Mit einem Code koppeln</string>
-    <string name="pairing_code_desc">Geben Sie diesen Code im Client ein (Wallet-Gerätebildschirm oder dai-Mobile-Seite), um zu koppeln — kein Token zum Kopieren.</string>
+    <string name="pairing_code_desc">Geben Sie diesen Code im Client ein (Wallet-Gerätebildschirm oder bigt.ai-Mobile-Seite), um zu koppeln — kein Token zum Kopieren.</string>
     <string name="pairing_code_expires">Läuft ab %1$s</string>
     <string name="pairing_code_copy">Code kopieren</string>
     <string name="pairing_code_refresh">Neuer Code</string>

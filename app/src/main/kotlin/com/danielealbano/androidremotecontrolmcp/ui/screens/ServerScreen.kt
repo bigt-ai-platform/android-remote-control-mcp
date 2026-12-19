@@ -217,6 +217,8 @@ fun ServerScreen(
                 serverStatus = serverStatus,
                 dismissed = registerCardDismissed,
                 flow = registerFlow,
+                pairingCode = pairingCode?.code,
+                ensurePairingCode = pairingViewModel::ensureCode,
                 onDismiss = viewModel::dismissRegisterCard,
                 onRegister = registerViewModel::register,
                 onConfirm = registerViewModel::confirm,

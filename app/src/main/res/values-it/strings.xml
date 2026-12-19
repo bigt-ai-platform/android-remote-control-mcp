@@ -708,9 +708,9 @@
     <string name="privacy_card_title">Temi per i dati personali?</string>
     <string name="privacy_card_action">Configura Modalità privacy</string>
     <string name="privacy_card_dismiss">Ignora</string>
-    <string name="register_dai_card_title">Associa a dai</string>
-    <string name="register_dai_card_no_tunnel">Attiva prima un tunnel. dai raggiunge questo dispositivo tramite il suo URL pubblico.</string>
-    <string name="register_dai_steps">URL copiato. Incollalo come URL di base in dai, poi inserisci il codice di associazione mostrato nella schermata Server.</string>
+    <string name="register_dai_card_title">Associa a bigt.ai</string>
+    <string name="register_dai_card_no_tunnel">Attiva prima un tunnel. bigt.ai raggiunge questo dispositivo tramite il suo URL pubblico.</string>
+    <string name="register_dai_steps">bigt.ai è aperto: questo telefono verrà associato automaticamente.</string>
     <string name="register_dai_button_description">Associa a %1$s</string>
     <string name="register_dai_ask_start">Il server deve essere in esecuzione per associare. Avviarlo?</string>
     <string name="register_card_title">Registra con</string>
@@ -1028,7 +1028,7 @@
     <string name="log_paired_device_revoked">Dispositivo associato revocato: %1$s</string>
     <string name="log_all_paired_devices_revoked">Tutti i dispositivi associati revocati</string>
     <string name="pairing_code_title">Associa con un codice</string>
-    <string name="pairing_code_desc">Inserisci questo codice nel client (schermata Dispositivo di wallet, o pagina dai Mobile) per associare — nessun token da copiare.</string>
+    <string name="pairing_code_desc">Inserisci questo codice nel client (schermata Dispositivo di wallet, o pagina bigt.ai Mobile) per associare — nessun token da copiare.</string>
     <string name="pairing_code_expires">Scade %1$s</string>
     <string name="pairing_code_copy">Copia codice</string>
     <string name="pairing_code_refresh">Nuovo codice</string>

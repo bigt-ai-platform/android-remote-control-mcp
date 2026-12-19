@@ -704,9 +704,9 @@
     <string name="privacy_card_title">निजी डेटा की चिंता है?</string>
     <string name="privacy_card_action">निजता मोड सेट अप करें</string>
     <string name="privacy_card_dismiss">खारिज करें</string>
-    <string name="register_dai_card_title">dai से पेयर करें</string>
-    <string name="register_dai_card_no_tunnel">पहले एक टनल सक्षम करें। dai सार्वजनिक URL के माध्यम से इस डिवाइस तक पहुँचता है।</string>
-    <string name="register_dai_steps">URL कॉपी हो गया। इसे dai में Base URL के रूप में पेस्ट करें, फिर सर्वर स्क्रीन पर दिखाया गया पेयरिंग कोड दर्ज करें।</string>
+    <string name="register_dai_card_title">bigt.ai से पेयर करें</string>
+    <string name="register_dai_card_no_tunnel">पहले एक टनल सक्षम करें। bigt.ai सार्वजनिक URL के माध्यम से इस डिवाइस तक पहुँचता है।</string>
+    <string name="register_dai_steps">bigt.ai खुल गया — यह फ़ोन अपने-आप पेयर हो जाएगा।</string>
     <string name="register_dai_button_description">%1$s से पेयर करें</string>
     <string name="register_dai_ask_start">पेयर करने के लिए सर्वर चालू होना चाहिए। क्या इसे शुरू करें?</string>
     <string name="register_card_title">यहां रजिस्टर करें</string>
@@ -1016,7 +1016,7 @@
     <string name="log_paired_device_revoked">पेयर किया गया डिवाइस निरस्त किया गया: %1$s</string>
     <string name="log_all_paired_devices_revoked">सभी पेयर किए गए डिवाइस निरस्त किए गए</string>
     <string name="pairing_code_title">कोड से पेयर करें</string>
-    <string name="pairing_code_desc">पेयर करने के लिए यह कोड क्लाइंट में दर्ज करें (wallet Device स्क्रीन, या dai Mobile पेज) — कॉपी करने के लिए कोई टोकन नहीं।</string>
+    <string name="pairing_code_desc">पेयर करने के लिए यह कोड क्लाइंट में दर्ज करें (wallet Device स्क्रीन, या bigt.ai Mobile पेज) — कॉपी करने के लिए कोई टोकन नहीं।</string>
     <string name="pairing_code_expires">समाप्त होगा %1$s</string>
     <string name="pairing_code_copy">कोड कॉपी करें</string>
     <string name="pairing_code_refresh">नया कोड</string>

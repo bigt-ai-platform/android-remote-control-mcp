@@ -87,10 +87,10 @@ sealed interface TunnelUrl {
     }
 }
 
-/** The links, names and state of the "Register with" card. */
+/** The links, names and state of the "Pair with bigt.ai" / "Register with" card. */
 object RegisterLinks {
-    /** dai's Mobile page, which pairs with this app by spending the pairing code shown on the Server screen. */
-    const val DAI_MOBILE_URL = "https://bigt.ai/#mobile"
+    /** bigt.ai's Mobile page, which pairs with this app by spending the pairing code shown on the Server screen. */
+    const val BIGT_MOBILE_URL = "https://bigt.ai/#mobile"
 
     /** ChatGPT's plugins page, where "+" then "Add custom MCP server" adds one (no link fills the form in). */
     const val CHATGPT_URL = "https://chatgpt.com/plugins"
@@ -113,13 +113,28 @@ object RegisterLinks {
         connectorName: () -> String,
     ): String =
         when (target) {
-            RegisterTarget.DAI -> DAI_MOBILE_URL
+            RegisterTarget.DAI -> BIGT_MOBILE_URL
             RegisterTarget.CLAUDE -> claudeUrl(connectorName(), mcpUrl)
             RegisterTarget.CHATGPT -> CHATGPT_URL
             RegisterTarget.GEMINI -> GEMINI_URL
         }
 
-    /** The text copied before the page opens: dai wants the base URL, as it appends `/mcp` itself. */
+    /**
+     * bigt.ai's Mobile page opened with the tunnel base URL, active pairing code and phone name in the fragment.
+     * The page consumes the fragment and creates the phone's mobile MCP pairing automatically.
+     */
+    fun bigtAiPairUrl(
+        mcpUrl: String,
+        pairingCode: String?,
+        deviceName: String,
+    ): String {
+        val parts = mutableListOf("base=${encode(mcpUrl.removeSuffix("/mcp"))}")
+        pairingCode?.trim()?.takeIf { it.isNotEmpty() }?.let { parts += "code=${encode(it)}" }
+        deviceName.trim().takeIf { it.isNotEmpty() }?.let { parts += "name=${encode(it)}" }
+        return "$BIGT_MOBILE_URL?${parts.joinToString("&")}"
+    }
+
+    /** The text copied before the page opens: bigt.ai wants the base URL, as it appends `/mcp` itself. */
     fun clipValue(
         target: RegisterTarget,
         mcpUrl: String,

@@ -704,9 +704,9 @@
     <string name="privacy_card_title">वैयक्तिक डेटाची काळजी वाटते?</string>
     <string name="privacy_card_action">गोपनीयता मोड सेट करा</string>
     <string name="privacy_card_dismiss">डिसमिस करा</string>
-    <string name="register_dai_card_title">dai सोबत पेअर करा</string>
-    <string name="register_dai_card_no_tunnel">आधी टनेल सक्षम करा. dai सार्वजनिक URL द्वारे या डिव्हाइसपर्यंत पोहोचते.</string>
-    <string name="register_dai_steps">URL कॉपी झाला. तो dai मध्ये Base URL म्हणून पेस्ट करा, नंतर सर्व्हर स्क्रीनवर दिसणारा पेअरिंग कोड टाका.</string>
+    <string name="register_dai_card_title">bigt.ai सोबत पेअर करा</string>
+    <string name="register_dai_card_no_tunnel">आधी टनेल सक्षम करा. bigt.ai सार्वजनिक URL द्वारे या डिव्हाइसपर्यंत पोहोचते.</string>
+    <string name="register_dai_steps">bigt.ai उघडले — हा फोन आपोआप पेअर होईल.</string>
     <string name="register_dai_button_description">%1$s सोबत पेअर करा</string>
     <string name="register_dai_ask_start">पेअर करण्यासाठी सर्व्हर सुरू असणे आवश्यक आहे. सुरू करायचा का?</string>
     <string name="register_card_title">यावर नोंदणी करा</string>
@@ -1016,7 +1016,7 @@
     <string name="log_paired_device_revoked">पेअर केलेले डिव्हाइस रद्द केले: %1$s</string>
     <string name="log_all_paired_devices_revoked">सर्व पेअर केलेले डिव्हाइस रद्द केले</string>
     <string name="pairing_code_title">कोडने पेअर करा</string>
-    <string name="pairing_code_desc">पेअर करण्यासाठी हा कोड क्लायंटमध्ये टाका (wallet ची Device स्क्रीन, किंवा dai Mobile पृष्ठ) — कॉपी करण्यासाठी कोणतेही टोकन नाही.</string>
+    <string name="pairing_code_desc">पेअर करण्यासाठी हा कोड क्लायंटमध्ये टाका (wallet ची Device स्क्रीन, किंवा bigt.ai Mobile पृष्ठ) — कॉपी करण्यासाठी कोणतेही टोकन नाही.</string>
     <string name="pairing_code_expires">%1$s रोजी मुदत संपेल</string>
     <string name="pairing_code_copy">कोड कॉपी करा</string>
     <string name="pairing_code_refresh">नवीन कोड</string>

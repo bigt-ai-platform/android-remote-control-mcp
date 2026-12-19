@@ -708,9 +708,9 @@
     <string name="privacy_card_title">Preocupa-se com os dados pessoais?</string>
     <string name="privacy_card_action">Configurar Modo de privacidade</string>
     <string name="privacy_card_dismiss">Ignorar</string>
-    <string name="register_dai_card_title">Emparelhar com dai</string>
-    <string name="register_dai_card_no_tunnel">Ative primeiro um túnel. O dai chega a este dispositivo através do seu URL público.</string>
-    <string name="register_dai_steps">URL copiado. Cole-o como URL base no dai e, em seguida, introduza o código de emparelhamento apresentado no ecrã Servidor.</string>
+    <string name="register_dai_card_title">Emparelhar com bigt.ai</string>
+    <string name="register_dai_card_no_tunnel">Ative primeiro um túnel. O bigt.ai chega a este dispositivo através do seu URL público.</string>
+    <string name="register_dai_steps">O bigt.ai foi aberto — este telemóvel será emparelhado automaticamente.</string>
     <string name="register_dai_button_description">Emparelhar com %1$s</string>
     <string name="register_dai_ask_start">O servidor tem de estar em execução para emparelhar. Iniciar?</string>
     <string name="register_card_title">Registar em</string>
@@ -1028,7 +1028,7 @@
     <string name="log_paired_device_revoked">Dispositivo emparelhado revogado: %1$s</string>
     <string name="log_all_paired_devices_revoked">Todos os dispositivos emparelhados foram revogados</string>
     <string name="pairing_code_title">Emparelhar com um código</string>
-    <string name="pairing_code_desc">Introduza este código no cliente (ecrã Dispositivo da wallet, ou página dai Mobile) para emparelhar — sem token para copiar.</string>
+    <string name="pairing_code_desc">Introduza este código no cliente (ecrã Dispositivo da wallet, ou página bigt.ai Mobile) para emparelhar — sem token para copiar.</string>
     <string name="pairing_code_expires">Expira em %1$s</string>
     <string name="pairing_code_copy">Copiar código</string>
     <string name="pairing_code_refresh">Novo código</string>

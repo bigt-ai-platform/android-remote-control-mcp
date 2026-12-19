@@ -700,9 +700,9 @@
     <string name="privacy_card_title">Risau tentang data peribadi?</string>
     <string name="privacy_card_action">Sediakan Mod Privasi</string>
     <string name="privacy_card_dismiss">Ketepikan</string>
-    <string name="register_dai_card_title">Pasangkan dengan dai</string>
-    <string name="register_dai_card_no_tunnel">Dayakan terowong dahulu. dai mencapai peranti ini melalui URL awamnya.</string>
-    <string name="register_dai_steps">URL disalin. Tampalkan sebagai URL asas dalam dai, kemudian masukkan kod pemasangan yang dipaparkan pada skrin Pelayan.</string>
+    <string name="register_dai_card_title">Pasangkan dengan bigt.ai</string>
+    <string name="register_dai_card_no_tunnel">Dayakan terowong dahulu. bigt.ai mencapai peranti ini melalui URL awamnya.</string>
+    <string name="register_dai_steps">bigt.ai dibuka — telefon ini akan dipasangkan secara automatik.</string>
     <string name="register_dai_button_description">Pasangkan dengan %1$s</string>
     <string name="register_dai_ask_start">Pelayan mesti berjalan untuk memasangkan. Mulakan sekarang?</string>
     <string name="register_card_title">Daftar dengan</string>
@@ -1004,7 +1004,7 @@
     <string name="log_paired_device_revoked">Peranti berpasangan dibatalkan: %1$s</string>
     <string name="log_all_paired_devices_revoked">Semua peranti berpasangan dibatalkan</string>
     <string name="pairing_code_title">Pasangkan dengan kod</string>
-    <string name="pairing_code_desc">Masukkan kod ini dalam klien (skrin Peranti wallet, atau halaman dai Mobile) untuk memasangkan — tiada token untuk disalin.</string>
+    <string name="pairing_code_desc">Masukkan kod ini dalam klien (skrin Peranti wallet, atau halaman bigt.ai Mobile) untuk memasangkan — tiada token untuk disalin.</string>
     <string name="pairing_code_expires">Tamat tempoh %1$s</string>
     <string name="pairing_code_copy">Salin kod</string>
     <string name="pairing_code_refresh">Kod baharu</string>

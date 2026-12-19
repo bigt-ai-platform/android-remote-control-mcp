@@ -99,17 +99,25 @@ class RegisterWithTest {
         }
 
     @Test
-    @DisplayName("dai: the base URL is copied, its Mobile page opens and the dai steps show")
-    fun daiCopiesBaseUrlAndOpensMobile() =
+    @DisplayName("bigt.ai: the base URL is copied, its Mobile page opens with the pairing link and the steps show")
+    fun bigtAiCopiesBaseUrlAndOpensPairingLink() =
         runTest {
-            registerWith(context, clipboard, RegisterTarget.DAI, "$MCP_URL/mcp") { error("dai needs no name") }
+            registerWith(
+                context,
+                clipboard,
+                RegisterTarget.DAI,
+                "$MCP_URL/mcp",
+                pairingCode = "ABCD-EFGH",
+                deviceName = { "realme Note 70T" },
+            ) { error("bigt.ai needs no connector name") }
 
             verify { ClipData.newPlainText("MCP server URL", MCP_URL) }
             coVerifyOrder {
                 clipboard.setClipEntry(any())
                 context.startActivity(any())
             }
-            verify { Uri.parse(RegisterLinks.DAI_MOBILE_URL) }
+            verify { Uri.parse(RegisterLinks.bigtAiPairUrl("$MCP_URL/mcp", "ABCD-EFGH", "realme Note 70T")) }
+            verify { anyConstructed<Intent>().setPackage("com.android.chrome") }
             verify { Toast.makeText(context, R.string.register_dai_steps, Toast.LENGTH_LONG) }
             verify { toast.show() }
         }

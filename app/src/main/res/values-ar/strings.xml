@@ -636,7 +636,7 @@
     <string name="log_paired_device_revoked">تم إبطال الجهاز المقترن: %1$s</string>
     <string name="log_all_paired_devices_revoked">تم إبطال جميع الأجهزة المقترنة</string>
     <string name="pairing_code_title">الاقتران برمز</string>
-    <string name="pairing_code_desc">أدخل هذا الرمز في العميل (شاشة الجهاز في wallet، أو صفحة dai Mobile) للاقتران — دون نسخ أي رمز.</string>
+    <string name="pairing_code_desc">أدخل هذا الرمز في العميل (شاشة الجهاز في wallet، أو صفحة bigt.ai Mobile) للاقتران — دون نسخ أي رمز.</string>
     <string name="pairing_code_expires">ينتهي %1$s</string>
     <string name="pairing_code_copy">نسخ الرمز</string>
     <string name="pairing_code_refresh">رمز جديد</string>
@@ -740,9 +740,9 @@
     <string name="privacy_card_title">هل تقلق بشأن بياناتك الشخصية؟</string>
     <string name="privacy_card_action">إعداد وضع الخصوصية</string>
     <string name="privacy_card_dismiss">تجاهل</string>
-    <string name="register_dai_card_title">الاقتران بـ dai</string>
-    <string name="register_dai_card_no_tunnel">فعّل نفقًا أولاً. يصل dai إلى هذا الجهاز عبر عنوان URL العام.</string>
-    <string name="register_dai_steps">تم نسخ عنوان URL. الصقه كعنوان Base URL في dai، ثم أدخل رمز الاقتران الظاهر في شاشة الخادم.</string>
+    <string name="register_dai_card_title">الاقتران بـ bigt.ai</string>
+    <string name="register_dai_card_no_tunnel">فعّل نفقًا أولاً. يصل bigt.ai إلى هذا الجهاز عبر عنوان URL العام.</string>
+    <string name="register_dai_steps">تم فتح bigt.ai — سيتم اقتران هذا الهاتف تلقائيًا.</string>
     <string name="register_dai_button_description">الاقتران مع %1$s</string>
     <string name="register_dai_ask_start">يجب أن يكون الخادم قيد التشغيل للاقتران. هل تريد تشغيله؟</string>
     <string name="register_card_title">سجل مع</string>

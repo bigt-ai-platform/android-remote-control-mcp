@@ -621,7 +621,7 @@
     <string name="log_paired_device_revoked">Perangkat yang dipasangkan dicabut: %1$s</string>
     <string name="log_all_paired_devices_revoked">Semua perangkat yang dipasangkan dicabut</string>
     <string name="pairing_code_title">Pasangkan dengan kode</string>
-    <string name="pairing_code_desc">Masukkan kode ini di klien (layar Device wallet, atau halaman dai Mobile) untuk memasangkan — tidak perlu menyalin token.</string>
+    <string name="pairing_code_desc">Masukkan kode ini di klien (layar Device wallet, atau halaman bigt.ai Mobile) untuk memasangkan — tidak perlu menyalin token.</string>
     <string name="pairing_code_expires">Kedaluwarsa %1$s</string>
     <string name="pairing_code_copy">Salin kode</string>
     <string name="pairing_code_refresh">Kode baru</string>
@@ -720,9 +720,9 @@
     <string name="privacy_card_title">Khawatir tentang data pribadi?</string>
     <string name="privacy_card_action">Siapkan Mode Privasi</string>
     <string name="privacy_card_dismiss">Tutup</string>
-    <string name="register_dai_card_title">Pasangkan dengan dai</string>
-    <string name="register_dai_card_no_tunnel">Aktifkan tunnel terlebih dahulu. dai mencapai perangkat ini melalui URL publiknya.</string>
-    <string name="register_dai_steps">URL disalin. Tempelkan sebagai URL basis di dai, lalu masukkan kode pemasangan yang ditampilkan di layar Server.</string>
+    <string name="register_dai_card_title">Pasangkan dengan bigt.ai</string>
+    <string name="register_dai_card_no_tunnel">Aktifkan tunnel terlebih dahulu. bigt.ai mencapai perangkat ini melalui URL publiknya.</string>
+    <string name="register_dai_steps">bigt.ai dibuka — ponsel ini akan dipasangkan secara otomatis.</string>
     <string name="register_dai_button_description">Pasangkan dengan %1$s</string>
     <string name="register_dai_ask_start">Server harus berjalan untuk memasangkan. Mulai sekarang?</string>
     <string name="register_card_title">Daftar dengan</string>

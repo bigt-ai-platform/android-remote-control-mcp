@@ -1313,7 +1313,7 @@
     <string name="log_paired_device_revoked">Paired device revoked: %1$s</string>
     <string name="log_all_paired_devices_revoked">All paired devices revoked</string>
     <string name="pairing_code_title">Pair with a code</string>
-    <string name="pairing_code_desc">Enter this code in the client (wallet Device screen, or dai Mobile page) to pair — no token to copy.</string>
+    <string name="pairing_code_desc">Enter this code in the client (wallet Device screen, or bigt.ai Mobile page) to pair — no token to copy.</string>
     <string name="pairing_code_expires">Expires %1$s</string>
     <string name="pairing_code_copy">Copy code</string>
     <string name="pairing_code_refresh">New code</string>
@@ -1506,10 +1506,10 @@
 
     <!-- Server tab: the "Register with" card, with one button per AI service (Claude, ChatGPT.com, Gemini) that adds this phone to that service, and the dialogs those buttons open -->
     <!-- Title of the card, followed by the buttons Claude, ChatGPT.com and Gemini -->
-    <string name="register_target_dai" translatable="false">dai</string>
-    <string name="register_dai_card_title">Pair with dai</string>
-    <string name="register_dai_card_no_tunnel">Enable a tunnel first. dai reaches this device through its public URL.</string>
-    <string name="register_dai_steps">URL copied. Paste it as Base URL in dai, then enter the pairing code shown on the Server screen.</string>
+    <string name="register_target_dai" translatable="false">bigt.ai</string>
+    <string name="register_dai_card_title">Pair with bigt.ai</string>
+    <string name="register_dai_card_no_tunnel">Enable a tunnel first. bigt.ai reaches this device through its public URL.</string>
+    <string name="register_dai_steps">Opened bigt.ai — this phone pairs automatically.</string>
     <string name="register_dai_button_description">Pair with %1$s</string>
     <string name="register_dai_ask_start">The server must be running to pair. Start it?</string>
     <string name="register_card_title">Register with</string>

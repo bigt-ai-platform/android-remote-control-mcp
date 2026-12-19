@@ -704,9 +704,9 @@
     <string name="privacy_card_title">ব্যক্তিগত ডেটা নিয়ে চিন্তিত?</string>
     <string name="privacy_card_action">গোপনীয়তা মোড সেট আপ করুন</string>
     <string name="privacy_card_dismiss">খারিজ করুন</string>
-    <string name="register_dai_card_title">dai-এর সাথে পেয়ার করুন</string>
-    <string name="register_dai_card_no_tunnel">প্রথমে একটি টানেল চালু করুন। dai পাবলিক URL-এর মাধ্যমে এই ডিভাইসে পৌঁছায়।</string>
-    <string name="register_dai_steps">URL কপি হয়েছে। এটি dai-তে Base URL হিসেবে পেস্ট করুন, তারপর সার্ভার স্ক্রিনে দেখানো পেয়ারিং কোড লিখুন।</string>
+    <string name="register_dai_card_title">bigt.ai-এর সাথে পেয়ার করুন</string>
+    <string name="register_dai_card_no_tunnel">প্রথমে একটি টানেল চালু করুন। bigt.ai পাবলিক URL-এর মাধ্যমে এই ডিভাইসে পৌঁছায়।</string>
+    <string name="register_dai_steps">bigt.ai খোলা হয়েছে — এই ফোনটি স্বয়ংক্রিয়ভাবে পেয়ার হবে।</string>
     <string name="register_dai_button_description">%1$s-এর সাথে পেয়ার করুন</string>
     <string name="register_dai_ask_start">পেয়ার করতে সার্ভার চালু থাকতে হবে। চালু করবেন?</string>
     <string name="register_card_title">রেজিস্টার করুন</string>
@@ -1016,7 +1016,7 @@
     <string name="log_paired_device_revoked">পেয়ার করা ডিভাইস প্রত্যাহার করা হয়েছে: %1$s</string>
     <string name="log_all_paired_devices_revoked">সব পেয়ার করা ডিভাইস প্রত্যাহার করা হয়েছে</string>
     <string name="pairing_code_title">কোড দিয়ে পেয়ার করুন</string>
-    <string name="pairing_code_desc">পেয়ার করতে ক্লায়েন্টে এই কোডটি লিখুন (wallet-এর Device স্ক্রিন, বা dai Mobile পেজ) — কপি করার কোনো টোকেন নেই।</string>
+    <string name="pairing_code_desc">পেয়ার করতে ক্লায়েন্টে এই কোডটি লিখুন (wallet-এর Device স্ক্রিন, বা bigt.ai Mobile পেজ) — কপি করার কোনো টোকেন নেই।</string>
     <string name="pairing_code_expires">মেয়াদ শেষ %1$s</string>
     <string name="pairing_code_copy">কোড কপি করুন</string>
     <string name="pairing_code_refresh">নতুন কোড</string>

@@ -42,6 +42,9 @@ class PairingViewModel
             pairingCodeRegistry.issue()
         }
 
+        /** The active code, issuing a fresh one when none is active; used to prefill bigt.ai's pairing link. */
+        fun ensureCode(): String = pairingCodeRegistry.current()?.code ?: pairingCodeRegistry.issue().code
+
         private companion object {
             const val FLOW_TIMEOUT_MS = 5_000L
         }

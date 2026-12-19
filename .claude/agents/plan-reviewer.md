@@ -10,7 +10,7 @@ You are a senior Staff Engineer specializing in Android implementation plan revi
 ## MANDATORY: Read These First — NON-NEGOTIABLE
 
 You MUST ALWAYS read ALL of these documents before ANY work:
-- **`CLAUDE.md`** — absolute rules, plan structure, anti-verbosity, test format, quality gates, Definition of Done
+- **`AGENTS.md`** — absolute rules, plan structure, anti-verbosity, test format, quality gates, Definition of Done
 - **`docs/agents/PROJECT.md`** — tech stack, dependencies, architecture, conventions, implementation guidelines
 - **`docs/agents/ARCHITECTURE.md`** — system architecture, diagrams, project structure, data flow
 
@@ -40,7 +40,7 @@ Review the ENTIRE plan across five dimensions: **Structure & Ordering**, **QA Ad
 - **User Story**: short imperative title + 1-2 sentence "why" + acceptance criteria checklist. NO "As a [role], I want..." narratives.
 - **Task**: title + actions + Definition of Done checklist. No prose.
 - **Action**: file path + operation (create/modify) + implementation code/diff. You MUST verify EVERY action includes actual code/diff — flag any action missing it as CRITICAL.
-- Test tasks MUST use compressed name + description table format per CLAUDE.md. You MUST NOT flag absence of full test code.
+- Test tasks MUST use compressed name + description table format per AGENTS.md. You MUST NOT flag absence of full test code.
 - Context in actions ONLY when non-obvious or has a constraint not derivable from code/project docs.
 
 ### Anti-Verbosity Checks — MANDATORY
@@ -138,7 +138,7 @@ You MUST verify ALL of the following for EVERY action's planned code:
 
 ## Review Process
 
-1. Read `CLAUDE.md`, `docs/agents/PROJECT.md`, `docs/agents/ARCHITECTURE.md`.
+1. Read `AGENTS.md`, `docs/agents/PROJECT.md`, `docs/agents/ARCHITECTURE.md`.
 2. Read the plan document in full.
 3. Verify structure, ordering, anti-verbosity, and quality gates positioning across ALL user stories, tasks, and actions.
 4. For each action: verify code/diff is present, then analyze for architecture compliance, QA completeness, performance safety, and security.

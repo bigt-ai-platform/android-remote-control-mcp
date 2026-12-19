@@ -104,7 +104,7 @@ class WifiEventListener(
         // WifiManager.startScan() is deprecated since API 28 but there is NO non-deprecated
         // replacement for triggering WiFi scans. Android provides no successor API — apps must
         // either use startScan() or rely solely on passive scan results from the system.
-        // This @Suppress is genuinely unavoidable per CLAUDE.md linting suppression rules.
+        // This @Suppress is genuinely unavoidable per AGENTS.md linting suppression rules.
         // Scan-based events are best-effort; connection events are real-time and not deprecated.
         scanJob =
             scope.launch {

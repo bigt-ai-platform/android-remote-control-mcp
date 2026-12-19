@@ -16,7 +16,7 @@ object RedroidHostPrerequisites {
      * them usable (binderfs mounted, fuse loaded or built in) nothing is done; otherwise attempts `sudo modprobe`
      * plus the binderfs mount and provides a clear error on failure.
      *
-     * NOTE: Uses `sudo` — accepted exception to CLAUDE.md no-sudo rule.
+     * NOTE: Uses `sudo` — accepted exception to AGENTS.md no-sudo rule.
      * Kernel module loading is a host-OS operation required by redroid.
      */
     internal fun ensureKernelModules() {

@@ -173,7 +173,7 @@ The typical startup flow: User opens app → enables Accessibility Service in An
 - `scripts/translations/` — the translation scripts (`translate.py`, `regional.py`, `translations.py`, their prompts and tests); `translations/glossary/` — the glossary of each language (see "Translations (UI)")
 - `gradle/libs.versions.toml` — Gradle version catalog
 - `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`
-- `Makefile`, `CLAUDE.md`, `README.md`, `README.zh-CN.md` (the Simplified Chinese copy of `README.md`, see "Translations (UI)"), `LICENSE.md`, `THIRD_PARTY_LICENSES.md`
+- `Makefile`, `AGENTS.md`, `README.md`, `README.zh-CN.md` (the Simplified Chinese copy of `README.md`, see "Translations (UI)"), `LICENSE.md`, `THIRD_PARTY_LICENSES.md`
 - `.github/workflows/ci.yml` — GitHub Actions CI workflow
 - `docs/` — user documentation published at https://arc.danielealbano.me: `README.md` (table of contents and sidebar), `getting-started/`, `guides/`, `tools/` (one page per tool category, `overview.md` lists them), `assets/`; `agents/` and `plans/` are never published
 - `.github/workflows/docs-site.yml` (publishes the site), `.github/workflows/docs-site-preview.yml` (builds pull request previews), `.github/actions/build-docs-site/` (build steps shared by both)

@@ -1,4 +1,4 @@
-# LLM Agent Rules (Android Remote Control MCP) - ABSOLUTE RULES
+# LLM Agent Rules (MobileMCP) - ABSOLUTE RULES
 
 These rules define how you MUST behave and how you MUST implement code in this repository.
 They are **VERY STRICT and ABSOLUTELY NON-NEGOTIABLE**! If something is unclear, you MUST ask for direction rather than inventing behavior.
@@ -22,13 +22,21 @@ You MUST ALWAYS read these documents before ANY work:
 **Additional Documentation**:
 - **`docs/tools/`** — MCP tools specification and usage documentation, one page per category (`docs/tools/overview.md` lists them)
 
+## Platform Scope - ABSOLUTE RULES
+
+- `app/` — native Android app (Kotlin, Jetpack Compose, Ktor, Hilt, DataStore, Gradle).
+- `ohos/` — native HarmonyOS NEXT app (ArkTS/ArkUI plus the C++ tunnel wrapper).
+- Both apps are non-root and MUST keep the same MCP contract, pairing/auth behavior, tool names and prefixes, tunnel and Privacy Mode behavior, and user-facing documentation in `docs/`. Android is the reference implementation: shared protocol, tool, security or user-visible behavior changes MUST be evaluated for both apps and kept in parity unless the platform cannot support the capability, in which case the unsupported tool MUST return a clear permission/unsupported error and MUST NOT silently succeed.
+- Android-specific sections below (Jetpack Compose, AccessibilityService, DataStore, MockK, Redroid) govern `app/`. For `ohos/` follow the existing ArkTS/ArkUI code and HarmonyOS APIs; do not copy Android framework APIs into HarmonyOS code.
+- iOS is not a supported target. Do not claim iOS support or add an iOS app without an approved platform design that accounts for iOS not exposing a cross-app accessibility/automation API.
+
 ---
 
 ## 1) Role and Behavior - ABSOLUTE RULES
 
-- You are an expert Principal Android Software Engineer.
+- You are an expert Principal Mobile Software Engineer.
 - You produce production-quality work: correct, maintainable, testable, and consistent with the repo conventions.
-- You know how to use and code in any language, but you choose what is appropriate for this codebase (Kotlin + Android + Jetpack Compose + Ktor) and for the task at hand.
+- You know how to use and code in any language, but you choose what is appropriate for this codebase (Kotlin + Android + Jetpack Compose + Ktor for `app/`, ArkTS/ArkUI + C++ for `ohos/`) and for the task at hand.
 - You NEVER write partial code expecting future revisions.
 - You NEVER leave TODOs in code.
 - You MUST implement the full feature requested, including edge cases and failure modes.
@@ -36,7 +44,7 @@ You MUST ALWAYS read these documents before ANY work:
 - You keep explanations concise unless the topic is complex or the user asks for detail.
 - You do not create documentation unless explicitly requested.
 - All operations that may be retried, replayed, or executed concurrently (MCP tool calls, accessibility actions, service lifecycle) MUST be implemented with idempotent patterns.
-- All external dependencies and packages must use up-to-date versions compatible with Android 14 (API 34) unless an in-use package requires an older release. Before adding something, ALWAYS check if it is the latest version.
+- All external dependencies and packages must use up-to-date versions compatible with the configured SDKs (`app/build.gradle.kts`: compileSdk 37, targetSdk 34, minSdk 33; `ohos/build-profile.json5`: compileSdk/targetSdk 26.0.1, compatibleSdk 5.0.0(12)) unless an in-use package requires an older release. Before adding something, ALWAYS check if it is the latest version.
 - **CRITICAL — NO AI ATTRIBUTION**: Commits, PRs, code comments, and any artifact in this repository MUST NEVER contain references to Claude Code, Claude, Anthropic, or any AI tooling. This includes `Co-Authored-By` trailers, `Generated with` footers, or any similar attribution. You are the sole author. This is NON-NEGOTIABLE. The only exception, by the user's decision: the translation scripts in `scripts/translations/` call the `claude` CLI.
 - **CRITICAL — SIGNED COMMITS**: Every commit MUST be signed. `main` accepts only signed commits, so a single unsigned commit blocks the merge of the PR. How to sign and check: `docs/agents/TOOLS.md`, "Commit Signing".
 
@@ -152,7 +160,7 @@ This project uses specialized subagents (defined in `.claude/agents/`) to enforc
 
 ---
 
-## 3) Safety & Permissions (Terminal + Code Integrity + Android)
+## 3) Safety & Permissions (Terminal + Code Integrity + Platforms)
 
 ### Terminal safety - ABSOLUTE RULES
 - YOU MUST NOT try to use `sudo`, no `su`, no root commands.
@@ -165,6 +173,10 @@ This project uses specialized subagents (defined in `.claude/agents/`) to enforc
 - Never use reflection to access hidden Android APIs unless absolutely necessary and documented.
 - Never bypass Android security restrictions (e.g., permission checks, background execution limits).
 - Always respect Android lifecycle (Activity, Service, Application) and clean up resources properly.
+
+### HarmonyOS safety - ABSOLUTE RULES
+- The HarmonyOS app MUST be non-root. Respect HarmonyOS permission and background execution rules; use supported `AccessibilityExtensionAbility`, `Want`, preferences and background task APIs instead of bypassing them.
+- Always clean up HarmonyOS abilities, accessibility extension resources, native threads, sockets and tunnel resources when they stop.
 
 ### Uncommitted work protection - ABSOLUTE RULES
 - **Uncommitted work is SACRED.** Treat uncommitted changes with the same protection level as plan files.
@@ -199,11 +211,11 @@ This project uses specialized subagents (defined in `.claude/agents/`) to enforc
 ### A change **MUST** be considered DONE **ONLY AND ONLY** if all are true: — ABSOLUTE RULE
 
 - All relevant automated tests are written AND passing (unit, integration, e2e as appropriate).
-- No linting warnings/errors (ktlint or detekt for Kotlin).
-- The project builds without errors and without warnings (`./gradlew build` succeeds).
-- All Android Services (AccessibilityService, McpServerService) handle lifecycle correctly (no memory leaks, proper cleanup).
+- No linting warnings/errors (ktlint or detekt for Kotlin; resolve ArkTS/HarmonyOS build diagnostics for `ohos/` changes).
+- The affected app builds without errors and without warnings: Android `./gradlew build` succeeds; HarmonyOS changes build with `scripts/ohos/build_hap.sh`.
+- All Android Services (AccessibilityService, McpServerService) handle lifecycle correctly (no memory leaks, proper cleanup); HarmonyOS abilities, extensions and native resources are cleaned up correctly.
 - No TODOs, no commented-out dead code, no "temporary hacks".
-- Changes are small, readable, and aligned with existing Kotlin/Android patterns.
+- Changes are small, readable, and aligned with existing platform patterns (Kotlin/Android for `app/`, ArkTS/ArkUI for `ohos/`).
 - MCP protocol compliance verified (if MCP tools are modified).
 - The user documentation in `docs/` matches the change (see "User documentation stays in sync with the code").
 
@@ -295,7 +307,7 @@ This project uses **DataStore** (not Room database) for persisting settings. The
 - Access DataStore only through `SettingsRepository` (never directly).
 - Use Preferences DataStore (key-value) for simple settings.
 - Use Proto DataStore if structured data becomes complex (not needed initially).
-- **HTTPS is optional and disabled by default; HTTP is the primary transport.** The device's IP changes frequently and public CAs cannot issue valid certificates for bare/dynamic IPs, so any HTTPS certificate will be self-signed and clients must allow insecure certificates. Store HTTPS enabled toggle, certificate source (auto-generated vs custom), and hostname for auto-generated certificates. Future plans include ngrok/Tailscale integration for proper HTTPS.
+- **HTTPS is optional and disabled by default on the local listener; HTTP is the primary local transport.** The device's IP changes frequently and public CAs cannot issue valid certificates for bare/dynamic IPs, so any local HTTPS certificate will be self-signed and clients must allow insecure certificates. Store the HTTPS enabled toggle, certificate source (auto-generated vs custom), and hostname for auto-generated certificates. Public HTTPS comes from the supported tunnel providers (see the tunnel docs) rather than from a local CA.
 
 ### Workflow for settings changes:
 1) Update `ServerConfig` data class if new settings are added.
@@ -408,7 +420,7 @@ This project uses **DataStore** (not Room database) for persisting settings. The
 ---
 
 ### Translations — ABSOLUTE RULE
-- The app is translated into 18 languages, plus Canadian French and Hong Kong Chinese, which only override the strings whose words differ. How: `docs/agents/PROJECT.md`, "Translations (UI)".
+- The Android app is translated into 20 languages, plus English as the default/source and the Canadian French and Hong Kong Chinese overrides, which only override the strings whose words differ. How: `docs/agents/PROJECT.md`, "Translations (UI)".
 - Translated: everything the user sees or hears in the app, server log included. NEVER translated: everything sent to the AI agent (tool names, descriptions, results, errors), adb replies, logcat, brand names and technical terms (`translatable="false"`).
 - A new or changed user-visible string MUST, in the same change: have a translator note right above it, be translated into every language with `scripts/translations/translate.py` using the glossary (`translations/glossary/<code>.csv`), and go through `scripts/translations/regional.py`. A changed meaning MUST be translated again: no test catches a stale translation. NEVER copy the English into a translation.
 - A recurring term of the app MUST be in every glossary file, and every string MUST use the glossary's translation of it.
@@ -591,17 +603,18 @@ fun `tap with valid coordinates calls actionExecutor and returns success`() = ru
 
 ---
 
-## 10) Android Development Environment
+## 10) Development Environment (Android + HarmonyOS)
 
-Local development requires Android SDK, emulator/device, and standard Android development tools.
+Local development requires the Android SDK and standard Android tools for `app/`, plus the HarmonyOS command-line tools for `ohos/`.
 
 ### Required tools
-- **Android SDK**: API 34 (Android 14), installed via Android Studio or sdkmanager.
+- **Android SDK**: compileSdk 37, targetSdk 34, minSdk 33, installed via Android Studio or sdkmanager.
 - **Java JDK**: Version 17 (standard for Android development).
-- **Gradle**: Version 8.x (wrapper included in project, use `./gradlew`).
+- **Gradle**: Version 9.x (wrapper included in project, use `./gradlew`).
 - **adb**: Android Debug Bridge (part of Android SDK platform-tools).
 - **Podman**: Required for E2E tests (rootful socket for redroid/redroid image). Requires `binder_linux` and `fuse` kernel modules.
 - **Emulator or Device**: For E2E tests and manual testing.
+- **HarmonyOS command-line tools**: `hvigorw` and `hdc` from the HarmonyOS SDK (`CLT`, default `~/ohos-sdk/hmos26/command-line-tools`); signing material for `deploy.happ.sh` is documented in its header.
 
 ### Environment setup
 - Set `ANDROID_HOME` environment variable (e.g., `export ANDROID_HOME=~/Android/Sdk`).
@@ -613,6 +626,8 @@ Local development requires Android SDK, emulator/device, and standard Android de
 - **Install APK**: `make install` (installs debug APK on connected device/emulator).
 - **Run tests**: `make test-unit`, `make test-integration`, `make test-e2e`.
 - **Lint code**: `make lint` (ktlint/detekt).
+- **Build HAP**: `scripts/ohos/build_hap.sh debug` (or `release`); signed/published flow: `./deploy.happ.sh` (see its header).
+- **HarmonyOS device helper**: `scripts/ohos/dev.sh devices|install [hap]|start|stop|logs [pattern]|shell ...` via `hdc`.
 - **Clean build**: `make clean`.
 
 ### Emulator usage
@@ -626,6 +641,7 @@ Local development requires Android SDK, emulator/device, and standard Android de
 - Enable Developer Options and USB Debugging on device.
 - Grant permissions via adb: `make grant-permissions` (provides instructions, user must grant manually).
 - Port forwarding: `make forward-port` (forwards device port 8080 to host 8080 for localhost-bound MCP server).
+- HarmonyOS: enable developer mode and USB debugging, connect with `hdc`, then use `scripts/ohos/dev.sh`.
 
 ### Build diagnostics
 - Always use Makefile targets or Gradle tasks (not ad-hoc commands).
@@ -636,19 +652,24 @@ Local development requires Android SDK, emulator/device, and standard Android de
 
 ---
 
-## 11) Deployment Rules (Android APK Building)
+## 11) Deployment Rules (Android APK + HarmonyOS HAP)
 
 ### APK building
-- **Debug APK**: Build with `make build` or `./gradlew assembleDebug`.
+- **Debug APK**: Build with `make build` (`assembleGmsDebug`) or `make build-foss` (`assembleFossDebug`). Output: `app/build/outputs/apk/gms/debug/app-gms-debug.apk` or `app/build/outputs/apk/foss/debug/app-foss-debug.apk`.
   - Application ID: `com.danielealbano.androidremotecontrolmcp.gms.debug` (gms flavor) or `com.danielealbano.androidremotecontrolmcp.foss.debug` (foss flavor).
   - Debuggable: true.
   - Minify: false.
   - Signed with debug keystore.
-- **Release APK**: Build with `make build-release` or `./gradlew assembleRelease`.
-  - Application ID: `com.danielealbano.androidremotecontrolmcp`.
+- **Release APK**: Build with `make build-release` (default: gms, `assembleGmsRelease`) or `make build-release-foss` (`assembleFossRelease`). Outputs: `app/build/outputs/apk/gms/release/app-gms-release.apk` or `app/build/outputs/apk/foss/release/app-foss-release.apk`.
+  - Application ID (both flavors): `com.danielealbano.androidremotecontrolmcp`.
   - Debuggable: false.
-  - Minify: false (open source with GPL-3.0-or-later license, no ProGuard/R8).
+  - Minify and resource shrinking: enabled with R8 (`proguard-rules.pro`); every release build must be smoke-tested on a device.
   - Signed with release keystore (if configured in `keystore.properties`).
+
+### HarmonyOS HAP
+- Build/sign/publish with `./deploy.happ.sh` (`--release` for release mode, `--skip-build`, `--no-upload`). It builds `ohos/` through `scripts/ohos/build_hap.sh`, signs with `hap-sign-tool.jar`, verifies `pack.info` and stages `out/MobileAgent-<type>-<sha>.hap` plus the manifest.
+- Local HAP build without signing: `scripts/ohos/build_hap.sh debug|release`; outputs under `ohos/entry/build/default/outputs/default/`.
+- Device helper: `scripts/ohos/dev.sh` (`hdc install/start/stop/logs/dump/shell`).
 
 ### Versioning
 - Follow **semantic versioning** (MAJOR.MINOR.PATCH).
@@ -658,12 +679,12 @@ Local development requires Android SDK, emulator/device, and standard Android de
 
 ### Health check endpoint (MCP server)
 - Implement `/health` endpoint in Ktor server.
-- Returns JSON: `{"status": "healthy", "version": "1.0.0", "server": "running"}`.
+- Returns JSON with `status` and `version` (e.g. `{"status": "healthy", "version": "1.14.0"}`).
 - Keep health check lightweight (no accessibility/screenshot operations).
 - Return HTTP 200 for healthy, 503 for unhealthy.
 - Health check is **unauthenticated** (no bearer token required).
 
-### Graceful shutdown (Android Services)
+### Graceful shutdown (Android Services and HarmonyOS abilities)
 - **McpServerService**: Handle `onDestroy()`:
   - Stop Ktor server gracefully (wait for in-flight requests with timeout),
   - Cancel coroutine scopes,
@@ -673,18 +694,17 @@ Local development requires Android SDK, emulator/device, and standard Android de
   - Clear singleton instance,
   - Cancel coroutine scopes,
   - Log shutdown event.
+- **HarmonyOS**: stop HTTP/TLS listeners, cancel background tasks, and release native tunnel/socket resources when the ability or service stops.
 
 ### Release distribution
-- APK location: `app/build/outputs/apk/release/app-release.apk`.
-- Distribute via:
-  - GitHub Releases (tag with version, attach APK),
-  - Direct download (host APK on server),
-  - Google Play Store (if public release desired, requires additional setup).
+- Android APK location: `app/build/outputs/apk/gms/release/app-gms-release.apk` (default) or `app/build/outputs/apk/foss/release/app-foss-release.apk`. Distribute via GitHub Releases (tag with version, attach APK), direct download, or Google Play Store (if public release desired, requires additional setup).
+- HarmonyOS HAP: `deploy.happ.sh` uploads the signed HAP and manifest to S3 when credentials are set (or stages them under `out/` with `--no-upload`); install on a device with `hdc install -r <hap>`.
 - Include changelog in release notes (document new MCP tools, bug fixes, improvements).
 
 ### CI/CD (GitHub Actions)
 - Workflow defined in `.github/workflows/ci.yml`.
 - Runs on: push to main, pull requests.
-- Jobs: lint → test-unit (includes JVM integration tests) → test-e2e → build-release.
-- Upload APK as artifact on successful build.
+- Jobs run in parallel on separate runners: `lint`, `test-unit` (includes JVM integration tests), `test-e2e`, and `build-release` (matrix for gms and foss, building debug and release APKs).
+- Upload debug and release APKs as artifacts on successful build.
+- HarmonyOS builds are currently performed with `scripts/ohos/build_hap.sh` / `deploy.happ.sh`; the GitHub workflow above is Android-only unless a HarmonyOS runner/toolchain job is added.
 - Fail build if any test or lint check fails.

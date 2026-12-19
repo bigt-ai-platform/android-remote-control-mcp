@@ -435,7 +435,7 @@ private const val PERCENT_DIVISOR = 100f
  * Per-category share of PII items detected by the FULL production pipeline, in percent (0 to 100, such as 90.9,
  * as report.md prints it), measured with
  * `make privacy-benchmark` on the UI-shaped corpus B (ui-synthetic, seed 20260803, run 2026-08-03).
- * ABSOLUTE RULE (see CLAUDE.md "Privacy detection effectiveness table"): whenever ANY privacy
+ * ABSOLUTE RULE (see AGENTS.md "Privacy detection effectiveness table"): whenever ANY privacy
  * detection logic changes, the benchmark MUST be re-run and these values updated from report.md.
  */
 private val MEASURED_DETECTION_RATES: Map<PiiCategory, Double> =

@@ -66,7 +66,10 @@ fun SettingsScreen(
         modifier = modifier,
     ) {
         composable(SettingsRoute.Index.route) {
-            SettingsIndexScreen(onNavigate = { navController.navigate(it) })
+            SettingsIndexScreen(
+                onNavigate = { navController.navigate(it) },
+                viewModel = viewModel,
+            )
         }
         composable(SettingsRoute.General.route) {
             GeneralSettingsScreen(onBack = { navController.popBackStack() }, viewModel = viewModel)

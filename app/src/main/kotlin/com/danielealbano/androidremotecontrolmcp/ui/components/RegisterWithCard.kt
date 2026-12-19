@@ -14,10 +14,6 @@ import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -25,22 +21,20 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.danielealbano.androidremotecontrolmcp.R
 import com.danielealbano.androidremotecontrolmcp.data.model.ServerConfig
 import com.danielealbano.androidremotecontrolmcp.data.model.ServerStatus
 import com.danielealbano.androidremotecontrolmcp.data.model.TunnelStatus
+import com.danielealbano.androidremotecontrolmcp.mcp.pairing.PairingCode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * The home-screen "Pair with bigt.ai" card for [serverConfig], [tunnelStatus] and [serverStatus], followed by its
- * spacing, or nothing once [dismissed]; with the dialog of the [flow] a tap started ([onRegister], [onConfirm],
- * [onClose]). Once the flow is [RegisterFlowState.Ready], bigt.ai's Mobile page opens and pairs the phone
- * automatically with the active [pairingCode] (issued by [ensurePairingCode] when none is active).
+ * The Server-tab pairing section: one card with the "Pair with bigt.ai" option (unless [dismissed]) and the active
+ * short [pairingCode], or no card when neither applies, with the dialog of the [flow] a tap started ([onRegister],
+ * [onConfirm], [onClose]). Once the flow is [RegisterFlowState.Ready], bigt.ai's Mobile page opens and pairs the phone
+ * automatically with the active [linkCode] (issued by [ensurePairingCode] when none is active).
  */
 @Composable
 fun RegisterWithSection(
@@ -49,27 +43,41 @@ fun RegisterWithSection(
     serverStatus: ServerStatus,
     dismissed: Boolean,
     flow: RegisterFlowState?,
-    pairingCode: String?,
+    linkCode: String?,
     ensurePairingCode: () -> String?,
+    pairingCode: PairingCode?,
+    onCopyPairingCode: (String) -> Unit,
+    onRefreshPairingCode: () -> Unit,
     onDismiss: () -> Unit,
     onRegister: (RegisterTarget) -> Unit,
     onConfirm: () -> Unit,
     onClose: () -> Unit,
 ) {
-    if (dismissed) return
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
-    RegisterWithCard(
-        state = RegisterLinks.cardState(serverConfig, tunnelStatus, serverStatus, oauthRequired = false),
-        onRegister = onRegister,
-        onDismiss = onDismiss,
-    )
+    val registerState =
+        if (dismissed) {
+            null
+        } else {
+            RegisterLinks.cardState(serverConfig, tunnelStatus, serverStatus, oauthRequired = false)
+        }
+    if (registerState != null || pairingCode != null) {
+        PairingCard(
+            registerState = registerState,
+            pairingCode = pairingCode,
+            onRegister = onRegister,
+            onDismissRegister = onDismiss,
+            onCopyCode = onCopyPairingCode,
+            onRefreshCode = onRefreshPairingCode,
+        )
+        Spacer(Modifier.height(16.dp))
+    }
     RegisterFlowDialog(flow = flow, onConfirm = onConfirm, onClose = onClose)
     if (flow is RegisterFlowState.Ready) {
         LaunchedEffect(flow) {
             // Closed only once the page opened: an effect cancelled before (a configuration change) runs again, and
             // nothing suspends after the page opens, so it never opens twice
-            val code = if (flow.target == RegisterTarget.DAI) ensurePairingCode() ?: pairingCode else pairingCode
+            val code = if (flow.target == RegisterTarget.DAI) ensurePairingCode() ?: linkCode else linkCode
             registerWith(
                 context,
                 clipboard,
@@ -83,53 +91,7 @@ fun RegisterWithSection(
             onClose()
         }
     }
-    Spacer(Modifier.height(16.dp))
 }
-
-/**
- * The home-screen "Pair with bigt.ai" card: without a tunnel only a message that one is needed, else the bigt.ai
- * button, and a hint when the tunnel has no working URL. A button tapped before the URL can be registered asks to get
- * there ([RegisterFlow]).
- */
-@Composable
-fun RegisterWithCard(
-    state: RegisterCardState,
-    onRegister: (RegisterTarget) -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    CalloutCard(
-        icon = Icons.Default.Link,
-        title = stringResource(R.string.register_dai_card_title),
-        modifier = modifier,
-        body = registerCardBody(state),
-    ) {
-        if (state is RegisterCardState.TunnelEnabled) {
-            listOf(RegisterTarget.DAI).forEach { target ->
-                val label = stringResource(target.labelRes)
-                // Spoken with its context ("Pair with bigt.ai"), not only the service name.
-                val description = stringResource(target.descriptionRes, label)
-                TextButton(
-                    onClick = { onRegister(target) },
-                    modifier = Modifier.semantics { contentDescription = description },
-                ) {
-                    Text(text = label)
-                }
-            }
-        }
-        TextButton(onClick = onDismiss) {
-            Text(text = stringResource(R.string.register_card_dismiss))
-        }
-    }
-}
-
-/** The card's message or hint ([RegisterCardState.hintsRes]), one per line, or none. */
-@Composable
-private fun registerCardBody(state: RegisterCardState): String? =
-    state.hintsRes
-        .map { stringResource(it) }
-        .joinToString("\n")
-        .ifEmpty { null }
 
 /**
  * Sends the user to [target]'s add-connector form for [mcpUrl] ([RegisterLinks.link]); Claude's opens filled in, named

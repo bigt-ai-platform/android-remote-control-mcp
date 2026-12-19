@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * Backs the Privacy Mode settings screen and the Server-screen callout card. A DEDICATED ViewModel
+ * Backs the Privacy Mode settings screen and the Settings-page callout card. A DEDICATED ViewModel
  * (not [MainViewModel]) so the settings/config wiring stays isolated and the constructor stays small.
  */
 @HiltViewModel

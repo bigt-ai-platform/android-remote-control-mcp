@@ -51,21 +51,16 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.danielealbano.androidremotecontrolmcp.R
 import com.danielealbano.androidremotecontrolmcp.data.model.BindingAddress
-import com.danielealbano.androidremotecontrolmcp.data.model.ServerConfig
 import com.danielealbano.androidremotecontrolmcp.data.model.ServerStatus
 import com.danielealbano.androidremotecontrolmcp.data.model.TunnelProviderType
 import com.danielealbano.androidremotecontrolmcp.data.model.toUiText
-import com.danielealbano.androidremotecontrolmcp.mcp.pairing.PairingCode
 import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelCtAlert
 import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelServiceProblem
 import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelStatusPage
 import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.arcTunnelProblemText
 import com.danielealbano.androidremotecontrolmcp.ui.ApprovalActivity
-import com.danielealbano.androidremotecontrolmcp.ui.components.BatteryOptimizationCard
 import com.danielealbano.androidremotecontrolmcp.ui.components.CalloutCard
 import com.danielealbano.androidremotecontrolmcp.ui.components.ConnectionInfoCard
-import com.danielealbano.androidremotecontrolmcp.ui.components.PairingCodeCard
-import com.danielealbano.androidremotecontrolmcp.ui.components.PrivacyModeCard
 import com.danielealbano.androidremotecontrolmcp.ui.components.RegisterWithSection
 import com.danielealbano.androidremotecontrolmcp.ui.components.ServerLogsSection
 import com.danielealbano.androidremotecontrolmcp.ui.components.ServerStatusCard
@@ -77,7 +72,6 @@ import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.ChannelViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.LogsViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.MainViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.PairingViewModel
-import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.PrivacyViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.RegisterViewModel
 import com.danielealbano.androidremotecontrolmcp.utils.NetworkUtils
 import com.danielealbano.androidremotecontrolmcp.utils.PermissionUtils
@@ -89,12 +83,10 @@ fun ServerScreen(
     onShowAllLogs: () -> Unit,
     onNavigateToNetworkSettings: () -> Unit,
     onNavigateToTunnelSettings: () -> Unit,
-    onOpenPrivacySettings: () -> Unit,
     registerViewModel: RegisterViewModel,
     modifier: Modifier = Modifier,
     viewModel: MainViewModel = hiltViewModel(),
     channelViewModel: ChannelViewModel = hiltViewModel(),
-    privacyViewModel: PrivacyViewModel = hiltViewModel(),
     arcTunnelViewModel: ArcTunnelViewModel = hiltViewModel(),
     arcTunnelRenewalViewModel: ArcTunnelRenewalViewModel = hiltViewModel(),
     pairingViewModel: PairingViewModel = hiltViewModel(),
@@ -104,8 +96,6 @@ fun ServerScreen(
     val scope = rememberCoroutineScope()
     val logsViewModel: LogsViewModel = hiltViewModel()
 
-    val privacyConfig by privacyViewModel.privacyConfig.collectAsStateWithLifecycle()
-    val privacyCardDismissed by privacyViewModel.privacyCardDismissed.collectAsStateWithLifecycle()
     val serverConfig by viewModel.serverConfig.collectAsStateWithLifecycle()
     val serverStatus by viewModel.serverStatus.collectAsStateWithLifecycle()
     val recentServerLogs by logsViewModel.recentServerLogs.collectAsStateWithLifecycle()
@@ -114,7 +104,6 @@ fun ServerScreen(
     val pairingCode by pairingViewModel.pairingCode.collectAsStateWithLifecycle()
 
     val isAccessibilityEnabled by viewModel.isAccessibilityEnabled.collectAsStateWithLifecycle()
-    val isBatteryOptimizationIgnored by viewModel.isBatteryOptimizationIgnored.collectAsStateWithLifecycle()
     val pendingApprovalCount by viewModel.pendingApprovalCount.collectAsStateWithLifecycle()
     val registerCardDismissed by viewModel.registerCardDismissed.collectAsStateWithLifecycle()
     val starCardDue by viewModel.starCardDue.collectAsStateWithLifecycle()
@@ -161,13 +150,6 @@ fun ServerScreen(
                 Spacer(Modifier.height(16.dp))
             }
 
-            if (!isBatteryOptimizationIgnored) {
-                BatteryOptimizationCard(
-                    onRequestExemption = { viewModel.requestBatteryOptimizationExemption() },
-                )
-                Spacer(Modifier.height(16.dp))
-            }
-
             if (pendingApprovalCount > 0) {
                 PendingApprovalsCard(
                     count = pendingApprovalCount,
@@ -203,22 +185,25 @@ fun ServerScreen(
                 Spacer(Modifier.height(16.dp))
             }
 
-            if (!privacyConfig.enabled && !privacyCardDismissed) {
-                PrivacyModeCard(
-                    onSetupClick = onOpenPrivacySettings,
-                    onDismissClick = { privacyViewModel.dismissPrivacyCard() },
-                )
-                Spacer(Modifier.height(16.dp))
-            }
-
+            val pairingAllowed =
+                (serverConfig.bearerTokenEnabled || serverConfig.oauthEnabled) &&
+                    serverStatus is ServerStatus.Running
             RegisterWithSection(
                 serverConfig = serverConfig,
                 tunnelStatus = tunnelStatus,
                 serverStatus = serverStatus,
                 dismissed = registerCardDismissed,
                 flow = registerFlow,
-                pairingCode = pairingCode?.code,
+                linkCode = pairingCode?.code,
                 ensurePairingCode = pairingViewModel::ensureCode,
+                pairingCode = pairingCode?.takeIf { pairingAllowed },
+                onCopyPairingCode = { value ->
+                    scope.launch {
+                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Pairing code", value)))
+                        Toast.makeText(context, copiedToClipboardMessage, Toast.LENGTH_SHORT).show()
+                    }
+                },
+                onRefreshPairingCode = { pairingViewModel.refresh() },
                 onDismiss = viewModel::dismissRegisterCard,
                 onRegister = registerViewModel::register,
                 onConfirm = registerViewModel::confirm,
@@ -276,19 +261,6 @@ fun ServerScreen(
                         }
                     context.startActivity(Intent.createChooser(intent, null))
                 },
-            )
-
-            PairingSection(
-                serverConfig = serverConfig,
-                serverStatus = serverStatus,
-                pairingCode = pairingCode,
-                onCopy = { value ->
-                    scope.launch {
-                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Pairing code", value)))
-                        Toast.makeText(context, copiedToClipboardMessage, Toast.LENGTH_SHORT).show()
-                    }
-                },
-                onRefresh = { pairingViewModel.refresh() },
             )
 
             Spacer(Modifier.height(16.dp))
@@ -417,29 +389,4 @@ private fun PermissionWarningCard(onClick: () -> Unit) {
             Text(stringResource(R.string.permission_enable))
         }
     }
-}
-
-/** Whether the pairing-code card should be shown: server running and an auth method enabled. */
-private fun shouldShowPairingCard(
-    serverConfig: ServerConfig,
-    serverStatus: ServerStatus,
-): Boolean = (serverConfig.bearerTokenEnabled || serverConfig.oauthEnabled) && serverStatus is ServerStatus.Running
-
-/** Renders the pairing-code card when a code is active and pairing applies, else nothing. */
-@Composable
-private fun PairingSection(
-    serverConfig: ServerConfig,
-    serverStatus: ServerStatus,
-    pairingCode: PairingCode?,
-    onCopy: (String) -> Unit,
-    onRefresh: () -> Unit,
-) {
-    if (pairingCode == null || !shouldShowPairingCard(serverConfig, serverStatus)) return
-    Spacer(Modifier.height(16.dp))
-    PairingCodeCard(
-        code = pairingCode.code,
-        expiresAtMs = pairingCode.expiresAtMs,
-        onCopy = onCopy,
-        onRefresh = onRefresh,
-    )
 }

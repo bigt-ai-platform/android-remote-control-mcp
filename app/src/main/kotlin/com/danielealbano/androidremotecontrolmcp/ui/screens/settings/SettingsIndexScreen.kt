@@ -4,9 +4,11 @@ package com.danielealbano.androidremotecontrolmcp.ui.screens.settings
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -28,31 +30,66 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.danielealbano.androidremotecontrolmcp.R
+import com.danielealbano.androidremotecontrolmcp.ui.components.BatteryOptimizationCard
+import com.danielealbano.androidremotecontrolmcp.ui.components.PrivacyModeCard
 import com.danielealbano.androidremotecontrolmcp.ui.components.TopBarTitle
 import com.danielealbano.androidremotecontrolmcp.ui.navigation.SettingsRoute
+import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.MainViewModel
+import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.PrivacyViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsIndexScreen(
     onNavigate: (String) -> Unit,
     modifier: Modifier = Modifier,
+    viewModel: MainViewModel = hiltViewModel(),
+    privacyViewModel: PrivacyViewModel = hiltViewModel(),
 ) {
+    val isBatteryOptimizationIgnored by viewModel.isBatteryOptimizationIgnored.collectAsStateWithLifecycle()
+    val privacyConfig by privacyViewModel.privacyConfig.collectAsStateWithLifecycle()
+    val privacyCardDismissed by privacyViewModel.privacyCardDismissed.collectAsStateWithLifecycle()
+    val showBatteryCard = !isBatteryOptimizationIgnored
+    val showPrivacyCard = !privacyConfig.enabled && !privacyCardDismissed
+
     Column(modifier = modifier.fillMaxSize()) {
         TopAppBar(
             title = { TopBarTitle(stringResource(R.string.tab_settings)) },
             windowInsets = WindowInsets(0),
         )
-        SettingsEntriesColumn(
-            onNavigate = onNavigate,
+        Column(
             modifier =
                 Modifier
                     .weight(1f)
                     .verticalScroll(rememberScrollState()),
-        )
+        ) {
+            if (showBatteryCard || showPrivacyCard) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    if (showBatteryCard) {
+                        BatteryOptimizationCard(
+                            onRequestExemption = { viewModel.requestBatteryOptimizationExemption() },
+                        )
+                    }
+                    if (showPrivacyCard) {
+                        PrivacyModeCard(
+                            onSetupClick = { onNavigate(SettingsRoute.Privacy.route) },
+                            onDismissClick = { privacyViewModel.dismissPrivacyCard() },
+                        )
+                    }
+                }
+            }
+            SettingsEntriesColumn(onNavigate = onNavigate)
+        }
     }
 }
 

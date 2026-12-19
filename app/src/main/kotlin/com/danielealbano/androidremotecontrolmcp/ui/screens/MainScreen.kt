@@ -98,10 +98,6 @@ fun MainScreen(
         when (selectedTabRoute) {
             TopLevelRoute.Server.route -> {
                 ServerTabScreen(
-                    onNavigateToNetworkSettings = {
-                        pendingSettingsRoute = SettingsRoute.General.route
-                        selectedTabRoute = TopLevelRoute.Settings.route
-                    },
                     onNavigateToTunnelSettings = {
                         pendingSettingsRoute = SettingsRoute.Tunnel.route
                         selectedTabRoute = TopLevelRoute.Settings.route
@@ -136,10 +132,6 @@ fun MainScreen(
 
             else -> {
                 ServerTabScreen(
-                    onNavigateToNetworkSettings = {
-                        pendingSettingsRoute = SettingsRoute.General.route
-                        selectedTabRoute = TopLevelRoute.Settings.route
-                    },
                     onNavigateToTunnelSettings = {
                         pendingSettingsRoute = SettingsRoute.Tunnel.route
                         selectedTabRoute = TopLevelRoute.Settings.route

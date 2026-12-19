@@ -6,29 +6,20 @@ import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -38,7 +29,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
@@ -50,9 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.danielealbano.androidremotecontrolmcp.R
-import com.danielealbano.androidremotecontrolmcp.data.model.BindingAddress
 import com.danielealbano.androidremotecontrolmcp.data.model.ServerStatus
-import com.danielealbano.androidremotecontrolmcp.data.model.TunnelProviderType
 import com.danielealbano.androidremotecontrolmcp.data.model.toUiText
 import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelCtAlert
 import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelServiceProblem
@@ -61,7 +49,6 @@ import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.arcTu
 import com.danielealbano.androidremotecontrolmcp.ui.ApprovalActivity
 import com.danielealbano.androidremotecontrolmcp.ui.components.CalloutCard
 import com.danielealbano.androidremotecontrolmcp.ui.components.ConnectionInfoCard
-import com.danielealbano.androidremotecontrolmcp.ui.components.RegisterWithSection
 import com.danielealbano.androidremotecontrolmcp.ui.components.ServerLogsSection
 import com.danielealbano.androidremotecontrolmcp.ui.components.ServerStatusCard
 import com.danielealbano.androidremotecontrolmcp.ui.components.StarCardSection
@@ -71,8 +58,6 @@ import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.ArcTunnelViewMode
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.ChannelViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.LogsViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.MainViewModel
-import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.PairingViewModel
-import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.RegisterViewModel
 import com.danielealbano.androidremotecontrolmcp.utils.NetworkUtils
 import com.danielealbano.androidremotecontrolmcp.utils.PermissionUtils
 import kotlinx.coroutines.launch
@@ -81,15 +66,12 @@ import kotlinx.coroutines.launch
 @Composable
 fun ServerScreen(
     onShowAllLogs: () -> Unit,
-    onNavigateToNetworkSettings: () -> Unit,
     onNavigateToTunnelSettings: () -> Unit,
-    registerViewModel: RegisterViewModel,
     modifier: Modifier = Modifier,
     viewModel: MainViewModel = hiltViewModel(),
     channelViewModel: ChannelViewModel = hiltViewModel(),
     arcTunnelViewModel: ArcTunnelViewModel = hiltViewModel(),
     arcTunnelRenewalViewModel: ArcTunnelRenewalViewModel = hiltViewModel(),
-    pairingViewModel: PairingViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
@@ -101,13 +83,10 @@ fun ServerScreen(
     val recentServerLogs by logsViewModel.recentServerLogs.collectAsStateWithLifecycle()
     val tunnelStatus by viewModel.tunnelStatus.collectAsStateWithLifecycle()
     val listenerCheck by viewModel.listenerCheck.collectAsStateWithLifecycle()
-    val pairingCode by pairingViewModel.pairingCode.collectAsStateWithLifecycle()
 
     val isAccessibilityEnabled by viewModel.isAccessibilityEnabled.collectAsStateWithLifecycle()
     val pendingApprovalCount by viewModel.pendingApprovalCount.collectAsStateWithLifecycle()
-    val registerCardDismissed by viewModel.registerCardDismissed.collectAsStateWithLifecycle()
     val starCardDue by viewModel.starCardDue.collectAsStateWithLifecycle()
-    val registerFlow by registerViewModel.flow.collectAsStateWithLifecycle()
 
     val channelConfig by channelViewModel.eventChannelConfig.collectAsStateWithLifecycle()
     val channelStatus by channelViewModel.channelConnectionStatus.collectAsStateWithLifecycle()
@@ -164,50 +143,6 @@ fun ServerScreen(
                 alert = ctAlert,
                 onChangeName = onNavigateToTunnelSettings,
                 onDismiss = { arcTunnelViewModel.dismissCtAlert() },
-            )
-
-            if (serverConfig.bindingAddress == BindingAddress.LOCALHOST && !serverConfig.tunnelEnabled) {
-                NetworkAccessSuggestionCard(
-                    enabled = serverStatus is ServerStatus.Stopped,
-                    onEnableFreeTunnel = {
-                        arcTunnelViewModel.enableFreeTunnel()
-                        onNavigateToTunnelSettings()
-                    },
-                    onEnableWifi = {
-                        viewModel.updateBindingAddress(BindingAddress.NETWORK)
-                        onNavigateToNetworkSettings()
-                    },
-                    onOtherTunnels = {
-                        viewModel.updateTunnelProvider(TunnelProviderType.CLOUDFLARE)
-                        onNavigateToTunnelSettings()
-                    },
-                )
-                Spacer(Modifier.height(16.dp))
-            }
-
-            val pairingAllowed =
-                (serverConfig.bearerTokenEnabled || serverConfig.oauthEnabled) &&
-                    serverStatus is ServerStatus.Running
-            RegisterWithSection(
-                serverConfig = serverConfig,
-                tunnelStatus = tunnelStatus,
-                serverStatus = serverStatus,
-                dismissed = registerCardDismissed,
-                flow = registerFlow,
-                linkCode = pairingCode?.code,
-                ensurePairingCode = pairingViewModel::ensureCode,
-                pairingCode = pairingCode?.takeIf { pairingAllowed },
-                onCopyPairingCode = { value ->
-                    scope.launch {
-                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Pairing code", value)))
-                        Toast.makeText(context, copiedToClipboardMessage, Toast.LENGTH_SHORT).show()
-                    }
-                },
-                onRefreshPairingCode = { pairingViewModel.refresh() },
-                onDismiss = viewModel::dismissRegisterCard,
-                onRegister = registerViewModel::register,
-                onConfirm = registerViewModel::confirm,
-                onClose = registerViewModel::close,
             )
 
             ServerStatusCard(
@@ -292,29 +227,6 @@ private fun NoAuthWarningCard() {
         icon = Icons.Default.Warning,
         title = stringResource(R.string.access_no_auth_warning_title),
     )
-}
-
-@Composable
-private fun NetworkAccessSuggestionCard(
-    enabled: Boolean,
-    onEnableFreeTunnel: () -> Unit,
-    onEnableWifi: () -> Unit,
-    onOtherTunnels: () -> Unit,
-) {
-    CalloutCard(
-        icon = Icons.Default.Info,
-        title = stringResource(R.string.server_network_access_suggestion_title),
-    ) {
-        TextButton(onClick = onEnableFreeTunnel, enabled = enabled) {
-            Text(stringResource(R.string.server_network_access_suggestion_arc_tunnel))
-        }
-        TextButton(onClick = onEnableWifi, enabled = enabled) {
-            Text(stringResource(R.string.server_network_access_suggestion_wifi))
-        }
-        TextButton(onClick = onOtherTunnels, enabled = enabled) {
-            Text(stringResource(R.string.server_network_access_suggestion_other_tunnels))
-        }
-    }
 }
 
 /** What the tunnel service's status page reports; nothing unless it reports a problem. */

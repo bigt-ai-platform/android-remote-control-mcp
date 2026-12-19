@@ -12,8 +12,6 @@ import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -31,7 +29,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * The Server-tab pairing section: one card with the "Pair with bigt.ai" option (unless [dismissed]) and the active
+ * The Settings pairing section: one card with the "Pair with bigt.ai" option (unless [dismissed]) and the active
  * short [pairingCode], or no card when neither applies, with the dialog of the [flow] a tap started ([onRegister],
  * [onConfirm], [onClose]). Once the flow is [RegisterFlowState.Ready], bigt.ai's Mobile page opens and pairs the phone
  * automatically with the active [linkCode] (issued by [ensurePairingCode] when none is active).
@@ -70,7 +68,6 @@ fun RegisterWithSection(
             onCopyCode = onCopyPairingCode,
             onRefreshCode = onRefreshPairingCode,
         )
-        Spacer(Modifier.height(16.dp))
     }
     RegisterFlowDialog(flow = flow, onConfirm = onConfirm, onClose = onClose)
     if (flow is RegisterFlowState.Ready) {

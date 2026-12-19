@@ -42,7 +42,7 @@ import java.util.Date
 /**
  * One card for both ways to pair a client: bigt.ai (when [registerState] is non-null) and the
  * active short code (when [pairingCode] is non-null). The two sections are separated by a divider
- * so the Server tab keeps them together without losing either flow's actions.
+ * so the Settings screen keeps them together without losing either flow's actions.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -120,8 +120,9 @@ internal fun PairingCard(
                 )
                 Spacer(Modifier.height(4.dp))
                 val timeFormat = remember { DateFormat.getTimeInstance(DateFormat.SHORT) }
+                val expiresAt = timeFormat.format(Date(pairingCode.expiresAtMs))
                 Text(
-                    text = stringResource(R.string.pairing_code_expires, timeFormat.format(Date(pairingCode.expiresAtMs))),
+                    text = stringResource(R.string.pairing_code_expires, expiresAt),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

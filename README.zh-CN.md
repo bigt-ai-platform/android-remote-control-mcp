@@ -57,32 +57,6 @@ MobileMCP 是一款适用于 Android 和 HarmonyOS 的应用，直接在手机�
 | [位置信息](docs/tools/location.md) | 获取手机所在的位置，并在系统能够查询到时提供街道地址 |
 | [Shell](docs/tools/shell.md) | 在前台或后台运行 Shell 命令，并在您允许时通过 Shizuku 或 `su` 运行提权命令 |
 
-## 与其他项目的对比
-
-| 功能 | 本项目 | [mobile-mcp] | [Android-MCP] | [android-mcp-server] | [adb-mcp] | [droidrun-mcp] |
-|---------|:-:|:-:|:-:|:-:|:-:|:-:|
-| MCP 工具数量 | 95 | 21 | 11 | 5 | 10 | 11 |
-| 在手机上运行（无需 ADB） | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
-| 操作延迟 | 10-100 毫秒 | 1-4 秒 | 1-4 秒 | 1-4 秒 | 1-4 秒 | 1-4 秒 |
-| 可通过互联网使用 | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
-| 节省 token 的屏幕状态 | :white_check_mark: | :x: | :white_check_mark: | :x: | :x: | :white_check_mark: |
-| 带标注的截图 | :white_check_mark: | :x: | :white_check_mark: | :x: | :x: | :x: |
-| 可配置截图分辨率/质量 | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
-| 可按工具启用/停用 | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
-| 多设备支持 | :white_check_mark: | :white_check_mark: | :x: | :x: | :x: | :x: |
-| 相机、剪贴板、文件、下载 | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
-| iOS 支持 | 有限 | :white_check_mark: | :x: | :x: | :x: | :x: |
-
-[mobile-mcp]: https://github.com/mobile-next/mobile-mcp
-[Android-MCP]: https://github.com/CursorTouch/Android-MCP
-[android-mcp-server]: https://github.com/minhalvp/android-mcp-server
-[adb-mcp]: https://github.com/srmorete/adb-mcp
-[droidrun-mcp]: https://github.com/chukfinley/droidrun-mcp-server
-
-iOS 版本仅限于应用打开时提供应用内和需授权的工具，不支持跨应用屏幕或触控控制、Shell、隧道或后台服务器，详情见 [`ios/README.md`](ios/README.md)。
-
-大多数替代方案都是从电脑通过 ADB 控制手机，这需要 USB 数据线或局域网，还需要手机旁边有一台电脑；而本项目直接在手机上运行，因此 MCP 端点可以通过隧道访问，您可以从任何地方使用手机。基于 ADB 的工具通常还会返回原始的 `uiautomator` XML，其内容可能比本项目使用的紧凑屏幕状态冗长 10 到 50 倍。再加上带编号的截图标注、可配置的图像质量，以及关闭不需要的工具的选项（因为每个工具定义在每一轮对话中都会消耗 token），这些都让智能体循环中每一步的成本保持在较低水平。
-
 ## 参与贡献
 
 [CONTRIBUTING.md](CONTRIBUTING.md) 介绍了构建要求、测试、架构和项目约定。我们欢迎任何形式的贡献，无论是错误报告还是拉取请求。

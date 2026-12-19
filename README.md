@@ -57,32 +57,6 @@ The table groups the tools by what they let a model do on the phone, and every t
 | [Location](docs/tools/location.md) | Tell where the phone is, with the street address when the platform can look it up |
 | [Shell](docs/tools/shell.md) | Run shell commands, in the foreground or in the background, and elevated ones through Shizuku or `su` when you allow them |
 
-## How it compares
-
-| Feature | This project | [mobile-mcp] | [Android-MCP] | [android-mcp-server] | [adb-mcp] | [droidrun-mcp] |
-|---------|:-:|:-:|:-:|:-:|:-:|:-:|
-| MCP tools | 95 | 21 | 11 | 5 | 10 | 11 |
-| Runs on the phone (no ADB) | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
-| Action latency | 10-100 ms | 1-4 s | 1-4 s | 1-4 s | 1-4 s | 1-4 s |
-| Works over the internet | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
-| Token-efficient screen state | :white_check_mark: | :x: | :white_check_mark: | :x: | :x: | :white_check_mark: |
-| Annotated screenshots | :white_check_mark: | :x: | :white_check_mark: | :x: | :x: | :x: |
-| Configurable screenshot resolution/quality | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
-| Per-tool enable/disable | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
-| Multi-device support | :white_check_mark: | :white_check_mark: | :x: | :x: | :x: | :x: |
-| Camera, clipboard, files, downloads | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
-| iOS support | Limited | :white_check_mark: | :x: | :x: | :x: | :x: |
-
-[mobile-mcp]: https://github.com/mobile-next/mobile-mcp
-[Android-MCP]: https://github.com/CursorTouch/Android-MCP
-[android-mcp-server]: https://github.com/minhalvp/android-mcp-server
-[adb-mcp]: https://github.com/srmorete/adb-mcp
-[droidrun-mcp]: https://github.com/chukfinley/droidrun-mcp-server
-
-The iOS build is limited to app-local and permission-gated tools while the app is open. It has no cross-app screen or touch control, shell, tunnel, or background server, as [`ios/README.md`](ios/README.md) documents.
-
-Most alternatives drive the phone through ADB from a computer, which needs a USB cable or the local network and a computer next to the phone, while this project runs on the phone itself, so the MCP endpoint can go through a tunnel and the phone can be used from anywhere. ADB-based tools also tend to return raw `uiautomator` XML, which can be 10 to 50 times more verbose than the compact screen state used here, and together with numbered screenshot annotations, configurable image quality and the option to turn off the tools you do not need, since every tool definition costs tokens on every turn, that keeps the cost of each step of an agent loop low.
-
 ## Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md) covers the build requirements, the tests, the architecture and the conventions of the project, and every contribution, from a bug report to a pull request, is welcome.

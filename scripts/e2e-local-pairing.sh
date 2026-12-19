@@ -372,6 +372,13 @@ info "read pairing code from app UI"
 CODE=""
 if [ "$TRANSPORT" = adb ]; then
   d_shell am start -n "$PKG/com.danielealbano.androidremotecontrolmcp.ui.MainActivity" >/dev/null 2>&1 || true
+  # The pairing code lives on the Settings tab, not the Server tab: tap the middle bottom-nav item.
+  screen_size="$(d_shell wm size 2>/dev/null | tr -d '\r' | awk '/Override size:/{split($3,a,"x")} /Physical size:/{split($3,b,"x")} END{if (a[1]) print a[1], a[2]; else print b[1], b[2]}')"
+  set -- $screen_size
+  W="${1:-1080}"
+  H="${2:-2412}"
+  d_shell input tap $((W / 2)) $((H - H / 20)) >/dev/null 2>&1 || true
+  sleep 1
   d_shell input swipe 540 800 540 2000 200 >/dev/null 2>&1 || true
   d_shell input swipe 540 800 540 2000 200 >/dev/null 2>&1 || true
   for _ in $(seq 1 12); do

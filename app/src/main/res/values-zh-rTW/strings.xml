@@ -168,12 +168,6 @@
     <string name="about_link_license">GNU GPLv3 或更新版本</string>
     <string name="about_link_third_party_licenses">第三方授權</string>
     <string name="about_link_issues">回報問題</string>
-    <string name="about_link_tunnel_status">通道狀態</string>
-    <string name="about_link_tunnel_server_repository">通道伺服器存放區</string>
-    <string name="about_attributions_section">出處標示</string>
-    <string name="about_attribution_dbip">IP 地理位置資料由 DB-IP (db-ip.com) 提供，採用 CC BY 4.0 授權。</string>
-    <string name="about_attribution_privacy_model">隱私模式的 PII 偵測模型由 Ai4Privacy 提供（MIT 授權）。Built with Llama.</string>
-    <string name="about_attribution_android_robot">Android 機器人是根據 Google 創作並分享的作品加以複製或修改，並依據《創用 CC 姓名標示 3.0 授權》所述條款使用。</string>
     <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano。採用 GPLv3 或更新版本授權，不提供任何擔保。</string>
     <string name="star_card_title">喜歡 MobileMCP 嗎？</string>
     <string name="star_card_body">在 GitHub 上給一顆星號，能幫助其他人發現它。</string>

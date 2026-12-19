@@ -168,12 +168,6 @@
     <string name="about_link_license">GNU GPLv3 이상</string>
     <string name="about_link_third_party_licenses">서드 파티 라이선스</string>
     <string name="about_link_issues">문제 신고</string>
-    <string name="about_link_tunnel_status">터널 상태</string>
-    <string name="about_link_tunnel_server_repository">터널 서버 저장소</string>
-    <string name="about_attributions_section">저작자 표시</string>
-    <string name="about_attribution_dbip">IP 위치정보 데이터 제공: DB-IP(db-ip.com), CC BY 4.0에 따라 라이선스가 부여됩니다.</string>
-    <string name="about_attribution_privacy_model">개인 정보 보호 모드 PII 감지 모델 제공: Ai4Privacy(MIT 라이선스). Built with Llama.</string>
-    <string name="about_attribution_android_robot">Android 로봇은 Google에서 제작하여 공유한 저작물을 복제하거나 수정한 것이며, Creative Commons 3.0 저작자 표시 라이선스에 설명된 약관에 따라 사용됩니다.</string>
     <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. GPLv3 이상에 따라 라이선스가 부여되며, 어떠한 보증도 제공하지 않습니다.</string>
     <string name="star_card_title">MobileMCP가 마음에 드시나요?</string>
     <string name="star_card_body">GitHub의 별표는 다른 사람들이 이 앱을 찾는 데 도움이 됩니다.</string>

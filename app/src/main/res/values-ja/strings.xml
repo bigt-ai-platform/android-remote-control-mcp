@@ -168,12 +168,6 @@
     <string name="about_link_license">GNU GPLv3 以降</string>
     <string name="about_link_third_party_licenses">サードパーティ ライセンス</string>
     <string name="about_link_issues">問題を報告</string>
-    <string name="about_link_tunnel_status">トンネルの稼働状況</string>
-    <string name="about_link_tunnel_server_repository">トンネル サーバーのリポジトリ</string>
-    <string name="about_attributions_section">帰属表示</string>
-    <string name="about_attribution_dbip">IP 位置情報データは DB-IP（db-ip.com）が提供し、CC BY 4.0 に基づきライセンスされています。</string>
-    <string name="about_attribution_privacy_model">プライバシー モードの PII 検出モデルは Ai4Privacy が提供しています（MIT ライセンス）。Built with Llama.</string>
-    <string name="about_attribution_android_robot">Android ロボットは、Google が作成および提供している作品から複製または変更したものであり、クリエイティブ・コモンズ表示 3.0 ライセンスに記載された条件に従って使用しています。</string>
     <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. GPLv3 以降に基づきライセンスされています。無保証です。</string>
     <string name="star_card_title">MobileMCP を気に入りましたか？</string>
     <string name="star_card_body">GitHub でスターを付けていただくと、他の人がこのアプリを見つけやすくなります。</string>

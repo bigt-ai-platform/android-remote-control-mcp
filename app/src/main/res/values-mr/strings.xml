@@ -168,12 +168,6 @@
     <string name="about_link_license">GNU GPLv3 किंवा नंतरची आवृत्ती</string>
     <string name="about_link_third_party_licenses">तृतीय पक्ष परवाने</string>
     <string name="about_link_issues">समस्येची तक्रार करा</string>
-    <string name="about_link_tunnel_status">टनेलची स्थिती</string>
-    <string name="about_link_tunnel_server_repository">टनेल सर्व्हर रिपॉझिटरी</string>
-    <string name="about_attributions_section">श्रेय निर्देश</string>
-    <string name="about_attribution_dbip">IP भौगोलिक स्थान डेटा DB-IP (db-ip.com) कडून, CC BY 4.0 अंतर्गत परवानाकृत.</string>
-    <string name="about_attribution_privacy_model">गोपनीयता मोडचे PII डिटेक्शन मॉडेल Ai4Privacy कडून (MIT परवाना). Built with Llama.</string>
-    <string name="about_attribution_android_robot">Android रोबो हा Google ने तयार आणि शेअर केलेल्या कामावरून पुनर्निर्मित किंवा सुधारित केलेला आहे आणि Creative Commons 3.0 Attribution License मध्ये वर्णन केलेल्या अटींनुसार वापरला आहे.</string>
     <string name="about_footer">कॉपीराइट 2026–2027 Daniele Salvatore Albano. GPLv3 किंवा नंतरच्या आवृत्तीअंतर्गत परवानाकृत, कोणत्याही वॉरंटीशिवाय.</string>
     <string name="star_card_title">MobileMCP आवडत आहे का?</string>
     <string name="star_card_body">GitHub वरील एक स्टार इतरांना ते शोधण्यात मदत करतो.</string>

@@ -168,12 +168,6 @@
     <string name="about_link_license">GNU GPLv3 அல்லது புதியது</string>
     <string name="about_link_third_party_licenses">மூன்றாம் தரப்பு உரிமங்கள்</string>
     <string name="about_link_issues">சிக்கலைப் புகாரளி</string>
-    <string name="about_link_tunnel_status">டன்னல் நிலை</string>
-    <string name="about_link_tunnel_server_repository">டன்னல் சேவையகக் களஞ்சியம்</string>
-    <string name="about_attributions_section">பண்புக்கூறுகள்</string>
-    <string name="about_attribution_dbip">IP புவியிருப்பிடத் தரவை வழங்குவது DB-IP (db-ip.com), CC BY 4.0 இன் கீழ் உரிமம் பெற்றது.</string>
-    <string name="about_attribution_privacy_model">தனியுரிமைப் பயன்முறையின் PII கண்டறிதல் மாடலை வழங்குவது Ai4Privacy (MIT உரிமம்). Built with Llama.</string>
-    <string name="about_attribution_android_robot">Android ரோபோவானது Google உருவாக்கிப் பகிர்ந்த படைப்பிலிருந்து மீளுருவாக்கப்பட்டது அல்லது மாற்றியமைக்கப்பட்டது, மேலும் Creative Commons 3.0 Attribution License இல் விவரிக்கப்பட்டுள்ள விதிமுறைகளின்படி பயன்படுத்தப்படுகிறது.</string>
     <string name="about_footer">பதிப்புரிமை 2026–2027 Daniele Salvatore Albano. GPLv3 அல்லது அதற்குப் பிந்தைய பதிப்பின் கீழ் உரிமம் அளிக்கப்பட்டது, எந்த உத்தரவாதமும் இல்லை.</string>
     <string name="star_card_title">MobileMCP பிடித்திருக்கிறதா?</string>
     <string name="star_card_body">GitHub இல் ஒரு ஸ்டார் வழங்கினால், மற்றவர்கள் இதைக் கண்டறிய உதவும்.</string>

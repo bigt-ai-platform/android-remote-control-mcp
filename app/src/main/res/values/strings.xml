@@ -382,18 +382,6 @@
     <string name="about_link_third_party_licenses">Third-party licenses</string>
     <!-- Link to report a bug on GitHub -->
     <string name="about_link_issues">Report an Issue</string>
-    <!-- About tab: link that opens the status page of the free E2E tunnel service -->
-    <string name="about_link_tunnel_status">Tunnel Status</string>
-    <!-- About tab: link that opens the source code of the free E2E tunnel service -->
-    <string name="about_link_tunnel_server_repository">Tunnel Server Repository</string>
-    <!-- About tab: heading of the section that credits the third-party projects the app uses -->
-    <string name="about_attributions_section">Attributions</string>
-    <!-- Legal attribution required by the data license: keep DB-IP, db-ip.com and CC BY 4.0 as they are -->
-    <string name="about_attribution_dbip">IP geolocation data by DB-IP (db-ip.com), licensed under CC BY 4.0.</string>
-    <!-- Legal attribution: keep Ai4Privacy and MIT as they are, and keep the sentence Built with Llama. exactly in English, as the Llama license requires -->
-    <string name="about_attribution_privacy_model">Privacy Mode PII detection model by Ai4Privacy (MIT license). Built with Llama.</string>
-    <!-- Legal attribution required by Google for the Android robot -->
-    <string name="about_attribution_android_robot">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</string>
     <!-- Legal notice: keep the years, the name and GPLv3 as they are -->
     <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. Licensed under GPLv3 or later, without warranty.</string>
 

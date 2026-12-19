@@ -13,7 +13,6 @@
     <string name="about_support_sponsor">支持項目</string>
     <string name="about_support_star_description">在 GitHub 上為項目加星號</string>
     <string name="about_support_sponsor_description">透過 GitHub 贊助支持項目</string>
-    <string name="about_attribution_android_robot">Android 機械人是根據 Google 創作並分享的作品加以複製或修改，並依據《創作共用署名 3.0 授權》所述條款使用。</string>
     <string name="star_card_sure_description">好啊，開啟 GitHub 上的項目並加星號</string>
     <string name="config_binding_address_label">綁定位址</string>
     <string name="config_binding_network">網絡 (0.0.0.0)</string>

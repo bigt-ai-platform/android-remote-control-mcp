@@ -168,12 +168,6 @@
     <string name="about_link_license">رخصة MIT</string>
     <string name="about_link_third_party_licenses">تراخيص الطرف الثالث</string>
     <string name="about_link_issues">الإبلاغ عن مشكلة</string>
-    <string name="about_link_tunnel_status">حالة النفق</string>
-    <string name="about_link_tunnel_server_repository">مستودع خادم النفق</string>
-    <string name="about_attributions_section">الإسنادات</string>
-    <string name="about_attribution_dbip">بيانات تحديد الموقع الجغرافي عبر IP من DB-IP (db-ip.com)، مرخّصة بموجب CC BY 4.0.</string>
-    <string name="about_attribution_privacy_model">نموذج كشف البيانات الشخصية لوضع الخصوصية من Ai4Privacy (رخصة MIT). مبني باستخدام Llama.</string>
-    <string name="about_attribution_android_robot">يتم إعادة إنتاج الروبوت Android أو تعديله من العمل الذي تم إنشاؤه ومشاركته بواسطة Google واستخدامه وفقًا للشروط الموضحة في ترخيص Creative Commons 3.0 Attribution.</string>
     <string name="about_footer">مفتوح المصدر، رخصة MIT</string>
     <string name="star_card_title">هل تستمتع بـ MobileMCP؟</string>
     <string name="star_card_body">يساعد النجم الموجود على GitHub الأشخاص الآخرين في العثور عليه.</string>

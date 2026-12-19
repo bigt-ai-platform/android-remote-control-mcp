@@ -1,6 +1,5 @@
 package com.danielealbano.androidremotecontrolmcp.ui.screens
 
-import com.danielealbano.androidremotecontrolmcp.services.tunnel.arctunnel.ArcTunnelStatusPage
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -27,11 +26,6 @@ class AboutLegalNoticesTest {
 
         assertTrue(links.isNotEmpty()) { "AboutLinks declares no URL constant" }
         links.forEach { link -> assertTrue(link.startsWith("https://")) { "$link is not an https URL" } }
-    }
-
-    @Test
-    fun `the tunnel status link opens the page the app reads its status from`() {
-        assertEquals(ArcTunnelStatusPage.PAGE_URL, AboutLinks.TUNNEL_STATUS_URL)
     }
 
     @Test
@@ -98,14 +92,11 @@ class AboutLegalNoticesTest {
     }
 
     @Test
-    fun `no about string except the model attribution mentions MIT`() {
+    fun `no about string mentions MIT`() {
         val aboutStrings = stringsXml().filterKeys { it.startsWith("about_") }
 
-        aboutStrings.filterKeys { it != MODEL_ATTRIBUTION }.forEach { (name, value) ->
+        aboutStrings.forEach { (name, value) ->
             assertFalse(MIT_WORD.containsMatchIn(value)) { "$name still mentions MIT: $value" }
-        }
-        assertTrue(MIT_WORD.containsMatchIn(aboutStrings.getValue(MODEL_ATTRIBUTION))) {
-            "$MODEL_ATTRIBUTION must keep naming the model's own MIT license"
         }
     }
 
@@ -171,7 +162,6 @@ class AboutLegalNoticesTest {
         const val GPL_TEXT_SIZE = 35149
         const val GPL_TEXT_SHA256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         const val STRINGS_XML = "src/main/res/values/strings.xml"
-        const val MODEL_ATTRIBUTION = "about_attribution_privacy_model"
         const val ABOUT_SCREEN_KT =
             "src/main/kotlin/com/danielealbano/androidremotecontrolmcp/ui/screens/AboutScreen.kt"
         val MIT_WORD = Regex("\\bMIT\\b")

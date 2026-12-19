@@ -168,12 +168,6 @@
     <string name="about_link_license">GNU GPLv3 বা পরবর্তী</string>
     <string name="about_link_third_party_licenses">তৃতীয় পক্ষের লাইসেন্স</string>
     <string name="about_link_issues">সমস্যা রিপোর্ট করুন</string>
-    <string name="about_link_tunnel_status">টানেলের স্ট্যাটাস</string>
-    <string name="about_link_tunnel_server_repository">টানেল সার্ভার রিপোজিটরি</string>
-    <string name="about_attributions_section">কৃতজ্ঞতা স্বীকার</string>
-    <string name="about_attribution_dbip">IP জিওলোকেশন ডেটা DB-IP (db-ip.com)-এর, CC BY 4.0-এর অধীনে লাইসেন্সপ্রাপ্ত।</string>
-    <string name="about_attribution_privacy_model">গোপনীয়তা মোডের PII শনাক্তকরণ মডেলটি Ai4Privacy-এর (MIT লাইসেন্স)। Built with Llama.</string>
-    <string name="about_attribution_android_robot">Android রোবটটি Google-এর তৈরি ও শেয়ার করা কাজ থেকে পুনরুৎপাদিত বা পরিবর্তিত এবং Creative Commons 3.0 Attribution License-এ বর্ণিত শর্তাবলি অনুযায়ী ব্যবহৃত।</string>
     <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. GPLv3 বা পরবর্তী সংস্করণের অধীনে লাইসেন্সপ্রাপ্ত, কোনো ওয়ারেন্টি ছাড়াই।</string>
     <string name="star_card_title">MobileMCP ভালো লাগছে?</string>
     <string name="star_card_body">GitHub-এ একটি স্টার দিলে অন্যদের এটি খুঁজে পেতে সুবিধা হয়।</string>

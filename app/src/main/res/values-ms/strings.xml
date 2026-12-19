@@ -168,12 +168,6 @@
     <string name="about_link_license">GNU GPLv3 atau lebih baharu</string>
     <string name="about_link_third_party_licenses">Lesen pihak ketiga</string>
     <string name="about_link_issues">Laporkan Isu</string>
-    <string name="about_link_tunnel_status">Status Terowong</string>
-    <string name="about_link_tunnel_server_repository">Repositori Pelayan Terowong</string>
-    <string name="about_attributions_section">Atribusi</string>
-    <string name="about_attribution_dbip">Data geolokasi IP oleh DB-IP (db-ip.com), dilesenkan di bawah CC BY 4.0.</string>
-    <string name="about_attribution_privacy_model">Model pengesanan PII Mod Privasi oleh Ai4Privacy (lesen MIT). Built with Llama.</string>
-    <string name="about_attribution_android_robot">Robot Android diterbitkan semula atau diubah suai daripada karya yang dicipta dan dikongsi oleh Google dan digunakan mengikut terma yang diterangkan dalam Lesen Atribusi Creative Commons 3.0.</string>
     <string name="about_footer">Hak cipta 2026–2027 Daniele Salvatore Albano. Dilesenkan di bawah GPLv3 atau lebih baharu, tanpa waranti.</string>
     <string name="star_card_title">Suka MobileMCP?</string>
     <string name="star_card_body">Bintang di GitHub membantu orang lain menemuinya.</string>

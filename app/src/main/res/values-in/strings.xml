@@ -168,12 +168,6 @@
     <string name="about_link_license">Lisensi MIT</string>
     <string name="about_link_third_party_licenses">Lisensi pihak ketiga</string>
     <string name="about_link_issues">Laporkan Masalah</string>
-    <string name="about_link_tunnel_status">Status Tunnel</string>
-    <string name="about_link_tunnel_server_repository">Repositori Server Tunnel</string>
-    <string name="about_attributions_section">Atribusi</string>
-    <string name="about_attribution_dbip">Data geolokasi IP oleh DB-IP (db-ip.com), dilisensikan di bawah CC BY 4.0.</string>
-    <string name="about_attribution_privacy_model">Model deteksi PII Mode Privasi oleh Ai4Privacy (lisensi MIT). Dibuat dengan Llama.</string>
-    <string name="about_attribution_android_robot">Robot Android direproduksi atau dimodifikasi dari karya yang dibuat dan dibagikan oleh Google dan digunakan sesuai dengan persyaratan yang dijelaskan dalam Lisensi Atribusi Creative Commons 3.0.</string>
     <string name="about_footer">Sumber Terbuka, Lisensi MIT</string>
     <string name="star_card_title">Menikmati MobileMCP?</string>
     <string name="star_card_body">Bintang di GitHub membantu orang lain menemukannya.</string>

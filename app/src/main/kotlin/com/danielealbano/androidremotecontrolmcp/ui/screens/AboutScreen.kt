@@ -30,9 +30,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.LibraryBooks
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.ReportProblem
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
@@ -86,7 +84,6 @@ fun AboutScreen(
 ) {
     val context = LocalContext.current
 
-    val openLink = stringResource(R.string.a11y_action_open_link)
     Column(modifier = modifier.fillMaxSize()) {
         TopAppBar(
             title = { TopBarTitle(stringResource(R.string.tab_about)) },
@@ -169,52 +166,6 @@ fun AboutScreen(
                 AboutLinks.THIRD_PARTY_LICENSES_URL,
             )
             AboutLinkItem(R.string.about_link_issues, Icons.Default.ReportProblem, AboutLinks.ISSUES_URL)
-            AboutLinkItem(R.string.about_link_tunnel_status, Icons.Default.MonitorHeart, AboutLinks.TUNNEL_STATUS_URL)
-            AboutLinkItem(
-                R.string.about_link_tunnel_server_repository,
-                Icons.Default.Dns,
-                AboutLinks.TUNNEL_SERVER_REPOSITORY_URL,
-            )
-
-            Spacer(Modifier.height(16.dp))
-            HorizontalDivider()
-            Spacer(Modifier.height(16.dp))
-
-            // Attributions section
-            Text(
-                text = stringResource(R.string.about_attributions_section),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.about_attribution_dbip),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
-                modifier =
-                    Modifier.clickable(onClickLabel = openLink) {
-                        runCatching {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(AboutLinks.DBIP_URL)))
-                        }
-                    },
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.about_attribution_privacy_model),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
-                modifier =
-                    Modifier.clickable(onClickLabel = openLink) {
-                        runCatching {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(AboutLinks.PRIVACY_MODEL_URL)))
-                        }
-                    },
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.about_attribution_android_robot),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
 
             Spacer(Modifier.height(24.dp))
 

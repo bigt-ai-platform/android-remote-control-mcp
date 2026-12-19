@@ -168,12 +168,6 @@
     <string name="about_link_license">GNU GPLv3 или новее</string>
     <string name="about_link_third_party_licenses">Сторонние лицензии</string>
     <string name="about_link_issues">Сообщить о проблеме</string>
-    <string name="about_link_tunnel_status">Состояние туннеля</string>
-    <string name="about_link_tunnel_server_repository">Репозиторий сервера туннеля</string>
-    <string name="about_attributions_section">Атрибуция</string>
-    <string name="about_attribution_dbip">Данные геолокации по IP предоставлены DB-IP (db-ip.com) по лицензии CC BY 4.0.</string>
-    <string name="about_attribution_privacy_model">Модель распознавания PII для Режима конфиденциальности создана Ai4Privacy (лицензия MIT). Built with Llama.</string>
-    <string name="about_attribution_android_robot">Робот Android воспроизведен или изменен на основе работы, созданной и опубликованной Google, и используется в соответствии с условиями лицензии Creative Commons 3.0 Attribution.</string>
     <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. Распространяется по лицензии GPLv3 или новее, без гарантий.</string>
     <string name="star_card_title">Нравится MobileMCP?</string>
     <string name="star_card_body">Звезда на GitHub поможет другим людям найти этот проект.</string>

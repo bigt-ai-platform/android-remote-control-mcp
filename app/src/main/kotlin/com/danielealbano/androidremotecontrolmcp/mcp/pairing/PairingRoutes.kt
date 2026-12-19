@@ -79,6 +79,10 @@ fun Route.installPairingRoutes(deps: PairingRouteDeps) {
             R.string.log_device_paired,
             claimed.device.name ?: claimed.device.id,
         )
+        // A consumed code is single-use, but the phone can be paired by many clients
+        // (for example several wallet DIDs). Keep a fresh code ready so another client
+        // can pair without restarting the server.
+        deps.codeRegistry.issue()
         call.respondText(
             McpJson.encodeToString(
                 PairClaimResponse.serializer(),

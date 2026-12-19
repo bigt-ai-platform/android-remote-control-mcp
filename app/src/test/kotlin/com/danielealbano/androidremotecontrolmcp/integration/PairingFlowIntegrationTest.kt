@@ -14,6 +14,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
@@ -132,6 +133,27 @@ class PairingFlowIntegrationTest {
                 assertEquals(HttpStatusCode.OK, first.status)
                 assertEquals(HttpStatusCode.NotFound, second.status)
                 assertEquals(1, context.deviceRepository.getDevices().size)
+            }
+        }
+
+    @Test
+    @DisplayName("a fresh code is issued after a claim so multiple clients can pair")
+    fun freshCodeAllowsAnotherClient() =
+        runTest {
+            McpIntegrationTestHelper.withPairingTestApplication { context ->
+                val firstCode = context.codeRegistry.issue()
+                val firstToken = claimToken(context, firstCode.code)
+
+                val rotated = context.codeRegistry.current()
+                assertNotNull(rotated)
+                assertNotEquals(firstCode.code, rotated!!.code)
+
+                val secondToken = claimToken(context, rotated.code)
+
+                assertNotEquals(firstToken, secondToken)
+                assertEquals(2, context.deviceRepository.getDevices().size)
+                assertNotEquals(HttpStatusCode.Unauthorized, mcpInitialize(context, firstToken).status)
+                assertNotEquals(HttpStatusCode.Unauthorized, mcpInitialize(context, secondToken).status)
             }
         }
 

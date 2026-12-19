@@ -1,5 +1,5 @@
 .PHONY: help check-deps check-deps-updates update-deps build build-foss build-release build-release-foss clean \
-        test-unit test-integration test-e2e test coverage privacy-benchmark \
+        test-unit test-integration test-e2e e2e-local-pairing test coverage privacy-benchmark \
         lint lint-fix \
         install install-release uninstall grant-permissions start-server forward-port \
         setup-emulator start-emulator stop-emulator \
@@ -163,6 +163,9 @@ test-integration: ## Run integration tests (JVM-based, no emulator required)
 
 test-e2e: ## Run E2E tests (requires rootful podman socket)
 	$(if $(wildcard .env),set -a && . ./.env && set +a &&,) DOCKER_HOST=unix:///run/podman/podman.sock TESTCONTAINERS_RYUK_DISABLED=true $(GRADLE) :e2e-tests:cleanTest :e2e-tests:test
+
+e2e-local-pairing: ## Clean the connected phone, start ../dai dev.sh web, pair it and verify it
+	scripts/e2e-local-pairing.sh
 
 privacy-benchmark: ## Run the Privacy Mode effectiveness benchmark (downloads model + dataset to privacy-benchmark/.cache on first run)
 	$(GRADLE) :privacy-benchmark:run $(if $(BENCHMARK_ARGS),--args="$(BENCHMARK_ARGS)",)

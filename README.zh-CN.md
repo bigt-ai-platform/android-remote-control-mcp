@@ -5,7 +5,6 @@
 [![CI](https://github.com/danielealbano/android-remote-control-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/danielealbano/android-remote-control-mcp/actions/workflows/ci.yml)
 [![License: GPL v3 or later](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](LICENSE.md)
 [![Tunnel status](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fstatus.arc-tunnel.io%2Findex.json&query=%24.data.attributes.aggregate_state&label=tunnel&color=blue)](https://status.arc-tunnel.io/)
-[![Docs](https://img.shields.io/badge/docs-arc.danielealbano.me-blue)](https://arc.danielealbano.me)
 
 MobileMCP 是一款适用于 Android 和 HarmonyOS 的应用，直接在手机上运行 MCP 服务器，因此 Claude、ChatGPT、Gemini 或其他任何 MCP 客户端都可以借助无障碍服务读取屏幕并使用手机上的任何应用，无需在手机旁放一台电脑，无需数据线，也无需 root。免费的端到端加密隧道无需账号即可为手机提供一个公开的 HTTPS 地址，因此只需批准一个配对码，就能将手机添加到 Claude.ai 或 ChatGPT；可选的隐私模式会检测手机上的个人数据，并在任何内容到达 AI 提供商之前将其隐藏。位于 [`ios/`](ios/README.md) 的独立 iOS 应用是一个有限版本，仅在打开时运行本地 MCP 服务器，只提供应用内和需授权的工具，不支持跨应用屏幕或触控控制、隧道或配对流程。
 
@@ -36,27 +35,27 @@ MobileMCP 是一款适用于 Android 和 HarmonyOS 的应用，直接在手机�
 
 ## 快速开始
 
-1. [安装应用](https://arc.danielealbano.me/getting-started/install/)：在手机上从 [Releases](https://github.com/danielealbano/android-remote-control-mcp/releases) 页面下载应用并打开该文件即可，只需几分钟，无需电脑。
-2. [设置手机](https://arc.danielealbano.me/getting-started/setup/)：开启应用的无障碍服务，授予您需要的可选权限，然后在“服务器”标签页上点按“启动”；远程访问默认已通过免费的端到端加密隧道开启。
-3. 连接 AI 智能体：可以是[在线智能体](https://arc.danielealbano.me/getting-started/connect-online-agents/)，例如 Claude.ai、ChatGPT、Gemini 或 Kimi，只需添加手机并在手机上批准登录；也可以是[电脑上的智能体](https://arc.danielealbano.me/getting-started/connect-desktop-and-coding-agents/)，例如 Claude Code，使用地址和令牌连接。
+1. [安装应用](docs/getting-started/install.md)：在手机上从 [Releases](https://github.com/danielealbano/android-remote-control-mcp/releases) 页面下载应用并打开该文件即可，只需几分钟，无需电脑。
+2. [设置手机](docs/getting-started/setup.md)：开启应用的无障碍服务，授予您需要的可选权限，然后在“服务器”标签页上点按“启动”；远程访问默认已通过免费的端到端加密隧道开启。
+3. 连接 AI 智能体：可以是[在线智能体](docs/getting-started/connect-online-agents.md)，例如 Claude.ai、ChatGPT、Gemini 或 Kimi，只需添加手机并在手机上批准登录；也可以是[电脑上的智能体](docs/getting-started/connect-desktop-and-coding-agents.md)，例如 Claude Code，使用地址和令牌连接。
 
-[文档](https://arc.danielealbano.me)涵盖使用指南、配置、安全模型以及全部 95 个工具的参考说明，其源文件位于 [docs/](docs/README.md)，GitHub 上也会显示相同的页面。
+[文档](docs/README.md)涵盖使用指南、配置、安全模型以及全部 95 个工具的参考说明，其源文件位于 [docs/](docs/README.md)，GitHub 上也会显示相同的页面。
 
 ## 功能
 
-下表按模型可以在手机上执行的操作对工具进行分组。每个工具都可以在“设置”中的“MCP 工具”页面关闭，[工具参考](https://arc.danielealbano.me/tools/overview/)则介绍了每个工具的参数、结果及其所需条件。
+下表按模型可以在手机上执行的操作对工具进行分组。每个工具都可以在“设置”中的“MCP 工具”页面关闭，[工具参考](docs/tools/overview.md)则介绍了每个工具的参数、结果及其所需条件。
 
 | 类别 | 模型可以做什么 |
 |---|---|
-| 控制手机 | 以紧凑文本形式[读取屏幕](https://arc.danielealbano.me/tools/screen-introspection/)并可附带截图，在任意位置[点按、滑动和滚动](https://arc.danielealbano.me/tools/touch-actions/)，执行[双指张合手势，以及用多根手指绘制的手势](https://arc.danielealbano.me/tools/gestures/)，[找到任何应用的按钮、输入框和列表并使用它们](https://arc.danielealbano.me/tools/node-actions/)，像键盘一样[输入文字](https://arc.danielealbano.me/tools/text-input/)，[按返回键和主屏幕键、打开最近任务](https://arc.danielealbano.me/tools/system-actions/)，[使用剪贴板并等待屏幕稳定](https://arc.danielealbano.me/tools/utilities/)，[打开、列出和停止应用](https://arc.danielealbano.me/tools/apps/)，以及[直接跳转到设置页面、深层链接或应用的某项操作](https://arc.danielealbano.me/tools/intents/) |
-| [文件](https://arc.danielealbano.me/tools/files/)和[分享](https://arc.danielealbano.me/tools/sharing/) | 读取、写入、编辑、下载和删除文件，接收您分享给本应用的内容，并为文件生成临时下载链接 |
-| [相机](https://arc.danielealbano.me/tools/camera/) | 拍照（返回给模型或保存）以及录制视频 |
-| [通知](https://arc.danielealbano.me/tools/notifications/) | 读取通知，打开、关闭和延后通知，点按通知中的按钮并回复消息 |
-| [通讯录](https://arc.danielealbano.me/tools/contacts/) | 搜索、创建、修改和删除联系人及其群组 |
-| [通话](https://arc.danielealbano.me/tools/calls/) | 拨打、接听、拒接和挂断 SIM 卡通话，并搜索通话记录 |
-| [日历](https://arc.danielealbano.me/tools/calendar/) | 搜索、创建、修改和删除活动（包括重复活动），回复邀请，并在手机上创建日历 |
-| [位置信息](https://arc.danielealbano.me/tools/location/) | 获取手机所在的位置，并在系统能够查询到时提供街道地址 |
-| [Shell](https://arc.danielealbano.me/tools/shell/) | 在前台或后台运行 Shell 命令，并在您允许时通过 Shizuku 或 `su` 运行提权命令 |
+| 控制手机 | 以紧凑文本形式[读取屏幕](docs/tools/screen-introspection.md)并可附带截图，在任意位置[点按、滑动和滚动](docs/tools/touch-actions.md)，执行[双指张合手势，以及用多根手指绘制的手势](docs/tools/gestures.md)，[找到任何应用的按钮、输入框和列表并使用它们](docs/tools/node-actions.md)，像键盘一样[输入文字](docs/tools/text-input.md)，[按返回键和主屏幕键、打开最近任务](docs/tools/system-actions.md)，[使用剪贴板并等待屏幕稳定](docs/tools/utilities.md)，[打开、列出和停止应用](docs/tools/apps.md)，以及[直接跳转到设置页面、深层链接或应用的某项操作](docs/tools/intents.md) |
+| [文件](docs/tools/files.md)和[分享](docs/tools/sharing.md) | 读取、写入、编辑、下载和删除文件，接收您分享给本应用的内容，并为文件生成临时下载链接 |
+| [相机](docs/tools/camera.md) | 拍照（返回给模型或保存）以及录制视频 |
+| [通知](docs/tools/notifications.md) | 读取通知，打开、关闭和延后通知，点按通知中的按钮并回复消息 |
+| [通讯录](docs/tools/contacts.md) | 搜索、创建、修改和删除联系人及其群组 |
+| [通话](docs/tools/calls.md) | 拨打、接听、拒接和挂断 SIM 卡通话，并搜索通话记录 |
+| [日历](docs/tools/calendar.md) | 搜索、创建、修改和删除活动（包括重复活动），回复邀请，并在手机上创建日历 |
+| [位置信息](docs/tools/location.md) | 获取手机所在的位置，并在系统能够查询到时提供街道地址 |
+| [Shell](docs/tools/shell.md) | 在前台或后台运行 Shell 命令，并在您允许时通过 Shizuku 或 `su` 运行提权命令 |
 
 ## 与其他项目的对比
 

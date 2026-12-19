@@ -5,7 +5,6 @@
 [![CI](https://github.com/danielealbano/android-remote-control-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/danielealbano/android-remote-control-mcp/actions/workflows/ci.yml)
 [![License: GPL v3 or later](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](LICENSE.md)
 [![Tunnel status](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fstatus.arc-tunnel.io%2Findex.json&query=%24.data.attributes.aggregate_state&label=tunnel&color=blue)](https://status.arc-tunnel.io/)
-[![Docs](https://img.shields.io/badge/docs-arc.danielealbano.me-blue)](https://arc.danielealbano.me)
 
 MobileMCP is an Android and HarmonyOS app that runs an MCP server on the phone itself, so Claude, ChatGPT, Gemini or any other MCP client can read the screen and use any app on the phone through the accessibility service, with no computer next to the phone, no cable and no root. A free end-to-end encrypted tunnel gives the phone a public HTTPS address with no account, so you can add it to Claude.ai or ChatGPT by approving a code, and the optional Privacy Mode detects personal data on the phone and hides it before anything reaches the AI provider. A separate, limited iOS app under [`ios/`](ios/README.md) runs a local MCP server while open and exposes app-local and permission-gated tools only, without cross-app screen or touch control, tunnel, or pairing flow.
 
@@ -36,27 +35,27 @@ If MobileMCP is useful to you, a ⭐ on the repo helps others find it, since sta
 
 ## Quick start
 
-1. [Install the app](https://arc.danielealbano.me/getting-started/install/) by downloading it on the phone from the [Releases](https://github.com/danielealbano/android-remote-control-mcp/releases) page and opening the file, which takes a couple of minutes and needs no computer.
-2. [Set up the phone](https://arc.danielealbano.me/getting-started/setup/) by turning on the accessibility service of the app, granting the optional permissions you need and tapping Start on the Server tab; remote access is already on by default with the free end-to-end encrypted tunnel.
-3. Connect an agent, either [an online one](https://arc.danielealbano.me/getting-started/connect-online-agents/) such as Claude.ai, ChatGPT, Gemini or Kimi, by adding the phone and approving the login on it, or [one on your computer](https://arc.danielealbano.me/getting-started/connect-desktop-and-coding-agents/) such as Claude Code, with the address and the token.
+1. [Install the app](docs/getting-started/install.md) by downloading it on the phone from the [Releases](https://github.com/danielealbano/android-remote-control-mcp/releases) page and opening the file, which takes a couple of minutes and needs no computer.
+2. [Set up the phone](docs/getting-started/setup.md) by turning on the accessibility service of the app, granting the optional permissions you need and tapping Start on the Server tab; remote access is already on by default with the free end-to-end encrypted tunnel.
+3. Connect an agent, either [an online one](docs/getting-started/connect-online-agents.md) such as Claude.ai, ChatGPT, Gemini or Kimi, by adding the phone and approving the login on it, or [one on your computer](docs/getting-started/connect-desktop-and-coding-agents.md) such as Claude Code, with the address and the token.
 
-The [documentation](https://arc.danielealbano.me) covers the guides, the configuration, the security model and the reference of all 95 tools, and its sources are in [docs/](docs/README.md), where GitHub shows the same pages.
+The [documentation](docs/README.md) covers the guides, the configuration, the security model and the reference of all 95 tools, and its sources are in [docs/](docs/README.md), where GitHub shows the same pages.
 
 ## What it can do
 
-The table groups the tools by what they let a model do on the phone, and every tool can also be turned off in Settings, MCP Tools, while the [tool reference](https://arc.danielealbano.me/tools/overview/) describes each one with its parameters, its results and what it needs.
+The table groups the tools by what they let a model do on the phone, and every tool can also be turned off in Settings, MCP Tools, while the [tool reference](docs/tools/overview.md) describes each one with its parameters, its results and what it needs.
 
 | Area | What a model can do |
 |---|---|
-| Control the phone | [Read the screen](https://arc.danielealbano.me/tools/screen-introspection/) as compact text with an optional screenshot, [tap, swipe and scroll](https://arc.danielealbano.me/tools/touch-actions/) anywhere, [pinch and draw gestures](https://arc.danielealbano.me/tools/gestures/) with several fingers, [find the buttons, fields and lists of any app and use them](https://arc.danielealbano.me/tools/node-actions/), [type](https://arc.danielealbano.me/tools/text-input/) the way a keyboard does, [press Back, Home and Recents](https://arc.danielealbano.me/tools/system-actions/), [use the clipboard and wait for the screen to settle](https://arc.danielealbano.me/tools/utilities/), [open, list and stop apps](https://arc.danielealbano.me/tools/apps/), and [go straight to a settings page, a deep link or an action of an app](https://arc.danielealbano.me/tools/intents/) |
-| [Files](https://arc.danielealbano.me/tools/files/) and [sharing](https://arc.danielealbano.me/tools/sharing/) | Read, write, edit, download and delete files, receive what you share to the app and turn a file into a temporary download link |
-| [Camera](https://arc.danielealbano.me/tools/camera/) | Take photos, returned to the model or saved, and record videos |
-| [Notifications](https://arc.danielealbano.me/tools/notifications/) | Read the notifications, open, dismiss and snooze them, press their buttons and reply to messages |
-| [Contacts](https://arc.danielealbano.me/tools/contacts/) | Search, create, change and delete contacts and their groups |
-| [Calls](https://arc.danielealbano.me/tools/calls/) | Place, answer, reject and end SIM calls, and search the call log |
-| [Calendar](https://arc.danielealbano.me/tools/calendar/) | Search, create, change and delete events, repeating ones included, answer invitations and create calendars on the phone |
-| [Location](https://arc.danielealbano.me/tools/location/) | Tell where the phone is, with the street address when the platform can look it up |
-| [Shell](https://arc.danielealbano.me/tools/shell/) | Run shell commands, in the foreground or in the background, and elevated ones through Shizuku or `su` when you allow them |
+| Control the phone | [Read the screen](docs/tools/screen-introspection.md) as compact text with an optional screenshot, [tap, swipe and scroll](docs/tools/touch-actions.md) anywhere, [pinch and draw gestures](docs/tools/gestures.md) with several fingers, [find the buttons, fields and lists of any app and use them](docs/tools/node-actions.md), [type](docs/tools/text-input.md) the way a keyboard does, [press Back, Home and Recents](docs/tools/system-actions.md), [use the clipboard and wait for the screen to settle](docs/tools/utilities.md), [open, list and stop apps](docs/tools/apps.md), and [go straight to a settings page, a deep link or an action of an app](docs/tools/intents.md) |
+| [Files](docs/tools/files.md) and [sharing](docs/tools/sharing.md) | Read, write, edit, download and delete files, receive what you share to the app and turn a file into a temporary download link |
+| [Camera](docs/tools/camera.md) | Take photos, returned to the model or saved, and record videos |
+| [Notifications](docs/tools/notifications.md) | Read the notifications, open, dismiss and snooze them, press their buttons and reply to messages |
+| [Contacts](docs/tools/contacts.md) | Search, create, change and delete contacts and their groups |
+| [Calls](docs/tools/calls.md) | Place, answer, reject and end SIM calls, and search the call log |
+| [Calendar](docs/tools/calendar.md) | Search, create, change and delete events, repeating ones included, answer invitations and create calendars on the phone |
+| [Location](docs/tools/location.md) | Tell where the phone is, with the street address when the platform can look it up |
+| [Shell](docs/tools/shell.md) | Run shell commands, in the foreground or in the background, and elevated ones through Shizuku or `su` when you allow them |
 
 ## How it compares
 

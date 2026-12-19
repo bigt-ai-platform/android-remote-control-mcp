@@ -158,17 +158,11 @@
     <string name="about_author_section">Pengarang</string>
     <string name="about_author_x_description">Profil di X</string>
     <string name="about_author_linkedin_description">Profil di LinkedIn</string>
-    <string name="about_support_body">MobileMCP dan tunnel terenkripsi ujung-ke-ujungnya gratis, dan saya sendiri yang membayar server tunnelnya, jadi bintang atau sponsor membantu menjaga keduanya tetap berjalan.</string>
-    <string name="about_support_star">Bintangi proyek tersebut</string>
-    <string name="about_support_sponsor">Dukung proyek ini</string>
-    <string name="about_support_star_description">Bintangi proyek di GitHub</string>
-    <string name="about_support_sponsor_description">Dukung proyek dengan sponsor GitHub</string>
     <string name="about_links_section">Tautan</string>
     <string name="about_link_github">Repositori GitHub</string>
     <string name="about_link_license">Lisensi MIT</string>
     <string name="about_link_third_party_licenses">Lisensi pihak ketiga</string>
     <string name="about_link_issues">Laporkan Masalah</string>
-    <string name="about_footer">Sumber Terbuka, Lisensi MIT</string>
     <string name="star_card_title">Menikmati MobileMCP?</string>
     <string name="star_card_body">Bintang di GitHub membantu orang lain menemukannya.</string>
     <string name="star_card_sure">Tentu</string>

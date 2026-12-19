@@ -15,7 +15,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 /**
  * Guards the GPLv3 "Appropriate Legal Notices" shown by the About screen: the links it opens point to files that
  * exist in the repository, `LICENSE.md` carries the GPL-3.0-or-later grant with the Play services additional
- * permission followed by the verbatim GPLv3 text, and the About strings carry copyright, license and no-warranty.
+ * permission followed by the verbatim GPLv3 text, and the About strings keep the GPL license links.
  * It also guards that the About screen exposes no personal e-mail address: contact goes through the issues link.
  */
 @DisplayName("About screen legal notices")
@@ -34,11 +34,6 @@ class AboutLegalNoticesTest {
             "https://danielealbano.me/?utm_source=android-remote-control-mcp&utm_medium=app",
             AboutLinks.WEBSITE_URL,
         )
-    }
-
-    @Test
-    fun `the support link opens the author's GitHub Sponsors profile`() {
-        assertEquals("https://github.com/sponsors/danielealbano", AboutLinks.SPONSORS_URL)
     }
 
     @Test
@@ -81,14 +76,13 @@ class AboutLegalNoticesTest {
     }
 
     @Test
-    fun `about strings carry the GPL notices`() {
+    fun `about strings keep the GPL license links without the support card or copyright footer`() {
         val strings = stringsXml()
-        val footer = strings.getValue("about_footer")
 
         assertEquals("GNU GPLv3 or later", strings["about_link_license"])
         assertEquals("Third-party licenses", strings["about_link_third_party_licenses"])
-        val parts = listOf("Copyright 2026–2027 Daniele Salvatore Albano", "GPLv3 or later", "without warranty")
-        parts.forEach { part -> assertTrue(footer.contains(part)) { "about_footer lacks \"$part\": $footer" } }
+        assertFalse(strings.containsKey("about_footer")) { "about_footer must not exist" }
+        assertFalse(strings.keys.any { it.startsWith("about_support_") }) { "about_support_* strings must not exist" }
     }
 
     @Test

@@ -158,17 +158,11 @@
     <string name="about_author_section">作者</string>
     <string name="about_author_x_description">X のプロフィール</string>
     <string name="about_author_linkedin_description">LinkedIn のプロフィール</string>
-    <string name="about_support_body">MobileMCP と、そのエンドツーエンドで暗号化されたトンネルは無料です。トンネル サーバーの費用は私が自分で負担しているため、スターやスポンサー支援が両方の継続に役立ちます。</string>
-    <string name="about_support_star">スターを付ける</string>
-    <string name="about_support_sponsor">支援する</string>
-    <string name="about_support_star_description">GitHub でプロジェクトにスターを付ける</string>
-    <string name="about_support_sponsor_description">GitHub のスポンサーになってプロジェクトを支援する</string>
     <string name="about_links_section">リンク</string>
     <string name="about_link_github">GitHub リポジトリ</string>
     <string name="about_link_license">GNU GPLv3 以降</string>
     <string name="about_link_third_party_licenses">サードパーティ ライセンス</string>
     <string name="about_link_issues">問題を報告</string>
-    <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. GPLv3 以降に基づきライセンスされています。無保証です。</string>
     <string name="star_card_title">MobileMCP を気に入りましたか？</string>
     <string name="star_card_body">GitHub でスターを付けていただくと、他の人がこのアプリを見つけやすくなります。</string>
     <string name="star_card_sure">はい</string>

@@ -362,16 +362,6 @@
     <string name="about_author_linkedin" translatable="false">LinkedIn</string>
     <!-- About tab: spoken by screen readers for the link to the author's profile on LinkedIn; keep LinkedIn as is -->
     <string name="about_author_linkedin_description">Profile on LinkedIn</string>
-    <!-- MobileMCP is the app's name: keep it as is -->
-    <string name="about_support_body">MobileMCP and its end-to-end encrypted tunnel are free, and I pay for the tunnel servers myself, so a star or a sponsorship helps keep both going.</string>
-    <!-- Button: gives the project a star on GitHub (to star is GitHub's verb for it) -->
-    <string name="about_support_star">Star the project</string>
-    <!-- About tab: button that opens the page to sponsor the project on GitHub -->
-    <string name="about_support_sponsor">Support the project</string>
-    <!-- Spoken for the buttons above, naming where each one goes -->
-    <string name="about_support_star_description">Star the project on GitHub</string>
-    <!-- About tab: spoken by screen readers for the Support the project button, naming where it goes -->
-    <string name="about_support_sponsor_description">Support the project with a GitHub sponsorship</string>
     <!-- Header of the section with links to the project -->
     <string name="about_links_section">Links</string>
     <!-- About tab: link that opens the project's source code on GitHub -->
@@ -382,9 +372,6 @@
     <string name="about_link_third_party_licenses">Third-party licenses</string>
     <!-- Link to report a bug on GitHub -->
     <string name="about_link_issues">Report an Issue</string>
-    <!-- Legal notice: keep the years, the name and GPLv3 as they are -->
-    <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. Licensed under GPLv3 or later, without warranty.</string>
-
     <!-- Server tab: a card asking the user to star the project on GitHub -->
     <!-- Title of the card; MobileMCP is the app's name: keep it as is -->
     <string name="star_card_title">Enjoying MobileMCP?</string>

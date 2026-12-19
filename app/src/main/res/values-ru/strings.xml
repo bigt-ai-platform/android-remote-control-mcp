@@ -158,17 +158,11 @@
     <string name="about_author_section">Автор</string>
     <string name="about_author_x_description">Профиль в X</string>
     <string name="about_author_linkedin_description">Профиль в LinkedIn</string>
-    <string name="about_support_body">MobileMCP и его туннель со сквозным шифрованием бесплатны, а за серверы туннеля я плачу сам, поэтому звезда или спонсорская поддержка помогают сохранить и то и другое.</string>
-    <string name="about_support_star">Поставить звезду</string>
-    <string name="about_support_sponsor">Поддержать проект</string>
-    <string name="about_support_star_description">Поставить звезду проекту на GitHub</string>
-    <string name="about_support_sponsor_description">Поддержать проект спонсорством на GitHub</string>
     <string name="about_links_section">Ссылки</string>
     <string name="about_link_github">Репозиторий GitHub</string>
     <string name="about_link_license">GNU GPLv3 или новее</string>
     <string name="about_link_third_party_licenses">Сторонние лицензии</string>
     <string name="about_link_issues">Сообщить о проблеме</string>
-    <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. Распространяется по лицензии GPLv3 или новее, без гарантий.</string>
     <string name="star_card_title">Нравится MobileMCP?</string>
     <string name="star_card_body">Звезда на GitHub поможет другим людям найти этот проект.</string>
     <string name="star_card_sure">Конечно</string>

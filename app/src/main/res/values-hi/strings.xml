@@ -158,17 +158,11 @@
     <string name="about_author_section">लेखक</string>
     <string name="about_author_x_description">X पर प्रोफ़ाइल</string>
     <string name="about_author_linkedin_description">LinkedIn पर प्रोफ़ाइल</string>
-    <string name="about_support_body">MobileMCP और इसका एंड-टू-एंड एन्क्रिप्ट (सुरक्षित) किया गया टनल मुफ़्त हैं और टनल सर्वर का खर्च मैं खुद उठाता हूं. इसलिए, आपका एक स्टार या स्पॉन्सरशिप इन दोनों को चालू रखने में मदद करता है.</string>
-    <string name="about_support_star">प्रोजेक्ट को स्टार दें</string>
-    <string name="about_support_sponsor">प्रोजेक्ट की मदद करें</string>
-    <string name="about_support_star_description">GitHub पर प्रोजेक्ट को स्टार दें</string>
-    <string name="about_support_sponsor_description">GitHub स्पॉन्सरशिप से प्रोजेक्ट की मदद करें</string>
     <string name="about_links_section">लिंक</string>
     <string name="about_link_github">GitHub रिपॉज़िटरी</string>
     <string name="about_link_license">GNU GPLv3 या इसके बाद का वर्शन</string>
     <string name="about_link_third_party_licenses">तीसरे पक्ष के लाइसेंस</string>
     <string name="about_link_issues">समस्या की शिकायत करें</string>
-    <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. GPLv3 या इसके बाद के वर्शन के तहत लाइसेंस किया गया, बिना किसी वारंटी के.</string>
     <string name="star_card_title">MobileMCP पसंद आ रहा है?</string>
     <string name="star_card_body">GitHub पर आपका एक स्टार, दूसरे लोगों को इसे ढूंढने में मदद करता है.</string>
     <string name="star_card_sure">ज़रूर</string>

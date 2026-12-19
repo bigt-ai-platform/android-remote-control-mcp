@@ -158,17 +158,11 @@
     <string name="about_author_section">作者</string>
     <string name="about_author_x_description">X 上的个人资料</string>
     <string name="about_author_linkedin_description">LinkedIn 上的个人资料</string>
-    <string name="about_support_body">MobileMCP 及其端到端加密隧道都是免费的，隧道服务器的费用由我自掏腰包，因此您的一个星标或一份赞助都能帮助两者持续运营下去。</string>
-    <string name="about_support_star">为项目加星标</string>
-    <string name="about_support_sponsor">支持该项目</string>
-    <string name="about_support_star_description">在 GitHub 上为项目加星标</string>
-    <string name="about_support_sponsor_description">通过 GitHub 赞助支持该项目</string>
     <string name="about_links_section">链接</string>
     <string name="about_link_github">GitHub 代码库</string>
     <string name="about_link_license">GNU GPLv3 或更高版本</string>
     <string name="about_link_third_party_licenses">第三方许可</string>
     <string name="about_link_issues">报告问题</string>
-    <string name="about_footer">版权所有 2026–2027 Daniele Salvatore Albano。依据 GPLv3 或更高版本授权，不提供任何担保。</string>
     <string name="star_card_title">喜欢 MobileMCP 吗？</string>
     <string name="star_card_body">在 GitHub 上加个星标，能帮助其他人发现它。</string>
     <string name="star_card_sure">好的</string>

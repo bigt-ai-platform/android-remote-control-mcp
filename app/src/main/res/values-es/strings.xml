@@ -158,17 +158,11 @@
     <string name="about_author_section">Autor</string>
     <string name="about_author_x_description">Perfil en X</string>
     <string name="about_author_linkedin_description">Perfil en LinkedIn</string>
-    <string name="about_support_body">MobileMCP y su túnel con cifrado de extremo a extremo son gratuitos, y los servidores del túnel los pago yo, así que una estrella o un patrocinio ayudan a mantener ambos en marcha.</string>
-    <string name="about_support_star">Dar una estrella</string>
-    <string name="about_support_sponsor">Apoyar el proyecto</string>
-    <string name="about_support_star_description">Dar una estrella al proyecto en GitHub</string>
-    <string name="about_support_sponsor_description">Apoyar el proyecto con un patrocinio en GitHub</string>
     <string name="about_links_section">Enlaces</string>
     <string name="about_link_github">Repositorio de GitHub</string>
     <string name="about_link_license">GNU GPLv3 o posterior</string>
     <string name="about_link_third_party_licenses">Licencias de terceros</string>
     <string name="about_link_issues">Informar de un problema</string>
-    <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano. Con licencia GPLv3 o posterior, sin garantía.</string>
     <string name="star_card_title">¿Te gusta MobileMCP?</string>
     <string name="star_card_body">Una estrella en GitHub ayuda a que otras personas lo encuentren.</string>
     <string name="star_card_sure">Claro</string>

@@ -158,17 +158,11 @@
     <string name="about_author_section">Pengarang</string>
     <string name="about_author_x_description">Profil di X</string>
     <string name="about_author_linkedin_description">Profil di LinkedIn</string>
-    <string name="about_support_body">MobileMCP dan terowong disulitkan hujung ke hujungnya adalah percuma, dan saya membayar sendiri pelayan terowong tersebut, jadi bintang atau tajaan membantu memastikan kedua-duanya terus berjalan.</string>
-    <string name="about_support_star">Bintangkan projek</string>
-    <string name="about_support_sponsor">Sokong projek</string>
-    <string name="about_support_star_description">Bintangkan projek di GitHub</string>
-    <string name="about_support_sponsor_description">Sokong projek dengan tajaan GitHub</string>
     <string name="about_links_section">Pautan</string>
     <string name="about_link_github">Repositori GitHub</string>
     <string name="about_link_license">GNU GPLv3 atau lebih baharu</string>
     <string name="about_link_third_party_licenses">Lesen pihak ketiga</string>
     <string name="about_link_issues">Laporkan Isu</string>
-    <string name="about_footer">Hak cipta 2026–2027 Daniele Salvatore Albano. Dilesenkan di bawah GPLv3 atau lebih baharu, tanpa waranti.</string>
     <string name="star_card_title">Suka MobileMCP?</string>
     <string name="star_card_body">Bintang di GitHub membantu orang lain menemuinya.</string>
     <string name="star_card_sure">Boleh</string>

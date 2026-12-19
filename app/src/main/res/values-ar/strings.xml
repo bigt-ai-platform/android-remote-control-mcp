@@ -158,17 +158,11 @@
     <string name="about_author_section">مؤلف</string>
     <string name="about_author_x_description">الملف الشخصي على X</string>
     <string name="about_author_linkedin_description">الملف الشخصي على LinkedIn</string>
-    <string name="about_support_body">إن MobileMCP ونفقها المشفر من طرف إلى طرف مجانيان، وأنا أدفع مقابل خوادم النفق بنفسي، لذا فإن النجمة أو الرعاية تساعد في استمرار كليهما.</string>
-    <string name="about_support_star">نجمة المشروع</string>
-    <string name="about_support_sponsor">دعم المشروع</string>
-    <string name="about_support_star_description">قم بنجمة المشروع على GitHub</string>
-    <string name="about_support_sponsor_description">دعم المشروع برعاية GitHub</string>
     <string name="about_links_section">الروابط</string>
     <string name="about_link_github">مستودع GitHub</string>
     <string name="about_link_license">رخصة MIT</string>
     <string name="about_link_third_party_licenses">تراخيص الطرف الثالث</string>
     <string name="about_link_issues">الإبلاغ عن مشكلة</string>
-    <string name="about_footer">مفتوح المصدر، رخصة MIT</string>
     <string name="star_card_title">هل تستمتع بـ MobileMCP؟</string>
     <string name="star_card_body">يساعد النجم الموجود على GitHub الأشخاص الآخرين في العثور عليه.</string>
     <string name="star_card_sure">بالتأكيد</string>

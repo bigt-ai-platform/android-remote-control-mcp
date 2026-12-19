@@ -158,17 +158,11 @@
     <string name="about_author_section">作者</string>
     <string name="about_author_x_description">X 個人檔案</string>
     <string name="about_author_linkedin_description">LinkedIn 個人檔案</string>
-    <string name="about_support_body">MobileMCP 及其端對端加密通道都是免費的，而通道伺服器的費用由我自掏腰包，因此你的一顆星號或贊助能幫助兩者持續運作。</string>
-    <string name="about_support_star">為專案加星號</string>
-    <string name="about_support_sponsor">支持專案</string>
-    <string name="about_support_star_description">在 GitHub 上為專案加星號</string>
-    <string name="about_support_sponsor_description">透過 GitHub 贊助支持專案</string>
     <string name="about_links_section">連結</string>
     <string name="about_link_github">GitHub 存放區</string>
     <string name="about_link_license">GNU GPLv3 或更新版本</string>
     <string name="about_link_third_party_licenses">第三方授權</string>
     <string name="about_link_issues">回報問題</string>
-    <string name="about_footer">Copyright 2026–2027 Daniele Salvatore Albano。採用 GPLv3 或更新版本授權，不提供任何擔保。</string>
     <string name="star_card_title">喜歡 MobileMCP 嗎？</string>
     <string name="star_card_body">在 GitHub 上給一顆星號，能幫助其他人發現它。</string>
     <string name="star_card_sure">好啊</string>

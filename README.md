@@ -7,7 +7,7 @@
 [![Tunnel status](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fstatus.arc-tunnel.io%2Findex.json&query=%24.data.attributes.aggregate_state&label=tunnel&color=blue)](https://status.arc-tunnel.io/)
 [![Docs](https://img.shields.io/badge/docs-arc.danielealbano.me-blue)](https://arc.danielealbano.me)
 
-MobileMCP is an Android and HarmonyOS app that runs an MCP server on the phone itself, so Claude, ChatGPT, Gemini or any other MCP client can read the screen and use any app on the phone through the accessibility service, with no computer next to the phone, no cable and no root. A free end-to-end encrypted tunnel gives the phone a public HTTPS address with no account, so you can add it to Claude.ai or ChatGPT by approving a code, and the optional Privacy Mode detects personal data on the phone and hides it before anything reaches the AI provider.
+MobileMCP is an Android and HarmonyOS app that runs an MCP server on the phone itself, so Claude, ChatGPT, Gemini or any other MCP client can read the screen and use any app on the phone through the accessibility service, with no computer next to the phone, no cable and no root. A free end-to-end encrypted tunnel gives the phone a public HTTPS address with no account, so you can add it to Claude.ai or ChatGPT by approving a code, and the optional Privacy Mode detects personal data on the phone and hides it before anything reaches the AI provider. A separate, limited iOS app under [`ios/`](ios/README.md) runs a local MCP server while open and exposes app-local and permission-gated tools only, without cross-app screen or touch control, tunnel, or pairing flow.
 
 > [!WARNING]
 > This software is provided as is, without warranty of any kind, for research and educational purposes only, and its authors do not condone using it for illegal, unauthorized or unethical activities, so you alone are responsible for making sure your use complies with the applicable laws and regulations, and by using it you agree to use it responsibly and at your own risk.
@@ -72,13 +72,15 @@ The table groups the tools by what they let a model do on the phone, and every t
 | Per-tool enable/disable | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
 | Multi-device support | :white_check_mark: | :white_check_mark: | :x: | :x: | :x: | :x: |
 | Camera, clipboard, files, downloads | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
-| iOS support | :x: | :white_check_mark: | :x: | :x: | :x: | :x: |
+| iOS support | Limited | :white_check_mark: | :x: | :x: | :x: | :x: |
 
 [mobile-mcp]: https://github.com/mobile-next/mobile-mcp
 [Android-MCP]: https://github.com/CursorTouch/Android-MCP
 [android-mcp-server]: https://github.com/minhalvp/android-mcp-server
 [adb-mcp]: https://github.com/srmorete/adb-mcp
 [droidrun-mcp]: https://github.com/chukfinley/droidrun-mcp-server
+
+The iOS build is limited to app-local and permission-gated tools while the app is open. It has no cross-app screen or touch control, shell, tunnel, or background server, as [`ios/README.md`](ios/README.md) documents.
 
 Most alternatives drive the phone through ADB from a computer, which needs a USB cable or the local network and a computer next to the phone, while this project runs on the phone itself, so the MCP endpoint can go through a tunnel and the phone can be used from anywhere. ADB-based tools also tend to return raw `uiautomator` XML, which can be 10 to 50 times more verbose than the compact screen state used here, and together with numbered screenshot annotations, configurable image quality and the option to turn off the tools you do not need, since every tool definition costs tokens on every turn, that keeps the cost of each step of an agent loop low.
 

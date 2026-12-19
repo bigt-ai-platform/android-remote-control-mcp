@@ -26,9 +26,9 @@ You MUST ALWAYS read these documents before ANY work:
 
 - `app/` — native Android app (Kotlin, Jetpack Compose, Ktor, Hilt, DataStore, Gradle).
 - `ohos/` — native HarmonyOS NEXT app (ArkTS/ArkUI plus the C++ tunnel wrapper).
-- Both apps are non-root and MUST keep the same MCP contract, pairing/auth behavior, tool names and prefixes, tunnel and Privacy Mode behavior, and user-facing documentation in `docs/`. Android is the reference implementation: shared protocol, tool, security or user-visible behavior changes MUST be evaluated for both apps and kept in parity unless the platform cannot support the capability, in which case the unsupported tool MUST return a clear permission/unsupported error and MUST NOT silently succeed.
-- Android-specific sections below (Jetpack Compose, AccessibilityService, DataStore, MockK, Redroid) govern `app/`. For `ohos/` follow the existing ArkTS/ArkUI code and HarmonyOS APIs; do not copy Android framework APIs into HarmonyOS code.
-- iOS is not a supported target. Do not claim iOS support or add an iOS app without an approved platform design that accounts for iOS not exposing a cross-app accessibility/automation API.
+- `ios/` — limited native iOS app (Swift 5, SwiftUI, Network.framework, iOS 17+, `ios/MobileMCP.xcodeproj`). It exposes only app-local and permission-gated tools while the app is open and active: device info, clipboard, URL opening, location, contacts search, calendar events, Documents files, and local notifications. It MUST NOT claim or fake cross-app control, screen capture, touch injection, app launching, shell, notifications from other apps, tunnel, OAuth or pairing-code flow, or background execution. iOS does not expose a public cross-app accessibility or automation API, so do not add private API or jailbreak-dependent tools.
+- `app/` and `ohos/` are non-root and MUST keep the same MCP contract, pairing/auth behavior, tool names and prefixes, tunnel and Privacy Mode behavior, and user-facing documentation in `docs/`. Android is the reference implementation: shared protocol, tool, security or user-visible behavior changes MUST be evaluated for both apps and kept in parity unless the platform cannot support the capability, in which case the unsupported tool MUST return a clear permission/unsupported error and MUST NOT silently succeed. `ios/` keeps the shared MCP wire contract (`POST /mcp`, stateless JSON-RPC, bearer authentication, `tools/list` and `tools/call`, untrusted-content warning, action-only confirmations without the warning) but uses its own limited `ios_` tool surface because it is not a full port.
+- Android-specific sections below (Jetpack Compose, AccessibilityService, DataStore, MockK, Redroid) govern `app/`. For `ohos/` follow the existing ArkTS/ArkUI code and HarmonyOS APIs; do not copy Android framework APIs into HarmonyOS code. For `ios/` follow SwiftUI and iOS framework APIs and the limits documented in `ios/README.md`.
 
 ---
 
@@ -212,10 +212,10 @@ This project uses specialized subagents (defined in `.claude/agents/`) to enforc
 
 - All relevant automated tests are written AND passing (unit, integration, e2e as appropriate).
 - No linting warnings/errors (ktlint or detekt for Kotlin; resolve ArkTS/HarmonyOS build diagnostics for `ohos/` changes).
-- The affected app builds without errors and without warnings: Android `./gradlew build` succeeds; HarmonyOS changes build with `scripts/ohos/build_hap.sh`.
-- All Android Services (AccessibilityService, McpServerService) handle lifecycle correctly (no memory leaks, proper cleanup); HarmonyOS abilities, extensions and native resources are cleaned up correctly.
+- The affected app builds without errors and without warnings: Android `./gradlew build` succeeds; HarmonyOS changes build with `scripts/ohos/build_hap.sh`; iOS changes must build in Xcode or with `xcodebuild -project ios/MobileMCP.xcodeproj -scheme MobileMCP -sdk iphonesimulator -configuration Debug build` on macOS. If the host has no Xcode or macOS, perform static validation only and state explicitly in the final report that the iOS target was not compiled.
+- All Android Services (AccessibilityService, McpServerService) handle lifecycle correctly (no memory leaks, proper cleanup); HarmonyOS abilities, extensions and native resources are cleaned up correctly; iOS listeners, connections and permission continuations are cancelled and resumed correctly.
 - No TODOs, no commented-out dead code, no "temporary hacks".
-- Changes are small, readable, and aligned with existing platform patterns (Kotlin/Android for `app/`, ArkTS/ArkUI for `ohos/`).
+- Changes are small, readable, and aligned with existing platform patterns (Kotlin/Android for `app/`, ArkTS/ArkUI for `ohos/`, Swift/SwiftUI for `ios/`).
 - MCP protocol compliance verified (if MCP tools are modified).
 - The user documentation in `docs/` matches the change (see "User documentation stays in sync with the code").
 
@@ -603,9 +603,9 @@ fun `tap with valid coordinates calls actionExecutor and returns success`() = ru
 
 ---
 
-## 10) Development Environment (Android + HarmonyOS)
+## 10) Development Environment (Android + HarmonyOS + iOS)
 
-Local development requires the Android SDK and standard Android tools for `app/`, plus the HarmonyOS command-line tools for `ohos/`.
+Local development requires the Android SDK and standard Android tools for `app/`, the HarmonyOS command-line tools for `ohos/`, and macOS with Xcode 15+ plus the iOS 17 SDK for `ios/`.
 
 ### Required tools
 - **Android SDK**: compileSdk 37, targetSdk 34, minSdk 33, installed via Android Studio or sdkmanager.
@@ -615,6 +615,7 @@ Local development requires the Android SDK and standard Android tools for `app/`
 - **Podman**: Required for E2E tests (rootful socket for redroid/redroid image). Requires `binder_linux` and `fuse` kernel modules.
 - **Emulator or Device**: For E2E tests and manual testing.
 - **HarmonyOS command-line tools**: `hvigorw` and `hdc` from the HarmonyOS SDK (`CLT`, default `~/ohos-sdk/hmos26/command-line-tools`); signing material for `deploy.happ.sh` is documented in its header.
+- **Xcode**: Xcode 15 or newer with the iOS 17 SDK, installed only on macOS, for `ios/`. The Linux development host cannot compile or run SwiftUI iOS targets.
 
 ### Environment setup
 - Set `ANDROID_HOME` environment variable (e.g., `export ANDROID_HOME=~/Android/Sdk`).
@@ -628,6 +629,8 @@ Local development requires the Android SDK and standard Android tools for `app/`
 - **Lint code**: `make lint` (ktlint/detekt).
 - **Build HAP**: `scripts/ohos/build_hap.sh debug` (or `release`); signed/published flow: `./deploy.happ.sh` (see its header).
 - **HarmonyOS device helper**: `scripts/ohos/dev.sh devices|install [hap]|start|stop|logs [pattern]|shell ...` via `hdc`.
+- **Build iOS simulator target**: `xcodebuild -project ios/MobileMCP.xcodeproj -scheme MobileMCP -sdk iphonesimulator -configuration Debug build` (macOS with Xcode only).
+- **Run iOS app**: open `ios/MobileMCP.xcodeproj` in Xcode, select the `MobileMCP` target and a signed iPhone or iOS 17 simulator, then run. See `ios/README.md`.
 - **Clean build**: `make clean`.
 
 ### Emulator usage
@@ -642,6 +645,7 @@ Local development requires the Android SDK and standard Android tools for `app/`
 - Grant permissions via adb: `make grant-permissions` (provides instructions, user must grant manually).
 - Port forwarding: `make forward-port` (forwards device port 8080 to host 8080 for localhost-bound MCP server).
 - HarmonyOS: enable developer mode and USB debugging, connect with `hdc`, then use `scripts/ohos/dev.sh`.
+- iOS: use an iPhone on iOS 17+ on the same local network as the MCP client, open `ios/MobileMCP.xcodeproj` in Xcode, choose a signing team, run the app, allow Local Network access, and keep the app open while the server is running. The iOS target has no tunnel, pairing-code flow, or background server.
 
 ### Build diagnostics
 - Always use Makefile targets or Gradle tasks (not ad-hoc commands).
@@ -652,7 +656,7 @@ Local development requires the Android SDK and standard Android tools for `app/`
 
 ---
 
-## 11) Deployment Rules (Android APK + HarmonyOS HAP)
+## 11) Deployment Rules (Android APK + HarmonyOS HAP + iOS)
 
 ### APK building
 - **Debug APK**: Build with `make build` (`assembleGmsDebug`) or `make build-foss` (`assembleFossDebug`). Output: `app/build/outputs/apk/gms/debug/app-gms-debug.apk` or `app/build/outputs/apk/foss/debug/app-foss-debug.apk`.
@@ -670,6 +674,12 @@ Local development requires the Android SDK and standard Android tools for `app/`
 - Build/sign/publish with `./deploy.happ.sh` (`--release` for release mode, `--skip-build`, `--no-upload`). It builds `ohos/` through `scripts/ohos/build_hap.sh`, signs with `hap-sign-tool.jar`, verifies `pack.info` and stages `out/MobileAgent-<type>-<sha>.hap` plus the manifest.
 - Local HAP build without signing: `scripts/ohos/build_hap.sh debug|release`; outputs under `ohos/entry/build/default/outputs/default/`.
 - Device helper: `scripts/ohos/dev.sh` (`hdc install/start/stop/logs/dump/shell`).
+
+### iOS (limited)
+- `ios/` is a separate Xcode app target (`com.danielealbano.mobilemcp`, iOS 17+). It has no Gradle, Make, shell deploy script, CI job, tunnel, OAuth pairing, or release artifact in this repository yet.
+- Build and run it from Xcode on macOS or with `xcodebuild` against the simulator. Device installs require an Apple signing team and a provisioning profile set in Xcode.
+- Keep the app open and on screen while serving requests. Do not claim background execution, cross-app screen or touch control, or Android/HarmonyOS tool parity for iOS.
+- See `ios/README.md` for the tool list, connection details, security notes and manual verification checklist.
 
 ### Versioning
 - Follow **semantic versioning** (MAJOR.MINOR.PATCH).

@@ -7,7 +7,7 @@
 [![Tunnel status](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fstatus.arc-tunnel.io%2Findex.json&query=%24.data.attributes.aggregate_state&label=tunnel&color=blue)](https://status.arc-tunnel.io/)
 [![Docs](https://img.shields.io/badge/docs-arc.danielealbano.me-blue)](https://arc.danielealbano.me)
 
-MobileMCP 是一款适用于 Android 和 HarmonyOS 的应用，直接在手机上运行 MCP 服务器，因此 Claude、ChatGPT、Gemini 或其他任何 MCP 客户端都可以借助无障碍服务读取屏幕并使用手机上的任何应用，无需在手机旁放一台电脑，无需数据线，也无需 root。免费的端到端加密隧道无需账号即可为手机提供一个公开的 HTTPS 地址，因此只需批准一个配对码，就能将手机添加到 Claude.ai 或 ChatGPT；可选的隐私模式会检测手机上的个人数据，并在任何内容到达 AI 提供商之前将其隐藏。
+MobileMCP 是一款适用于 Android 和 HarmonyOS 的应用，直接在手机上运行 MCP 服务器，因此 Claude、ChatGPT、Gemini 或其他任何 MCP 客户端都可以借助无障碍服务读取屏幕并使用手机上的任何应用，无需在手机旁放一台电脑，无需数据线，也无需 root。免费的端到端加密隧道无需账号即可为手机提供一个公开的 HTTPS 地址，因此只需批准一个配对码，就能将手机添加到 Claude.ai 或 ChatGPT；可选的隐私模式会检测手机上的个人数据，并在任何内容到达 AI 提供商之前将其隐藏。位于 [`ios/`](ios/README.md) 的独立 iOS 应用是一个有限版本，仅在打开时运行本地 MCP 服务器，只提供应用内和需授权的工具，不支持跨应用屏幕或触控控制、隧道或配对流程。
 
 > [!WARNING]
 > 本软件按“原样”提供，不附带任何形式的担保，仅供研究和教育用途。本软件的作者不支持将其用于非法、未经授权或不道德的活动，因此您需自行负责确保您的使用符合适用的法律法规。使用本软件即表示您同意以负责任的方式使用它，并自行承担风险。
@@ -72,13 +72,15 @@ MobileMCP 是一款适用于 Android 和 HarmonyOS 的应用，直接在手机�
 | 可按工具启用/停用 | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
 | 多设备支持 | :white_check_mark: | :white_check_mark: | :x: | :x: | :x: | :x: |
 | 相机、剪贴板、文件、下载 | :white_check_mark: | :x: | :x: | :x: | :x: | :x: |
-| iOS 支持 | :x: | :white_check_mark: | :x: | :x: | :x: | :x: |
+| iOS 支持 | 有限 | :white_check_mark: | :x: | :x: | :x: | :x: |
 
 [mobile-mcp]: https://github.com/mobile-next/mobile-mcp
 [Android-MCP]: https://github.com/CursorTouch/Android-MCP
 [android-mcp-server]: https://github.com/minhalvp/android-mcp-server
 [adb-mcp]: https://github.com/srmorete/adb-mcp
 [droidrun-mcp]: https://github.com/chukfinley/droidrun-mcp-server
+
+iOS 版本仅限于应用打开时提供应用内和需授权的工具，不支持跨应用屏幕或触控控制、Shell、隧道或后台服务器，详情见 [`ios/README.md`](ios/README.md)。
 
 大多数替代方案都是从电脑通过 ADB 控制手机，这需要 USB 数据线或局域网，还需要手机旁边有一台电脑；而本项目直接在手机上运行，因此 MCP 端点可以通过隧道访问，您可以从任何地方使用手机。基于 ADB 的工具通常还会返回原始的 `uiautomator` XML，其内容可能比本项目使用的紧凑屏幕状态冗长 10 到 50 倍。再加上带编号的截图标注、可配置的图像质量，以及关闭不需要的工具的选项（因为每个工具定义在每一轮对话中都会消耗 token），这些都让智能体循环中每一步的成本保持在较低水平。
 

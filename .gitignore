@@ -95,3 +95,9 @@ privacy-benchmark/.cache/
 # Python caches of the scripts and their tests (scripts/location-db, scripts/docs-screenshots)
 __pycache__/
 .pytest_cache/
+
+# Xcode local user data and build output
+xcuserdata/
+*.xcuserstate
+DerivedData/
+ios/build/
